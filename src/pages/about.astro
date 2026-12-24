@@ -1,0 +1,74 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/Container.astro";
+import AiDisclosure from "@components/AiDisclosure.astro";
+import { ABOUT, SERIES, AI_DISCLOSURE_SITE } from "@consts";
+
+const aboutCards = [
+  {
+    title: "我是谁",
+    body: ".NET 出身，正在转向 FDE（Forward Deployed Engineer）。非科班，偏好极简和能落地的做法。",
+  },
+  {
+    title: "这里写什么",
+    body: "只写自己做过、踩过、复盘过的东西：怎么把流程变成 skill，怎么划分脚本与 LLM 的边界，怎么把记忆和复盘沉淀成资产。没实践过的结论不写。",
+  },
+  {
+    title: "为什么公开",
+    body: "博客同时是作品集：比起列技能清单，把过程、判断和边界摊开更有说服力，也方便收到纠错。",
+  },
+];
+
+const boundaries = [
+  "不写新闻转述、工具清单和没有一手实践的教程合集。",
+  "不编造数据、指标或案例；涉及项目的内容只讲做法与取舍。",
+];
+---
+
+<Layout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
+  <Container>
+    <aside data-pagefind-ignore class="space-y-10">
+      <h1 class="animate font-semibold text-black dark:text-white">关于</h1>
+
+      <div class="animate grid gap-4 sm:grid-cols-3">
+        {
+          aboutCards.map((card) => (
+            <section class="space-y-2 rounded-lg border border-black/15 px-4 py-3 dark:border-white/20">
+              <h2 class="font-semibold text-black dark:text-white">
+                {card.title}
+              </h2>
+              <p class="text-sm leading-relaxed text-black/75 dark:text-white/75">
+                {card.body}
+              </p>
+            </section>
+          ))
+        }
+      </div>
+
+      <section class="animate space-y-4">
+        <h2 class="font-semibold text-black dark:text-white">五个系列方向</h2>
+        <ol class="not-prose space-y-2">
+          {
+            SERIES.map((s, i) => (
+              <li class="text-sm leading-relaxed">
+                <span class="font-semibold text-black dark:text-white">
+                  {i + 1}. {s.title}
+                </span>
+                ：{s.summary}
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="animate space-y-3">
+        <h2 class="font-semibold text-black dark:text-white">边界</h2>
+        <ul class="not-prose list-disc space-y-1 pl-5 text-sm text-black/75 dark:text-white/75">
+          {boundaries.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <AiDisclosure text={AI_DISCLOSURE_SITE} />
+    </aside>
+  </Container>
+</Layout>

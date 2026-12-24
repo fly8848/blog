@@ -1,0 +1,77 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/Container.astro";
+import ArrowCard from "@components/ArrowCard.astro";
+import Link from "@components/Link.astro";
+import AiDisclosure from "@components/AiDisclosure.astro";
+import { SITE, HOME, SERIES, AI_DISCLOSURE_SITE } from "@consts";
+import { href } from "@lib/url";
+import { getCollection } from "astro:content";
+
+const blog = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
+---
+
+<Layout title={HOME.TITLE} description={HOME.DESCRIPTION}>
+  <Container>
+    <aside data-pagefind-ignore class="space-y-12">
+      <section class="animate space-y-4">
+        <h1 class="font-semibold text-black dark:text-white">
+          fly8848 的 FDE 实践笔记
+        </h1>
+        <div class="space-y-3">
+          <p>
+            .NET 出身，正在转向 FDE（Forward Deployed Engineer）。这里不做资料搬运，只记录真实项目里做过的选择、踩过的坑和复盘后的做法。
+          </p>
+          <p>
+            写下来是为了把一次性的经验变成可检索、可复用的数据资产，也当作求职作品集。五个系列方向：
+          </p>
+        </div>
+      </section>
+
+      <section class="animate space-y-4">
+        <h2 class="font-semibold text-black dark:text-white">
+          五个系列方向
+        </h2>
+        <ol class="not-prose grid gap-3 sm:grid-cols-2">
+          {
+            SERIES.map((s, i) => (
+              <li class="rounded-lg border border-black/15 px-4 py-3 dark:border-white/20">
+                <div class="font-semibold">
+                  {i + 1}. {s.title}
+                </div>
+                <div class="text-sm text-black/70 dark:text-white/70">
+                  {s.summary}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <AiDisclosure text={AI_DISCLOSURE_SITE} />
+
+      <section class="animate space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-y-2">
+          <h2 class="font-semibold text-black dark:text-white">最新文章</h2>
+          <Link href={href("/posts")}>全部文章</Link>
+        </div>
+        <ul class="not-prose flex flex-col gap-4">
+          {
+            blog.map((post) => (
+              <li>
+                <ArrowCard entry={post} />
+              </li>
+            ))
+          }
+        </ul>
+        <div class="flex flex-wrap gap-4">
+          <Link href={href("/about")}>关于本博客</Link>
+          <Link href={href("/tags")}>按标签浏览</Link>
+        </div>
+      </section>
+    </aside>
+  </Container>
+</Layout>
