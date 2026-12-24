@@ -6,33 +6,47 @@ import { TAGS } from "@consts";
 import { href } from "@lib/url";
 
 const posts = await getCollection("blog", ({ data }) => !data.draft);
-const tags = [...new Set(posts.flatMap((post) => post.data.tags || []))].sort();
+
+const counts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags ?? []) {
+    counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+}
+const tags = [...counts.entries()].sort(([a], [b]) => a.localeCompare(b));
 ---
 
 <Layout title={TAGS.TITLE} description={TAGS.DESCRIPTION}>
   <Container>
-    <div class="space-y-10">
-      <h1 class="animate font-semibold text-black dark:text-white">标签</h1>
-      {tags.length === 0 && (
-        <p class="animate text-sm text-black/70 dark:text-white/70">
-          还没有已发布的文章，暂无标签。
-        </p>
-      )}
-      <div class="animate flex flex-wrap gap-2">
-        {
-          tags.map((tag) => (
-            <a
-              href={href(`/tags/${tag}`)}
-              class="rounded-sm border border-black/15 px-2 py-1 text-sm transition-colors duration-300 ease-in-out hover:bg-black/5 hover:text-black focus-visible:bg-black/5 focus-visible:text-black dark:border-white/20 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/5 dark:focus-visible:text-white"
-            >
-              {tag}{" "}
-              <span class="text-sm text-gray-600 dark:text-gray-400">
-                ({posts.filter((post) => post.data.tags?.includes(tag)).length})
-              </span>
-            </a>
-          ))
-        }
-      </div>
+    <div class="space-y-8 pt-2">
+      <h1
+        class="text-[1.75rem] font-semibold leading-tight tracking-tight text-[var(--fg)]"
+      >
+        标签
+      </h1>
+      {
+        tags.length === 0 ? (
+          <p class="text-sm text-[var(--muted)]">
+            还没有已发布的文章，暂无标签。
+          </p>
+        ) : (
+          <ul class="flex flex-wrap gap-x-6 gap-y-1">
+            {tags.map(([tag, count]) => (
+              <li>
+                <a
+                  href={href(`/tags/${tag}`)}
+                  class="inline-flex min-h-11 items-center gap-1.5 text-[var(--fg)] no-underline transition-colors duration-150 hover:text-[var(--accent)]"
+                >
+                  {tag}
+                  <span class="font-mono text-[0.8125rem] text-[var(--muted)]">
+                    {count}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </div>
   </Container>
 </Layout>

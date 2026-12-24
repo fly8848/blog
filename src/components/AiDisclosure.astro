@@ -3,17 +3,13 @@ import { AI_DISCLOSURE } from "@consts";
 
 interface Props {
   text?: string;
-  compact?: boolean;
 }
 
-const { text = AI_DISCLOSURE, compact = false } = Astro.props;
+const { text = AI_DISCLOSURE } = Astro.props;
 ---
 
 <aside
-  class:list={[
-    "not-prose animate rounded-r-md border-l-2 border-black/25 bg-black/[0.03] px-3 py-2 text-sm leading-relaxed text-black/70 dark:border-white/25 dark:bg-white/[0.04] dark:text-white/70",
-    compact && "text-xs",
-  ]}
+  class="not-prose border-l border-[var(--line)] pl-3 text-[0.8125rem] leading-relaxed text-[var(--muted)]"
   data-pagefind-ignore
 >
   {text}

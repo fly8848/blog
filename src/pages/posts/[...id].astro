@@ -3,13 +3,12 @@ import { type CollectionEntry, getCollection, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
+import AiDisclosure from "@components/AiDisclosure.astro";
+import TableOfContents from "@components/TableOfContents.astro";
+import PostNavigation from "@components/PostNavigation.astro";
+import Giscus from "@components/Giscus.astro";
 import { readingTime } from "@lib/utils";
 import { href } from "@lib/url";
-import BackToPrevious from "@components/BackToPrevious.astro";
-import PostNavigation from "@components/PostNavigation.astro";
-import TableOfContents from "@components/TableOfContents.astro";
-import Giscus from "@components/Giscus.astro";
-import AiDisclosure from "@components/AiDisclosure.astro";
 
 export async function getStaticPaths() {
   const posts = (await getCollection("blog"))
@@ -20,82 +19,81 @@ export async function getStaticPaths() {
     props: post,
   }));
 }
+
 type Props = CollectionEntry<"blog">;
 
 const posts = (await getCollection("blog"))
   .filter((post) => !post.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-function getNextPost() {
-  let postIndex;
-  for (const post of posts) {
-    if (post.id === Astro.params.id) {
-      postIndex = posts.indexOf(post);
-      return posts[postIndex + 1];
-    }
-  }
+function neighbor(offset: number) {
+  const index = posts.findIndex((post) => post.id === Astro.params.id);
+  return index === -1 ? undefined : posts[index + offset];
 }
 
-function getPrevPost() {
-  let postIndex;
-  for (const post of posts) {
-    if (post.id === Astro.params.id) {
-      postIndex = posts.indexOf(post);
-      return posts[postIndex - 1];
-    }
-  }
-}
-
-const nextPost = getNextPost();
-const prevPost = getPrevPost();
+const prevPost = neighbor(-1);
+const nextPost = neighbor(1);
 
 const post = Astro.props as Props;
 const { Content, headings } = await render(post);
+
+const tocHeadings = headings.filter(
+  (heading) => heading.depth === 2 || heading.depth === 3,
+);
+const showToc = tocHeadings.length >= 4;
 ---
 
 <Layout title={post.data.title} description={post.data.description}>
   <Container>
-    <div class="animate">
-      <BackToPrevious href={href("/posts")}>返回文章</BackToPrevious>
-    </div>
-    <div class="my-10 space-y-2">
-      <div class="animate flex items-center gap-1.5">
-        <div class="font-base text-sm">
+    <article class="pt-2">
+      <header class="space-y-4">
+        <h1
+          class="text-[1.75rem] font-semibold leading-[1.3] tracking-tight text-[var(--fg)]"
+        >
+          {post.data.title}
+        </h1>
+        <div
+          class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.8125rem] text-[var(--muted)]"
+        >
           <FormattedDate date={post.data.date} />
+          {
+            post.body && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{readingTime(post.body)}</span>
+              </>
+            )
+          }
+          {
+            post.data.tags && post.data.tags.length > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span class="flex flex-wrap gap-x-2">
+                  {post.data.tags.map((tag) => (
+                    <a
+                      href={href(`/tags/${tag}`)}
+                      class="text-[var(--muted)] no-underline transition-colors duration-150 hover:text-[var(--accent)]"
+                    >
+                      #{tag}
+                    </a>
+                  ))}
+                </span>
+              </>
+            )
+          }
         </div>
-        &bull;
-        {post.body && (
-          <div class="font-base text-sm">
-            {readingTime(post.body)}
-          </div>
-        )}
+        <AiDisclosure />
+      </header>
+
+      {showToc && <TableOfContents headings={tocHeadings} />}
+
+      <div class="article-body prose prose-neutral dark:prose-invert mt-10">
+        <Content />
       </div>
-      <h1 class="animate text-3xl font-semibold text-black dark:text-white">
-        {post.data.title}
-      </h1>
-      <AiDisclosure compact />
-      {
-        post.data.tags && post.data.tags?.length > 0 ? (
-          <div class="animate flex flex-wrap gap-2 pt-1">
-            {post.data.tags.map((tag) => (
-              <a
-                href={href(`/tags/${tag}`)}
-                class="rounded-sm border border-black/15 px-2 py-1 text-sm transition-colors duration-300 ease-in-out hover:bg-black/5 hover:text-black focus-visible:bg-black/5 focus-visible:text-black dark:border-white/20 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/5 dark:focus-visible:text-white"
-              >
-                {tag}
-              </a>
-            ))}
-          </div>
-        ) : null
-      }
-    </div>
-    {headings.length > 0 && <TableOfContents headings={headings} />}
-    <article class="animate">
-      <Content />
-      <div class="mt-24">
-        <PostNavigation prevPost={prevPost} nextPost={nextPost} />
-      </div>
-      <div class="mt-24">
+
+      <PostNavigation prevPost={prevPost} nextPost={nextPost} />
+
+      <div class="mt-16">
         <Giscus />
       </div>
     </article>

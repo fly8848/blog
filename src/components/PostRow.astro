@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { href } from "@lib/url";
+import { formatDate } from "@lib/utils";
+
+type Props = {
+  entry: CollectionEntry<"blog">;
+};
+
+const { entry } = Astro.props;
+---
+
+<a
+  href={href(`/posts/${entry.id}`)}
+  class="group flex min-h-11 flex-col justify-center gap-0.5 py-2 no-underline sm:flex-row sm:items-center sm:justify-start sm:gap-5"
+>
+  <time
+    datetime={entry.data.date.toISOString()}
+    class="shrink-0 font-mono text-[0.8125rem] tabular-nums text-[var(--muted)] sm:w-[5.5rem]"
+  >
+    {formatDate(entry.data.date)}
+  </time>
+  <span
+    class="text-[1.0625rem] leading-relaxed text-[var(--fg)] transition-colors duration-150 group-hover:text-[var(--accent)]"
+  >
+    {entry.data.title}
+  </span>
+</a>

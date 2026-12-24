@@ -1,43 +1,101 @@
 ---
 import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
 import { SITE } from "@consts";
 import { href } from "@lib/url";
+
+const current = Astro.url.pathname.replace(/\/+$/, "");
+const isCurrent = (path: string) => {
+  const target = href(path).replace(/\/+$/, "");
+  return path === "/"
+    ? current === target
+    : current === target || current.startsWith(`${target}/`);
+};
+const nav = [
+  { label: "文章", path: "/posts" },
+  { label: "标签", path: "/tags" },
+  { label: "关于", path: "/about" },
+];
 ---
 
-<header transition:persist>
+<header>
   <Container>
-    <div class="flex flex-wrap justify-between gap-y-2">
-      <Link href={href("/")} underline={false}>
-        <div class="font-semibold">
-          {SITE.TITLE}
-        </div>
-      </Link>
-      <nav class="flex items-center gap-1 text-sm">
-        <Link href={href("/posts")}>文章</Link>
-        <span>{`/`}</span>
-        <Link href={href("/tags")}>标签</Link>
-        <span>{`/`}</span>
-        <Link href={href("/about")}>关于</Link>
-        <span>{`/`}</span>
+    <div class="flex flex-wrap items-center justify-between gap-x-4 py-1">
+      <a
+        href={href("/")}
+        class="inline-flex min-h-11 items-center text-[1.0625rem] font-semibold tracking-tight text-[var(--fg)] no-underline transition-colors duration-150 hover:text-[var(--accent)]"
+      >
+        {SITE.TITLE}
+      </a>
+      <nav class="flex items-center gap-0.5 text-sm" aria-label="主导航">
+        {
+          nav.map((item) => (
+            <a
+              href={href(item.path)}
+              aria-current={isCurrent(item.path) ? "page" : undefined}
+              class:list={[
+                "inline-flex min-h-11 items-center px-2 no-underline transition-colors duration-150",
+                isCurrent(item.path)
+                  ? "text-[var(--accent)]"
+                  : "text-[var(--muted)] hover:text-[var(--fg)]",
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
         <button
           id="magnifying-glass"
+          type="button"
           aria-label="搜索"
-          class="flex items-center rounded-sm border border-black/15 bg-neutral-100 px-2 py-1 text-xs transition-colors duration-300 ease-in-out hover:bg-black/5 hover:text-black focus-visible:bg-black/5 focus-visible:text-black dark:border-white/20 dark:bg-neutral-900 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/5 dark:focus-visible:text-white"
+          class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center px-2 text-sm text-[var(--muted)] transition-colors duration-150 hover:text-[var(--fg)]"
+        >
+          搜索
+        </button>
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="切换深浅主题"
+          title="切换深浅主题"
+          class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center text-[var(--muted)] transition-colors duration-150 hover:text-[var(--fg)]"
         >
           <svg
-            height="16"
-            stroke-linejoin="round"
-            viewBox="0 0 16 16"
+            class="dark:hidden"
+            xmlns="http://www.w3.org/2000/svg"
             width="16"
-            style="color: currentcolor;"
-            ><path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
-              d="M3.5 7C3.5 5.067 5.067 3.5 7 3.5C8.933 3.5 10.5 5.067 10.5 7C10.5 7.88461 10.1718 8.69256 9.63058 9.30876L9.30876 9.63058C8.69256 10.1718 7.88461 10.5 7 10.5C5.067 10.5 3.5 8.933 3.5 7ZM9.96544 11.0261C9.13578 11.6382 8.11014 12 7 12C4.23858 12 2 9.76142 2 7C2 4.23858 4.23858 2 7 2C9.76142 2 12 4.23858 12 7C12 8.11014 11.6382 9.13578 11.0261 9.96544L14.0303 12.9697L14.5607 13.5L13.5 14.5607L12.9697 14.0303L9.96544 11.0261Z"
-              fill="currentColor"></path></svg
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-          &nbsp;搜索
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg
+            class="hidden dark:block"
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
         </button>
       </nav>
     </div>

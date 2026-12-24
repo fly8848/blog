@@ -1,21 +1,32 @@
 ---
-import type { Heading } from "./TableOfContents.astro";
-import Link from "./Link.astro";
+import type { TocHeading } from "./TableOfContents.astro";
 
-// https://kld.dev/building-table-of-contents/
+interface Props {
+  heading: TocHeading;
+}
 
 const { heading } = Astro.props;
 ---
 
-<li class="list-inside list-disc px-6 py-1.5 text-sm">
-  <Link href={"#" + heading.slug} underline>
+<li>
+  <a
+    href={`#${heading.slug}`}
+    class="text-sm leading-relaxed text-[var(--muted)] no-underline transition-colors duration-150 hover:text-[var(--accent)]"
+  >
     {heading.text}
-  </Link>
+  </a>
   {
     heading.subheadings.length > 0 && (
-      <ul class="translate-x-3">
-        {heading.subheadings.map((subheading: Heading) => (
-          <Astro.self heading={subheading} />
+      <ul class="mt-1 space-y-1 pl-4">
+        {heading.subheadings.map((subheading) => (
+          <li>
+            <a
+              href={`#${subheading.slug}`}
+              class="text-[0.8125rem] leading-relaxed text-[var(--muted)] no-underline transition-colors duration-150 hover:text-[var(--accent)]"
+            >
+              {subheading.text}
+            </a>
+          </li>
         ))}
       </ul>
     )
