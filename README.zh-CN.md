@@ -33,7 +33,7 @@ draft: false
 ---
 ```
 
-`draft: true` 表示草稿，不会进入构建产物。五个计划系列的草稿大纲放在同一目录。实践说明由文章布局里的 `src/components/AiDisclosure.astro` 统一渲染，不需要在每篇文章里手写。
+`draft: true` 表示草稿，不会进入构建产物。文章集合可以为空，没有已发布文章时站点仍可正常构建与展示。实践说明由文章布局里的 `src/components/AiDisclosure.astro` 统一渲染，不需要在每篇文章里手写。
 
 本地构建运行 `npm run build`。
 
@@ -47,7 +47,7 @@ draft: false
 
 - 这是个人实践笔记，不是官方文档或教程合集。
 - 默认不启用评论、统计或第三方嵌入；如需评论，可通过 `PUBLIC_GISCUS_*` 环境变量开启 Giscus。
-- 草稿文件保留在仓库里作为大纲，不进入页面、标签、RSS 与搜索。
+- 标记 `draft: true` 的内容不进入页面、标签、RSS 与搜索。
 - 不编造数据、指标或案例，示例只描述实际做过的事。
 
 ## License

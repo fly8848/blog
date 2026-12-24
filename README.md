@@ -33,7 +33,7 @@ draft: false
 ---
 ```
 
-Set `draft: true` to keep an outline out of the build. Drafts for the five planned series live in the same folder. The disclosure banner is rendered by `src/components/AiDisclosure.astro` from the post layout; do not paste it into each post.
+Set `draft: true` to keep an outline out of the build. The collection may be empty; the site builds and renders with zero published posts. The disclosure banner is rendered by `src/components/AiDisclosure.astro` from the post layout; do not paste it into each post.
 
 Build locally with `npm run build`.
 
@@ -47,7 +47,7 @@ The site is configured with `site: "https://fly8848.github.io"` and `base: "/blo
 
 - This is a personal practice notebook, not official documentation or a tutorial collection.
 - No comments, analytics, or third-party embeds are enabled by default. Giscus can be turned on with `PUBLIC_GISCUS_*` environment variables.
-- Draft files stay in the repository as outlines and are excluded from pages, tags, RSS, and search.
+- Anything marked `draft: true` is excluded from pages, tags, RSS, and search.
 - No fabricated metrics or case studies; examples only describe work actually done.
 
 ## License

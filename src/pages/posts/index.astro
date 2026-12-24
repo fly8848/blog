@@ -30,6 +30,11 @@ const years = Object.keys(posts).sort((a, b) => parseInt(b) - parseInt(a));
     <aside data-pagefind-ignore>
       <div class="space-y-10">
         <h1 class="animate font-semibold text-black dark:text-white">文章</h1>
+        {years.length === 0 && (
+          <p class="animate text-sm text-black/70 dark:text-white/70">
+            还没有已发布的文章，写好后会出现在这里。
+          </p>
+        )}
         <div class="space-y-4">
           {
             years.map((year) => (

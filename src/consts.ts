@@ -42,29 +42,25 @@ export const AI_DISCLOSURE =
 export const AI_DISCLOSURE_SITE =
   "实践说明：这里的笔记来自我的实际项目与踩坑；成稿使用语音输入 + AI 整理润色，事实、代码与判断均由我复核。欢迎指出问题。";
 
+/** Planned topics only; no posts exist for these yet. */
 export const SERIES = [
   {
-    slug: "data-asset",
     title: "AI 时代的数据资产",
     summary: "测试、数据、交互、安全：哪些实践痕迹会复利，怎样留下来。",
   },
   {
-    slug: "workflow-skill",
     title: "从流程图到可执行 skill",
     summary: "一张流程图怎样拆成可执行、可复用的 skill。",
   },
   {
-    slug: "llm-boundary",
     title: "脚本与 LLM 的边界",
     summary: "机械的交给脚本，判断的交给 LLM：SOP、脚本防腐化与 hook 边界。",
   },
   {
-    slug: "memory-asset",
     title: "记忆资产化",
     summary: "记忆不是聊天记录：Magpie + wiki 的资产化做法。",
   },
   {
-    slug: "retro-loop",
     title: "复盘闭环",
     summary: "复盘要能改规则：retro-review 如何形成可执行的闭环。",
   },

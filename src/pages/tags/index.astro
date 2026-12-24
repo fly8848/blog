@@ -13,6 +13,11 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags || []))].sort();
   <Container>
     <div class="space-y-10">
       <h1 class="animate font-semibold text-black dark:text-white">标签</h1>
+      {tags.length === 0 && (
+        <p class="animate text-sm text-black/70 dark:text-white/70">
+          还没有已发布的文章，暂无标签。
+        </p>
+      )}
       <div class="animate flex flex-wrap gap-2">
         {
           tags.map((tag) => (
