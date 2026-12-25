@@ -1,6 +1,5 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
 import { ABOUT } from "@consts";
 
 const timeline = [
@@ -21,62 +20,46 @@ const boundaries = [
 ---
 
 <Layout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
-  <Container>
-    <div class="space-y-12 pt-2">
-      <h1
-        class="text-[1.75rem] font-semibold leading-tight tracking-tight text-[var(--fg)]"
-      >
-        关于
-      </h1>
-
-      <div class="space-y-5">
-        <p>
-          .NET 出身，正在转向 FDE（Forward Deployed Engineer）。非科班，偏好极简和能落地的做法。
-        </p>
-        <p>
-          这里只写自己做过、踩过、复盘过的东西：怎么把流程变成 skill，怎么划分脚本与 LLM
-          的边界，怎么把记忆和复盘沉淀成资产。没实践过的结论不写。
-        </p>
-        <p>
-          博客同时是作品集：比起列技能清单，把过程、判断和边界摊开更有说服力，也方便收到纠错。
-        </p>
-      </div>
-
-      <section class="space-y-4">
-        <h2 class="text-sm font-medium text-[var(--muted)]">时间线</h2>
-        <ol class="border-l border-[var(--line)]">
-          {
-            timeline.map((item) => (
-              <li class="relative pb-6 pl-5 last:pb-0">
-                <span
-                  class="absolute -left-[3.5px] top-[0.5rem] size-1.5 rounded-full bg-[var(--faint)]"
-                  aria-hidden="true"
-                />
-                <div class="font-mono text-[0.8125rem] leading-relaxed text-[var(--muted)]">
-                  {item.when}
-                </div>
-                <p class="mt-1 leading-relaxed">{item.text}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </section>
-
-      <section class="space-y-4">
-        <h2 class="text-sm font-medium text-[var(--muted)]">边界</h2>
-        <ul class="space-y-2 text-sm leading-relaxed text-[var(--muted)]">
-          {
-            boundaries.map((item) => (
-              <li class="flex gap-2">
-                <span aria-hidden="true" class="text-[var(--faint)]">
-                  —
-                </span>
-                <span>{item}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+  <div class="page-head">
+    <div class="wrap">
+      <div class="kicker">ABOUT · 关于</div>
+      <h1>关于</h1>
     </div>
-  </Container>
+  </div>
+
+  <div class="wrap about-body">
+    <div class="about-lead">
+      <p>
+        .NET 出身，正在转向 FDE（Forward Deployed Engineer）。非科班，偏好极简和能落地的做法。
+      </p>
+      <p>
+        这里只写自己做过、踩过、复盘过的东西：怎么把流程变成 skill，怎么划分脚本与 LLM
+        的边界，怎么把记忆和复盘沉淀成资产。没实践过的结论不写。
+      </p>
+      <p>
+        博客同时是作品集：比起列技能清单，把过程、判断和边界摊开更有说服力，也方便收到纠错。
+      </p>
+    </div>
+
+    <section class="about-section">
+      <h2 class="about-heading">时间线</h2>
+      <ol class="timeline">
+        {
+          timeline.map((item) => (
+            <li>
+              <div class="when">{item.when}</div>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="about-section">
+      <h2 class="about-heading">边界</h2>
+      <ul class="note-list">
+        {boundaries.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+  </div>
 </Layout>

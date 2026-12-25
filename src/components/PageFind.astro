@@ -3,13 +3,13 @@ import Search from "astro-pagefind/components/Search";
 ---
 
 <aside data-pagefind-ignore>
-  <div
-    id="backdrop"
-    class="invisible fixed inset-0 z-50 flex justify-center bg-black/40 px-5 pt-[12vh]"
-  >
+  <div id="backdrop" class="search-backdrop" hidden>
     <div
       id="pagefind-container"
-      class="m-0 flex h-fit max-h-[76vh] w-full max-w-[640px] flex-col overflow-auto rounded-sm border border-[var(--line)] bg-[var(--bg)] p-4 text-[var(--fg)]"
+      class="search-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="搜索"
     >
       <Search
         id="search"
@@ -20,9 +20,7 @@ import Search from "astro-pagefind/components/Search";
           resetStyles: false,
         }}
       />
-      <div class="pt-3 text-right font-mono text-[0.8125rem] text-[var(--muted)]">
-        按 Esc 或点击空白处关闭
-      </div>
+      <div class="search-hint">按 Esc 或点击空白处关闭</div>
     </div>
   </div>
 </aside>
@@ -38,14 +36,14 @@ import Search from "astro-pagefind/components/Search";
     setTimeout(function () {
       search && search.focus();
     }, 0);
-    backdrop && backdrop.classList.remove("invisible");
+    backdrop && backdrop.removeAttribute("hidden");
   }
 
   function closePagefind() {
     var searchDiv = document.getElementById("search");
     var search = searchDiv && searchDiv.querySelector("input");
     if (search) search.value = "";
-    backdrop && backdrop.classList.add("invisible");
+    backdrop && backdrop.setAttribute("hidden", "");
   }
 
   magnifyingGlass &&
@@ -83,13 +81,13 @@ import Search from "astro-pagefind/components/Search";
   :root {
     --pagefind-ui-scale: 0.82;
     --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: 2px;
-    --pagefind-ui-font: var(--font-sans);
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-font: var(--sans);
     --pagefind-ui-primary: var(--accent);
-    --pagefind-ui-text: var(--fg);
-    --pagefind-ui-background: var(--bg);
+    --pagefind-ui-text: var(--ink);
+    --pagefind-ui-background: var(--surface);
     --pagefind-ui-border: var(--line);
-    --pagefind-ui-tag: var(--surface);
+    --pagefind-ui-tag: var(--paper-2);
   }
 
   #search input {

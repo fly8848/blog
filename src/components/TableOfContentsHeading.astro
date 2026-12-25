@@ -9,23 +9,13 @@ const { heading } = Astro.props;
 ---
 
 <li>
-  <a
-    href={`#${heading.slug}`}
-    class="text-sm leading-relaxed text-[var(--muted)] no-underline transition-colors duration-150 hover:text-[var(--accent)]"
-  >
-    {heading.text}
-  </a>
+  <a href={`#${heading.slug}`}>{heading.text}</a>
   {
     heading.subheadings.length > 0 && (
-      <ul class="mt-1 space-y-1 pl-4">
+      <ul class="toc-sub">
         {heading.subheadings.map((subheading) => (
           <li>
-            <a
-              href={`#${subheading.slug}`}
-              class="text-[0.8125rem] leading-relaxed text-[var(--muted)] no-underline transition-colors duration-150 hover:text-[var(--accent)]"
-            >
-              {subheading.text}
-            </a>
+            <a href={`#${subheading.slug}`}>{subheading.text}</a>
           </li>
         ))}
       </ul>

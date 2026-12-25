@@ -1,7 +1,6 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
 import PostRow from "@components/PostRow.astro";
 import { BLOG } from "@consts";
 
@@ -26,35 +25,31 @@ const years = Object.keys(posts).sort((a, b) => parseInt(b) - parseInt(a));
 ---
 
 <Layout title={BLOG.TITLE} description={BLOG.DESCRIPTION}>
-  <Container>
-    <div class="space-y-10 pt-2" data-pagefind-ignore>
-      <h1
-        class="text-[1.75rem] font-semibold leading-tight tracking-tight text-[var(--fg)]"
-      >
-        文章
-      </h1>
-      {
-        years.length === 0 ? (
-          <p class="text-sm text-[var(--muted)]">
-            还没有已发布的文章，写好后会出现在这里。
-          </p>
-        ) : (
-          <div class="space-y-8">
-            {years.map((year) => (
-              <section class="space-y-1">
-                <h2 class="font-mono text-[0.8125rem] font-normal text-[var(--muted)]">
-                  {year}
-                </h2>
-                <div class="flex flex-col">
-                  {posts[year].map((post) => (
-                    <PostRow entry={post} />
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
-        )
-      }
+  <div class="page-head">
+    <div class="wrap">
+      <div class="kicker">ARCHIVE · 文章</div>
+      <h1>文章</h1>
     </div>
-  </Container>
+  </div>
+
+  <div class="wrap" data-pagefind-ignore>
+    {
+      years.length === 0 ? (
+        <p class="empty-note">还没有已发布的文章，写好后会出现在这里。</p>
+      ) : (
+        <div class="year-groups">
+          {years.map((year) => (
+            <section>
+              <h2 class="year-label">{year}</h2>
+              <div class="post-list">
+                {posts[year].map((post) => (
+                  <PostRow entry={post} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      )
+    }
+  </div>
 </Layout>

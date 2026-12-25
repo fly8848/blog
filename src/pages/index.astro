@@ -1,6 +1,5 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
 import PostRow from "@components/PostRow.astro";
 import { SITE, HOME, SERIES } from "@consts";
 import { href } from "@lib/url";
@@ -13,54 +12,59 @@ const blog = (await getCollection("blog"))
 ---
 
 <Layout title={HOME.TITLE} description={HOME.DESCRIPTION}>
-  <Container>
-    <div class="space-y-14 pt-2">
-      <section class="space-y-3">
-        <h1
-          class="text-[1.75rem] font-semibold leading-tight tracking-tight text-[var(--fg)]"
-        >
-          fly8848
-        </h1>
-        <p class="max-w-[60ch] text-[var(--fg)]">
-          .NET 出身，正在转向 FDE（Forward Deployed Engineer）。这里只记录真实项目里做过的选择、踩过的坑和复盘后的做法。
-        </p>
-      </section>
-
-      <section class="space-y-1">
-        <div class="flex items-baseline justify-between">
-          <h2 class="text-sm font-medium text-[var(--muted)]">文章</h2>
-          {
-            blog.length > 0 && (
-              <a
-                href={href("/posts")}
-                class="inline-flex min-h-11 items-center text-sm text-[var(--muted)] no-underline transition-colors duration-150 hover:text-[var(--accent)]"
-              >
-                全部
-              </a>
-            )
-          }
-        </div>
-        {
-          blog.length > 0 ? (
-            <div class="flex flex-col">
-              {blog.map((post) => (
-                <PostRow entry={post} />
-              ))}
-            </div>
-          ) : (
-            <p class="text-sm text-[var(--muted)]">
-              还没有已发布的文章，写好后会出现在这里。
-            </p>
-          )
-        }
-      </section>
-
-      <p
-        class="text-[0.8125rem] leading-relaxed text-[var(--muted)]"
-        data-pagefind-ignore
-      >
-        计划中：{SERIES.map((s) => s.title).join(" · ")}
+  <section class="hero">
+    <div class="hero-deco" aria-hidden="true">记</div>
+    <div class="hero-inner">
+      <div class="kicker">FDE · 实践笔记</div>
+      <h1>fly<span class="em">8848</span></h1>
+      <p class="subtitle">
+        .NET 出身，正在转向 FDE（Forward Deployed Engineer）。这里只记录真实项目里做过的选择、踩过的坑和复盘后的做法。
       </p>
     </div>
-  </Container>
+  </section>
+
+  <div class="wrap home-body">
+    <section class="home-section">
+      <div class="section-title">
+        <h2>文章</h2>
+        {
+          blog.length > 0 && (
+            <a href={href("/posts")} class="more">
+              全部 →
+            </a>
+          )
+        }
+      </div>
+      {
+        blog.length > 0 ? (
+          <div class="post-list">
+            {blog.map((post) => (
+              <PostRow entry={post} />
+            ))}
+          </div>
+        ) : (
+          <p class="empty-note">还没有已发布的文章，写好后会出现在这里。</p>
+        )
+      }
+    </section>
+
+    <section class="home-section" data-pagefind-ignore>
+      <div class="section-title">
+        <h2>计划中的主题</h2>
+      </div>
+      <div class="series-grid">
+        {
+          SERIES.map((series, index) => (
+            <article class="panel series-card">
+              <span class="series-no">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{series.title}</h3>
+              <p>{series.summary}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </div>
 </Layout>

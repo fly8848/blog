@@ -1,5 +1,4 @@
 ---
-import Container from "@components/Container.astro";
 import { SITE } from "@consts";
 import { href } from "@lib/url";
 
@@ -17,87 +16,92 @@ const nav = [
 ];
 ---
 
-<header>
-  <Container>
-    <div class="flex flex-wrap items-center justify-between gap-x-4 py-1">
-      <a
-        href={href("/")}
-        class="inline-flex min-h-11 items-center text-[1.0625rem] font-semibold tracking-tight text-[var(--fg)] no-underline transition-colors duration-150 hover:text-[var(--accent)]"
+<header class="site-header">
+  <div class="nav-inner">
+    <a href={href("/")} class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      {SITE.TITLE}
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      {
+        nav.map((item) => (
+          <a
+            href={href(item.path)}
+            aria-current={isCurrent(item.path) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <button
+        id="magnifying-glass"
+        type="button"
+        class="icon-btn"
+        aria-label="搜索"
+        title="搜索"
       >
-        {SITE.TITLE}
-      </a>
-      <nav class="flex items-center gap-0.5 text-sm" aria-label="主导航">
-        {
-          nav.map((item) => (
-            <a
-              href={href(item.path)}
-              aria-current={isCurrent(item.path) ? "page" : undefined}
-              class:list={[
-                "inline-flex min-h-11 items-center px-2 no-underline transition-colors duration-150",
-                isCurrent(item.path)
-                  ? "text-[var(--accent)]"
-                  : "text-[var(--muted)] hover:text-[var(--fg)]",
-              ]}
-            >
-              {item.label}
-            </a>
-          ))
-        }
-        <button
-          id="magnifying-glass"
-          type="button"
-          aria-label="搜索"
-          class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center px-2 text-sm text-[var(--muted)] transition-colors duration-150 hover:text-[var(--fg)]"
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          搜索
-        </button>
-        <button
-          id="theme-toggle"
-          type="button"
-          aria-label="切换深浅主题"
-          title="切换深浅主题"
-          class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center text-[var(--muted)] transition-colors duration-150 hover:text-[var(--fg)]"
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+      </button>
+      <button
+        id="theme-toggle"
+        type="button"
+        class="icon-btn theme-toggle"
+        aria-label="切换深浅主题"
+        title="切换深浅主题"
+      >
+        <svg
+          class="icon-moon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          <svg
-            class="dark:hidden"
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg
-            class="hidden dark:block"
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-      </nav>
-    </div>
-  </Container>
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg
+          class="icon-sun"
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </nav>
+  </div>
 </header>

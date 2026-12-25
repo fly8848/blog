@@ -8,9 +8,6 @@ interface Props {
 const { text = AI_DISCLOSURE } = Astro.props;
 ---
 
-<aside
-  class="not-prose border-l border-[var(--line)] pl-3 text-[0.8125rem] leading-relaxed text-[var(--muted)]"
-  data-pagefind-ignore
->
+<aside class="disclosure" data-pagefind-ignore>
   {text}
 </aside>

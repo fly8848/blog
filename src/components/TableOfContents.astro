@@ -28,14 +28,10 @@ for (const heading of headings) {
 }
 ---
 
-<details class="mt-8">
-  <summary
-    class="inline-flex min-h-11 cursor-pointer select-none items-center text-sm text-[var(--muted)] transition-colors duration-150 hover:text-[var(--fg)]"
-  >
-    目录
-  </summary>
-  <nav class="mt-1 border-l border-[var(--line)] pl-4" aria-label="目录">
-    <ul class="space-y-1">
+<details class="toc">
+  <summary>目录</summary>
+  <nav class="toc-nav" aria-label="目录">
+    <ul>
       {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
     </ul>
   </nav>

@@ -118,6 +118,16 @@ const { title, description, image } = Astro.props;
     });
   }
 
+  function wrapTables() {
+    document.querySelectorAll(".article-body > table").forEach(function (table) {
+      if (table.closest(".table-wrap")) return;
+      var wrapper = document.createElement("div");
+      wrapper.className = "table-wrap";
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var themeButton = document.getElementById("theme-toggle");
     if (themeButton) {
@@ -142,6 +152,7 @@ const { title, description, image } = Astro.props;
     });
 
     addCopyCodeButtons();
+    wrapTables();
     setGiscusTheme();
   });
 </script>

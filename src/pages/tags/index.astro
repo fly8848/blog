@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
 import { TAGS } from "@consts";
 import { href } from "@lib/url";
 
@@ -17,36 +16,29 @@ const tags = [...counts.entries()].sort(([a], [b]) => a.localeCompare(b));
 ---
 
 <Layout title={TAGS.TITLE} description={TAGS.DESCRIPTION}>
-  <Container>
-    <div class="space-y-8 pt-2">
-      <h1
-        class="text-[1.75rem] font-semibold leading-tight tracking-tight text-[var(--fg)]"
-      >
-        标签
-      </h1>
-      {
-        tags.length === 0 ? (
-          <p class="text-sm text-[var(--muted)]">
-            还没有已发布的文章，暂无标签。
-          </p>
-        ) : (
-          <ul class="flex flex-wrap gap-x-6 gap-y-1">
-            {tags.map(([tag, count]) => (
-              <li>
-                <a
-                  href={href(`/tags/${tag}`)}
-                  class="inline-flex min-h-11 items-center gap-1.5 text-[var(--fg)] no-underline transition-colors duration-150 hover:text-[var(--accent)]"
-                >
-                  {tag}
-                  <span class="font-mono text-[0.8125rem] text-[var(--muted)]">
-                    {count}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
+  <div class="page-head">
+    <div class="wrap">
+      <div class="kicker">TAGS · 标签</div>
+      <h1>标签</h1>
     </div>
-  </Container>
+  </div>
+
+  <div class="wrap">
+    {
+      tags.length === 0 ? (
+        <p class="empty-note">还没有已发布的文章，暂无标签。</p>
+      ) : (
+        <ul class="tag-list">
+          {tags.map(([tag, count]) => (
+            <li>
+              <a href={href(`/tags/${tag}`)} class="tag-chip">
+                {tag}
+                <span class="tag-count">{count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
 </Layout>
