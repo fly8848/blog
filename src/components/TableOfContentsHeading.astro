@@ -1,5 +1,11 @@
 ---
-import type { TocHeading } from "./TableOfContents.astro";
+export interface TocHeading {
+  depth: number;
+  slug: string;
+  text: string;
+  number?: string;
+  subheadings: TocHeading[];
+}
 
 interface Props {
   heading: TocHeading;
@@ -9,13 +15,19 @@ const { heading } = Astro.props;
 ---
 
 <li>
-  <a href={`#${heading.slug}`}>{heading.text}</a>
+  <a class="toc-link" href={`#${heading.slug}`}>
+    <span class="toc-no">{heading.number ?? ""}</span>
+    <span>{heading.text}</span>
+  </a>
   {
     heading.subheadings.length > 0 && (
       <ul class="toc-sub">
         {heading.subheadings.map((subheading) => (
           <li>
-            <a href={`#${subheading.slug}`}>{subheading.text}</a>
+            <a class="toc-link toc-sub-link" href={`#${subheading.slug}`}>
+              <span class="toc-no" aria-hidden="true"></span>
+              <span>{subheading.text}</span>
+            </a>
           </li>
         ))}
       </ul>

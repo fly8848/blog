@@ -16,92 +16,88 @@ const nav = [
 ];
 ---
 
-<header class="site-header">
-  <div class="nav-inner">
-    <a href={href("/")} class="brand">
-      <span class="brand-dot" aria-hidden="true"></span>
-      {SITE.TITLE}
-    </a>
-    <nav class="site-nav" aria-label="主导航">
-      {
-        nav.map((item) => (
-          <a
-            href={href(item.path)}
-            aria-current={isCurrent(item.path) ? "page" : undefined}
-          >
-            {item.label}
-          </a>
-        ))
-      }
-      <button
-        id="magnifying-glass"
-        type="button"
-        class="icon-btn"
-        aria-label="搜索"
-        title="搜索"
+<header class="topbar">
+  <a class="brand" href={href("/")} aria-label={`${SITE.TITLE} — 返回首页`}>
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">{SITE.TITLE}</span>
+  </a>
+  <nav class="topbar-nav" aria-label="主导航">
+    {
+      nav.map((item) => (
+        <a
+          href={href(item.path)}
+          aria-current={isCurrent(item.path) ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="topbar-actions">
+    <span class="meta topbar-read" id="read-meter" hidden><span id="pct">0</span>%</span>
+    <button
+      id="magnifying-glass"
+      class="btn"
+      type="button"
+      aria-label="搜索"
+      title="搜索"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-3.5-3.5"></path>
-        </svg>
-      </button>
-      <button
-        id="theme-toggle"
-        type="button"
-        class="icon-btn theme-toggle"
-        aria-label="切换深浅主题"
-        title="切换深浅主题"
-      >
-        <svg
-          class="icon-moon"
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <svg
-          class="icon-sun"
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-      </button>
-    </nav>
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+    </button>
+    <button
+      id="settings-btn"
+      class="btn"
+      type="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+      aria-controls="settings"
+      aria-label="阅读设置"
+      title="阅读设置"
+    >
+      <span aria-hidden="true">Aa</span>
+    </button>
   </div>
+  <div class="progress-track" aria-hidden="true"><span id="progress"></span></div>
 </header>
+
+<div class="settings" id="settings" hidden>
+  <div class="set-row">
+    <span class="set-label" id="lbl-size">字号</span>
+    <div class="stepper" role="group" aria-labelledby="lbl-size">
+      <button type="button" id="size-minus" data-step="-1" aria-label="减小字号">−</button>
+      <output id="size-value" for="size-minus size-plus">100%</output>
+      <button type="button" id="size-plus" data-step="1" aria-label="增大字号">+</button>
+    </div>
+  </div>
+  <div class="set-row">
+    <span class="set-label" id="lbl-leading">行距</span>
+    <div class="seg" role="group" aria-labelledby="lbl-leading">
+      <button type="button" data-leading="tight" aria-pressed="false">紧凑</button>
+      <button type="button" data-leading="regular" aria-pressed="true">适中</button>
+      <button type="button" data-leading="airy" aria-pressed="false">宽松</button>
+    </div>
+  </div>
+  <div class="set-row">
+    <span class="set-label" id="lbl-tone">纸色</span>
+    <div class="seg" role="group" aria-labelledby="lbl-tone">
+      <button type="button" data-tone="paper" aria-pressed="true"><span class="swatch" aria-hidden="true"></span>纸白</button>
+      <button type="button" data-tone="warm" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>暖纸</button>
+      <button type="button" data-tone="dusk" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>夜读</button>
+    </div>
+  </div>
+  <p class="set-note">设置只保存在这台设备上。</p>
+</div>

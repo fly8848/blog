@@ -14,13 +14,14 @@ const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" id="top">
   <head>
     <Head title={`${title} | ${SITE.TITLE}`} description={description} />
   </head>
   <body>
+    <a class="skip" href="#main">跳到正文</a>
     <Header />
-    <main>
+    <main id="main">
       <slot />
     </main>
     <Footer />

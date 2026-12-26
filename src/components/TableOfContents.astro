@@ -1,5 +1,7 @@
 ---
-import TableOfContentsHeading from "./TableOfContentsHeading.astro";
+import TableOfContentsHeading, {
+  type TocHeading,
+} from "./TableOfContentsHeading.astro";
 
 export interface Heading {
   depth: number;
@@ -7,20 +9,35 @@ export interface Heading {
   text: string;
 }
 
-export interface TocHeading extends Heading {
-  subheadings: TocHeading[];
-}
-
 interface Props {
   headings: Heading[];
+  issue?: string;
 }
 
-const { headings } = Astro.props;
+const { headings, issue = "笔记" } = Astro.props;
+
+const ROMAN = [
+  "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
+  "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX",
+];
+function roman(n: number): string {
+  return ROMAN[n - 1] ?? String(n);
+}
+
+/** Headings that already carry their own numbering don't need a roman prefix. */
+function hasOwnNumber(text: string): boolean {
+  return /^\s*(?:[一二三四五六七八九十百零〇两]+[、.．:：]|\d+[、.．)）:：]|\d+\s)/.test(
+    text,
+  );
+}
 
 const toc: TocHeading[] = [];
+let sectionNo = 0;
 for (const heading of headings) {
   const node: TocHeading = { ...heading, subheadings: [] };
   if (heading.depth === 2 || toc.length === 0) {
+    sectionNo += 1;
+    node.number = hasOwnNumber(heading.text) ? '' : roman(sectionNo);
     toc.push(node);
   } else {
     toc[toc.length - 1].subheadings.push(node);
@@ -28,11 +45,23 @@ for (const heading of headings) {
 }
 ---
 
-<details class="toc">
-  <summary>目录</summary>
-  <nav class="toc-nav" aria-label="目录">
-    <ul>
-      {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
-    </ul>
-  </nav>
-</details>
+<aside class="rail" aria-label="目录" data-pagefind-ignore>
+  <div class="rail-head">
+    <span class="rail-title">目录</span>
+    <span class="rail-issue">{issue}</span>
+  </div>
+  <ol>
+    {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
+  </ol>
+  <div class="rail-foot">
+    <span class="meta">阅读进度</span>
+    <output id="rail-pct">0%</output>
+  </div>
+</aside>
+
+<nav class="toc-inline" aria-label="目录" data-pagefind-ignore>
+  <span class="rail-title">本文目录</span>
+  <ol>
+    {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
+  </ol>
+</nav>

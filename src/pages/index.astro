@@ -13,12 +13,15 @@ const blog = (await getCollection("blog"))
 
 <Layout title={HOME.TITLE} description={HOME.DESCRIPTION}>
   <section class="hero">
-    <div class="hero-inner">
-      <div class="kicker">FDE · 实践笔记</div>
-      <h1>fly<span class="em">8848</span></h1>
-      <p class="subtitle">
-        .NET 出身，正在转向 FDE（Forward Deployed Engineer）。这里只记录真实项目里做过的选择、踩过的坑和复盘后的做法。
-      </p>
+    <div class="wrap">
+      <header class="essay-head">
+        <p class="kicker">FDE · 实践笔记</p>
+        <h1>fly8848</h1>
+        <p class="dek">
+          .NET 出身，正在转向 FDE（Forward Deployed Engineer）。这里只记录真实项目里做过的选择、踩过的坑和复盘后的做法。
+        </p>
+        <div class="rule-double" role="presentation"></div>
+      </header>
     </div>
   </section>
 

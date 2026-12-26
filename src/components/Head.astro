@@ -55,33 +55,56 @@ const { title, description, image } = Astro.props;
 <link href={href("/pagefind/pagefind-ui.css")} rel="stylesheet" />
 <script is:inline src={href("/pagefind/pagefind-ui.js")}></script>
 
-<!-- Apply the stored or system theme before first paint -->
+<!-- 首绘前应用纸色与字号行高 -->
 <script is:inline>
   (function () {
+    var SIZES = [16.5, 18, 19.5, 21, 22.5, 24];
+    var LEADING = { tight: 1.45, regular: 1.68, airy: 1.9 };
+    var TONES = ["paper", "warm", "dusk"];
+    var root = document.documentElement;
+    var saved = null;
     try {
-      var stored = localStorage.getItem("theme");
-      var dark =
-        stored === "dark" ||
-        (stored !== "light" &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches);
-      document.documentElement.classList.toggle("dark", dark);
+      saved = JSON.parse(localStorage.getItem("folio.reader") || "null");
     } catch (e) {}
+    if (!saved || typeof saved !== "object") saved = {};
+
+    var size = saved.size;
+    if (typeof size !== "number" || size % 1 !== 0 || size < 0 || size >= SIZES.length) size = 2;
+    var leading = Object.prototype.hasOwnProperty.call(LEADING, saved.leading)
+      ? saved.leading
+      : "regular";
+
+    var tone;
+    if (TONES.indexOf(saved.tone) !== -1) {
+      tone = saved.tone;
+    } else {
+      var old = null;
+      try {
+        old = localStorage.getItem("theme");
+      } catch (e) {}
+      var prefersDark =
+        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      tone = old === "dark" || prefersDark ? "dusk" : "paper";
+    }
+
+    root.setAttribute("data-paper", tone);
+    root.style.setProperty("--body-size", SIZES[size] + "px");
+    root.style.setProperty("--body-leading", String(LEADING[leading]));
   })();
 </script>
 
 <script is:inline>
+  var FOLIO_KEY = "folio.reader";
+  var FOLIO_SIZES = [16.5, 18, 19.5, 21, 22.5, 24];
+  var FOLIO_LEADING = { tight: 1.45, regular: 1.68, airy: 1.9 };
+
   function setGiscusTheme() {
     var giscus = document.querySelector(".giscus-frame");
     if (!giscus) return;
-    var isDark = document.documentElement.classList.contains("dark");
+    var isDark = document.documentElement.getAttribute("data-paper") === "dusk";
     var url = new URL(giscus.src);
     url.searchParams.set("theme", isDark ? "dark" : "light");
     giscus.src = url.toString();
-  }
-
-  function applyTheme(dark) {
-    document.documentElement.classList.toggle("dark", dark);
-    setGiscusTheme();
   }
 
   function addCopyCodeButtons() {
@@ -129,30 +152,100 @@ const { title, description, image } = Astro.props;
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    var themeButton = document.getElementById("theme-toggle");
-    if (themeButton) {
-      themeButton.addEventListener("click", function () {
-        var next = !document.documentElement.classList.contains("dark");
-        try {
-          localStorage.setItem("theme", next ? "dark" : "light");
-        } catch (e) {}
-        applyTheme(next);
+    var root = document.documentElement;
+    var $ = function (id) { return document.getElementById(id); };
+    var TONES = ["paper", "warm", "dusk"];
+
+    var saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(FOLIO_KEY) || "null");
+    } catch (e) {}
+    if (!saved || typeof saved !== "object") saved = {};
+
+    var size = saved.size;
+    if (typeof size !== "number" || size % 1 !== 0 || size < 0 || size >= FOLIO_SIZES.length) size = 2;
+    var leading = Object.prototype.hasOwnProperty.call(FOLIO_LEADING, saved.leading)
+      ? saved.leading
+      : "regular";
+    var tone = root.getAttribute("data-paper");
+    if (TONES.indexOf(tone) === -1) tone = "paper";
+
+    var state = { size: size, leading: leading, tone: tone };
+    var panel = $("settings");
+    var settingsBtn = $("settings-btn");
+    var sizeValue = $("size-value");
+    var minus = $("size-minus");
+    var plus = $("size-plus");
+    var toneBtns = document.querySelectorAll("#settings [data-tone]");
+    var leadingBtns = document.querySelectorAll("#settings [data-leading]");
+
+    function apply() {
+      root.setAttribute("data-paper", state.tone);
+      root.style.setProperty("--body-size", FOLIO_SIZES[state.size] + "px");
+      root.style.setProperty("--body-leading", String(FOLIO_LEADING[state.leading]));
+      if (sizeValue) {
+        sizeValue.textContent =
+          Math.round((FOLIO_SIZES[state.size] / FOLIO_SIZES[2]) * 100) + "%";
+      }
+      if (minus) minus.disabled = state.size === 0;
+      if (plus) plus.disabled = state.size === FOLIO_SIZES.length - 1;
+      toneBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.tone === state.tone));
+      });
+      leadingBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.leading === state.leading));
+      });
+      try {
+        localStorage.setItem(FOLIO_KEY, JSON.stringify(state));
+      } catch (e) {}
+      setGiscusTheme();
+    }
+
+    function setPanel(open) {
+      if (!panel || !settingsBtn) return;
+      panel.hidden = !open;
+      settingsBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    document.querySelectorAll("#settings [data-step]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var next = state.size + Number(b.dataset.step);
+        state.size = Math.min(FOLIO_SIZES.length - 1, Math.max(0, next));
+        apply();
+      });
+    });
+    leadingBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.leading = b.dataset.leading;
+        apply();
+      });
+    });
+    toneBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.tone = b.dataset.tone;
+        apply();
+      });
+    });
+
+    if (settingsBtn && panel) {
+      settingsBtn.addEventListener("click", function () {
+        setPanel(panel.hidden);
+      });
+      document.addEventListener("click", function (e) {
+        if (panel.hidden) return;
+        if (panel.contains(e.target) || settingsBtn.contains(e.target)) return;
+        setPanel(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !panel.hidden) {
+          setPanel(false);
+          settingsBtn.focus();
+        }
       });
     }
 
-    var media = window.matchMedia("(prefers-color-scheme: dark)");
-    media.addEventListener("change", function (event) {
-      var stored = null;
-      try {
-        stored = localStorage.getItem("theme");
-      } catch (e) {}
-      if (stored !== "light" && stored !== "dark") {
-        applyTheme(event.matches);
-      }
-    });
-
     addCopyCodeButtons();
     wrapTables();
-    setGiscusTheme();
+    apply();
   });
 </script>
