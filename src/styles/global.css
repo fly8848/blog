@@ -103,6 +103,8 @@ html[data-paper='dusk'] {
 :root {
   --body-size: 19.5px;
   --body-leading: 1.68;
+  --reader-scale: 1;
+  --leading-scale: 1;
   --topbar-h: 60px;
   --rail-w: 172px;
 
@@ -152,7 +154,7 @@ html[data-paper='dusk'] {
 }
 
 html {
-  font-size: 16px;
+  font-size: calc(16px * var(--reader-scale));
   background: var(--paper);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--topbar-h) + 26px);
@@ -172,8 +174,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--reading);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: calc(1.6 * var(--leading-scale));
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color 0.18s linear, color 0.18s linear;
@@ -760,7 +762,7 @@ textarea {
   font-family: var(--display);
   font-weight: 400;
   font-size: clamp(1.25rem, 1.7vw, 1.4rem);
-  line-height: 1.4;
+  line-height: calc(1.4 * var(--leading-scale));
   color: var(--ink-soft);
 }
 
@@ -1122,7 +1124,7 @@ textarea {
   background: none;
   font-family: var(--reading);
   font-size: 0.8rem;
-  line-height: 1.65;
+  line-height: calc(1.65 * var(--leading-scale));
   color: var(--ink-soft);
 }
 
@@ -1403,7 +1405,7 @@ textarea {
   font-family: var(--display);
   font-size: 1.32rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: calc(1.2 * var(--leading-scale));
   color: var(--ink);
   transition: color 0.12s linear;
 }
@@ -1450,7 +1452,7 @@ textarea {
   margin: 0.35rem 0 0;
   font-family: var(--reading);
   font-size: 0.9rem;
-  line-height: 1.66;
+  line-height: calc(1.66 * var(--leading-scale));
   color: var(--ink-soft);
 }
 
@@ -1467,13 +1469,13 @@ textarea {
 .about-body {
   font-family: var(--reading);
   font-size: 1rem;
-  line-height: 1.85;
+  line-height: calc(1.85 * var(--leading-scale));
 }
 
 .about-lead p:first-child {
   font-family: var(--display);
   font-size: 1.3rem;
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--leading-scale));
   color: var(--ink-soft);
 }
 
@@ -1547,7 +1549,7 @@ textarea {
   padding: 0.4rem 0 0.4rem 1rem;
   border-left: 2px solid var(--accent);
   color: var(--ink-soft);
-  line-height: 1.75;
+  line-height: calc(1.75 * var(--leading-scale));
 }
 
 /* ---------- colophon ---------- */

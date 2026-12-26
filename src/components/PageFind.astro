@@ -51,15 +51,35 @@ import Search from "astro-pagefind/components/Search";
       openPagefind();
     });
 
+  function isEditableElement(el) {
+    if (!el) return false;
+    var tag = el.tagName && el.tagName.toUpperCase();
+    return (
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "SELECT" ||
+      el.isContentEditable === true
+    );
+  }
+
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closePagefind();
+      return;
+    }
+
     if (
-      e.key === "/" ||
-      ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")
+      isEditableElement(e.target) ||
+      isEditableElement(document.activeElement)
     ) {
+      return;
+    }
+
+    var isSlash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+    var isCommandK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+    if (isSlash || isCommandK) {
       e.preventDefault();
       openPagefind();
-    } else if (e.key === "Escape") {
-      closePagefind();
     }
   });
 

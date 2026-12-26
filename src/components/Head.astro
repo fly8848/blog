@@ -90,6 +90,8 @@ const { title, description, image } = Astro.props;
     root.setAttribute("data-paper", tone);
     root.style.setProperty("--body-size", SIZES[size] + "px");
     root.style.setProperty("--body-leading", String(LEADING[leading]));
+    root.style.setProperty("--reader-scale", String(SIZES[size] / SIZES[2]));
+    root.style.setProperty("--leading-scale", String(LEADING[leading] / LEADING.regular));
   })();
 </script>
 
@@ -183,6 +185,8 @@ const { title, description, image } = Astro.props;
       root.setAttribute("data-paper", state.tone);
       root.style.setProperty("--body-size", FOLIO_SIZES[state.size] + "px");
       root.style.setProperty("--body-leading", String(FOLIO_LEADING[state.leading]));
+      root.style.setProperty("--reader-scale", String(FOLIO_SIZES[state.size] / FOLIO_SIZES[2]));
+      root.style.setProperty("--leading-scale", String(FOLIO_LEADING[state.leading] / FOLIO_LEADING.regular));
       if (sizeValue) {
         sizeValue.textContent =
           Math.round((FOLIO_SIZES[state.size] / FOLIO_SIZES[2]) * 100) + "%";
