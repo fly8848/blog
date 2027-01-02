@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="zh-CN" id="top"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="/blog/favicon.svg"><meta name="generator" content="Astro v6.1.3"><!-- Canonical URL --><link rel="canonical" href="https://fly8848.github.io/blog/posts/interaction-and-testing/"><!-- Primary Meta Tags --><title>交互与测试：先让人愿意用，再别把好用的弄坏 | fly8848</title><meta name="title" content="交互与测试：先让人愿意用，再别把好用的弄坏 | fly8848"><meta name="description" content="AI 把功能做便宜之后，做出来只是开始：交互决定有没有人用，测试决定改完之后会不会把好用的弄坏；单元测试行覆盖 100% 全绿也拦不住 8 处契约漂移，覆盖率只说明代码跑过，实现和验证要分开，验证者只交候选清单。"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://fly8848.github.io/blog/posts/interaction-and-testing/"><meta property="og:title" content="交互与测试：先让人愿意用，再别把好用的弄坏 | fly8848"><meta property="og:description" content="AI 把功能做便宜之后，做出来只是开始：交互决定有没有人用，测试决定改完之后会不会把好用的弄坏；单元测试行覆盖 100% 全绿也拦不住 8 处契约漂移，覆盖率只说明代码跑过，实现和验证要分开，验证者只交候选清单。"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://fly8848.github.io/blog/posts/interaction-and-testing/"><meta property="twitter:title" content="交互与测试：先让人愿意用，再别把好用的弄坏 | fly8848"><meta property="twitter:description" content="AI 把功能做便宜之后，做出来只是开始：交互决定有没有人用，测试决定改完之后会不会把好用的弄坏；单元测试行覆盖 100% 全绿也拦不住 8 处契约漂移，覆盖率只说明代码跑过，实现和验证要分开，验证者只交候选清单。"><!-- PageFind assets --><link href="/blog/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/blog/pagefind/pagefind-ui.js"></script><link rel="stylesheet" href="/blog/_astro/Layout.lXwvzO5F.css">
+<style>.disclosure{font-size:13px;line-height:1.7;color:var(--muted);padding:16px 18px;border:1px solid var(--line);border-radius:6px;margin:0 0 24px;background:var(--paper)}
+</style>
+<link rel="stylesheet" href="/blog/_astro/_..CVuE55S9.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="topbar"> <div class="topbar-inner"> <a class="brand" href="https://github.com/fly8848" target="_blank" rel="noopener" aria-label="fly8848 — GitHub"> <span class="brand-name">fly8848</span> </a> <nav class="topbar-nav" aria-label="主导航"> <a href="/blog/">首页</a> <a href="/blog/posts" aria-current="page">文章</a>  </nav> <div class="topbar-actions"> <button id="magnifying-glass" class="btn" type="button" aria-label="搜索" title="搜索"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle> <path d="m20 20-3.5-3.5"></path> </svg> </button> <aside data-pagefind-ignore> <div id="backdrop" class="search-backdrop" hidden> <div id="pagefind-container" class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索"> <div id="search" class="pagefind-ui pagefind-init" data-pagefind-ui data-bundle-path="/blog/pagefind/" data-ui-options="{&#34;showImages&#34;:false,&#34;excerptLength&#34;:15,&#34;resetStyles&#34;:false}"></div> <script type="module" src="/blog/_astro/Search.astro_astro_type_script_index_0_lang.C69OTnAh.js"></script> <div class="search-hint">按 Esc 或点击空白处关闭</div> </div> </div> </aside> <script>
+  var magnifyingGlass = document.getElementById("magnifying-glass");
+  var backdrop = document.getElementById("backdrop");
+
+  function openPagefind() {
+    var searchDiv = document.getElementById("search");
+    if (!searchDiv) return;
+    var search = searchDiv.querySelector("input");
+    setTimeout(function () {
+      search && search.focus();
+    }, 0);
+    backdrop && backdrop.removeAttribute("hidden");
+  }
+
+  function closePagefind() {
+    var searchDiv = document.getElementById("search");
+    var search = searchDiv && searchDiv.querySelector("input");
+    if (search) search.value = "";
+    backdrop && backdrop.setAttribute("hidden", "");
+  }
+
+  magnifyingGlass &&
+    magnifyingGlass.addEventListener("click", function () {
+      openPagefind();
+    });
+
+  function isEditableElement(el) {
+    if (!el) return false;
+    var tag = el.tagName && el.tagName.toUpperCase();
+    return (
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "SELECT" ||
+      el.isContentEditable === true
+    );
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closePagefind();
+      return;
+    }
+
+    if (
+      isEditableElement(e.target) ||
+      isEditableElement(document.activeElement)
+    ) {
+      return;
+    }
+
+    var isSlash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+    var isCommandK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+    if (isSlash || isCommandK) {
+      e.preventDefault();
+      openPagefind();
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (event.target.classList.contains("pagefind-ui__result-link")) {
+      closePagefind();
+    }
+  });
+
+  backdrop &&
+    backdrop.addEventListener("click", function (event) {
+      if (!event.target.closest("#pagefind-container")) {
+        closePagefind();
+      }
+    });
+</script> </div> </div> </header> <main id="main">  <div class="post-shell"> <aside class="rail" aria-label="目录" data-pagefind-ignore><nav class="rail-nav"><p class="rail-title">目录</p><ol><li><a class="toc-link" href="#一结论先行功能做完只是开始修完-bug-不等于它不会回来">一、结论先行：功能做完只是开始，修完 bug 不等于它不会回来</a></li><li><a class="toc-link" href="#二桥搭通了两天后自己拆了">二、桥搭通了，两天后自己拆了</a></li><li><a class="toc-link" href="#三博客上的三个小毛病">三、博客上的三个小毛病</a></li><li><a class="toc-link" href="#四少让人付成本少让小毛病添堵">四、少让人付成本，少让小毛病添堵</a></li><li><a class="toc-link" href="#五过阵子还有没有人在用">五、过阵子还有没有人在用</a></li><li><a class="toc-link" href="#六可观测先让问题现形还要能定位">六、可观测：先让问题现形，还要能定位</a></li><li><a class="toc-link" href="#七可复现让-agent-真点一遍换谁跑都一样">七、可复现：让 Agent 真点一遍，换谁跑都一样</a></li><li><a class="toc-link" href="#八可解决从修一处到加一道门禁">八、可解决：从修一处到加一道门禁</a></li><li><a class="toc-link" href="#九100-单测覆盖的翻车测试锁住的是误解">九、100% 单测覆盖的翻车：测试锁住的是误解</a></li><li><a class="toc-link" href="#十为什么覆盖率是假安全感">十、为什么覆盖率是假安全感</a></li><li><a class="toc-link" href="#十一怎么改实现不写测试验证另起一摊">十一、怎么改：实现不写测试，验证另起一摊</a></li><li><a class="toc-link" href="#十二审核有边界验证者也会错">十二、审核有边界，验证者也会错</a></li><li><a class="toc-link" href="#十三几个例子">十三、几个例子</a></li><li><a class="toc-link" href="#十四想法池还没做先记下">十四、想法池：还没做、先记下</a></li><li><a class="toc-link" href="#十五收束测试管改完没变坏交互管有没有人用">十五、收束：测试管改完没变坏，交互管有没有人用</a></li></ol></nav></aside><details class="toc-inline" data-pagefind-ignore><summary>目录</summary><ol><li><a class="toc-link" href="#一结论先行功能做完只是开始修完-bug-不等于它不会回来">一、结论先行：功能做完只是开始，修完 bug 不等于它不会回来</a></li><li><a class="toc-link" href="#二桥搭通了两天后自己拆了">二、桥搭通了，两天后自己拆了</a></li><li><a class="toc-link" href="#三博客上的三个小毛病">三、博客上的三个小毛病</a></li><li><a class="toc-link" href="#四少让人付成本少让小毛病添堵">四、少让人付成本，少让小毛病添堵</a></li><li><a class="toc-link" href="#五过阵子还有没有人在用">五、过阵子还有没有人在用</a></li><li><a class="toc-link" href="#六可观测先让问题现形还要能定位">六、可观测：先让问题现形，还要能定位</a></li><li><a class="toc-link" href="#七可复现让-agent-真点一遍换谁跑都一样">七、可复现：让 Agent 真点一遍，换谁跑都一样</a></li><li><a class="toc-link" href="#八可解决从修一处到加一道门禁">八、可解决：从修一处到加一道门禁</a></li><li><a class="toc-link" href="#九100-单测覆盖的翻车测试锁住的是误解">九、100% 单测覆盖的翻车：测试锁住的是误解</a></li><li><a class="toc-link" href="#十为什么覆盖率是假安全感">十、为什么覆盖率是假安全感</a></li><li><a class="toc-link" href="#十一怎么改实现不写测试验证另起一摊">十一、怎么改：实现不写测试，验证另起一摊</a></li><li><a class="toc-link" href="#十二审核有边界验证者也会错">十二、审核有边界，验证者也会错</a></li><li><a class="toc-link" href="#十三几个例子">十三、几个例子</a></li><li><a class="toc-link" href="#十四想法池还没做先记下">十四、想法池：还没做、先记下</a></li><li><a class="toc-link" href="#十五收束测试管改完没变坏交互管有没有人用">十五、收束：测试管改完没变坏，交互管有没有人用</a></li></ol></details> <article class="essay post-article" id="essay"> <header class="essay-head">  <h1>交互与测试：先让人愿意用，再别把好用的弄坏</h1> <p class="dek">AI 把功能做便宜之后，做出来只是开始：交互决定有没有人用，测试决定改完之后会不会把好用的弄坏；单元测试行覆盖 100% 全绿也拦不住 8 处契约漂移，覆盖率只说明代码跑过，实现和验证要分开，验证者只交候选清单。</p> <p class="byline meta"> <span class="who"><time datetime="2026-12-30T00:00:00.000Z">2026-12-30</time></span>  <span class="diamond" aria-hidden="true"></span> <span>约 12 分钟读完</span>  </p> <aside class="disclosure" data-pagefind-ignore> 实践说明：本文结论来自我的实际项目与踩坑；成稿使用语音输入 + AI 整理润色，其中的事实、代码与判断均由我复核。欢迎指出问题。 </aside> </header> <aside class="summary-card" aria-label="一图看懂"> <p class="summary-card-title">一图看懂</p> <p class="summary-card-lead">AI 把功能做便宜之后，做出来只是开始：我给云端 AI 助手搭的桥功能全通，却因为日常维护太麻烦两天后自己拆了；博客页面功能都在，却有三个小毛病把人劝退。把好用的锁住靠测试：先让问题可观测、可复现，再走五步把一处修补变成一道门禁；但单元测试行覆盖 100% 全绿仍漏掉 8 处契约漂移，其中一处还被测试锁成正确行为，所以实现和验证要分开，验证者只交候选清单。覆盖率只说明代码跑过；改一轮要多久归开发速度，有没有人愿意用归交互。</p> <ol class="summary-card-list"> <li class="summary-card-item"> <span class="summary-card-label">先过交互这关</span> <span class="summary-card-text">同类一多，第一眼顺不顺、第一步麻不麻烦决定别人点不点；少一步、不用重新学、别被小毛病拦住</span> </li><li class="summary-card-item"> <span class="summary-card-label">测试锁不变量</span> <span class="summary-card-text">可观测、可复现、可解决：把毛病变成数值证据，换谁跑都一样，再把不变量写成断言接进门禁</span> </li><li class="summary-card-item"> <span class="summary-card-label">全绿不等于对</span> <span class="summary-card-text">行覆盖 100% 只说明代码被执行过；测试和实现同源时，全绿和行为是错的可以同时成立</span> </li><li class="summary-card-item"> <span class="summary-card-label">实现与验证分开</span> <span class="summary-card-text">实现阶段不碰测试和规格；验证另起独立上下文，只交候选清单，不下结论</span> </li><li class="summary-card-item"> <span class="summary-card-label">覆盖率看改动那块</span> <span class="summary-card-text">补测后模块行覆盖只涨不到一个点（76.34% 到 76.94%）；真正该看的是这次改动触及部分的分支覆盖</span> </li><li class="summary-card-item"> <span class="summary-card-label">审核有边界</span> <span class="summary-card-text">只按可达输入、被违反的约束和可复现实证拦截；信息缺口只提问不拦；验证者的结论也要核对</span> </li> </ol> </aside> <div class="article-body"> <h2 id="一结论先行功能做完只是开始修完-bug-不等于它不会回来">一、结论先行：功能做完只是开始，修完 bug 不等于它不会回来</h2>
+<p>同一个领域里同类一多的时候，别人为什么先用你？不是先听你讲能覆盖哪些需求、对接哪些业务，而是先看第一步顺不顺手、点进去做得糙不糙。AI 把写代码变便宜之后，做出一个能跑的东西不难，难的是有人用。功能做完只是开始，没人用往往不是功能少，是第一眼不顺手、第一步太麻烦，或者被一个小毛病劝退。少一步、不用重新学、点了有反应，这些不写在功能清单上，却决定用户点不点、留不留。</p>
+<p>反过来，把已经好用的东西守住也一样难。修完那一刻只是这一处修好了，不代表以后不会再犯。测试锁的是「不该变的东西」，也就是不变量：不管内部怎么改，对外都得照样成立的规矩。把行为写成断言，每次改动由机器替你点一遍、跑一遍，坏了就红。</p>
+<p>两件事一前一后：交互决定有没有人用，测试决定改完之后会不会把好用的弄坏。我自己碰到的几件事正好对上：一件是给自己搭的工具，功能全通还是被自己拆了；一件是页面功能都在，点起来不对劲；还有一次是实现者自己的单元测试行覆盖 100% 全绿，对照规格却核出 8 处不一致。</p>
+<h2 id="二桥搭通了两天后自己拆了">二、桥搭通了，两天后自己拆了</h2>
+<p>为了把云端的 AI 助手接到本机干活，我装了一只连接器，把组网也打通了，又加了一个定时唤醒的计划任务。装完验证：身份、目录、读文件三个接口都返回 200；定时唤醒连着跑了七条，全部回了 ok。</p>
+<p>用了两天，我嫌它别扭，把连接器连同组网、计划任务整套卸了，只留云助手本身。</p>
+<p>功能是我自己一项项验过的，可我这个唯一的用户没留住。为了用上它，前面得先立起连接器、组网、唤醒桥几样东西，平时还得靠计划任务叫醒。这笔账算不过来，功能再全也留不住人。</p>
+<h2 id="三博客上的三个小毛病">三、博客上的三个小毛病</h2>
+<p>云助手桥是搭起来和日常维护太麻烦，博客这三个问题则是另一头：功能都在，点起来不对劲。博客前几轮改版，我先在线上把每个功能真点了一遍，抓到一个问题；后来做视觉和布局回归，又抓出两个，前后三个真 bug。</p>
+<p>第一个，搜索框里输入 <code>a/b</code>，出来的是 <code>ab</code>。全局的 <code>/</code> 快捷键把输入框里的斜杠吃掉了，用户打一个路径，字段里就少一截，还没报错。</p>
+<p>第二个，首页内容少，却出了滚动条，页脚上方空一大块。页面明明白白就那么点东西，滑到底什么也没有，第一眼就像没做完。</p>
+<p>第三个，页脚和右下角各有一个「返回顶部」，滚到底的时候，右下角那个正好压住页脚文字。两个入口做同一件事，还挡住了字。</p>
+<p>这三个单拎出来都不大，不影响主流程跑通，凑在一起就是「这东西糙」。我自己碰到这种页面，不会先去分是快捷键冲突还是样式没铺全，直接就关掉了。</p>
+<h2 id="四少让人付成本少让小毛病添堵">四、少让人付成本，少让小毛病添堵</h2>
+<p>落到做法上，一头是少让人付成本：能默认好就默认好，能在原来的习惯上加就加，别让人为了用你改配置、记新词、多查一层；另一头是少让小毛病添堵：全局快捷键先让出输入框，内容少也把高度收住，同一件事只留一个入口，固定按钮别挡字。</p>
+<p>怎么把这些坑锁住不再回来：真点一遍，把不该变的东西写成断言。</p>
+<h2 id="五过阵子还有没有人在用">五、过阵子还有没有人在用</h2>
+<p>回归检查守住的是页面别出毛病，可页面没毛病也不等于有人用。自己搭的工具也好、改过的页面也好，验收看的是过阵子还有没有人愿意点开、接着用；新鲜劲过去还愿意用，才算真进了日常。</p>
+<p>刚改完的东西还看不出有没有人用，先不打分。</p>
+<p>功能越容易做，交互越是分出高下的地方：少一步、不用重新学、别被小毛病拦住，人才会点进来并留下来。而「别把好用的弄坏」这一半，靠人眼盯着看不住，得落到下面的测试上。</p>
+<h2 id="六可观测先让问题现形还要能定位">六、可观测：先让问题现形，还要能定位</h2>
+<p>修 bug 之前先得看见它。人眼盯截图能看出「别扭」，但说不清是哪条规则坏了；可观测就是把「别扭」变成能定位的证据。</p>
+<p>最直接的是把页面量出来：有没有横向溢出、分隔线对不对齐、短页页脚有没有贴底、有没有无字的空块、有没有重复的入口、可点击目标够不够大、文字和背景的对比度够不够。遮挡别靠两张截图争，看那个坐标最上层到底是谁、和别的元素有没有相交。</p>
+<p>流程里的黑盒靠日志照出来：在第三方调用、数据库查询这些数据流转点先把日志铺满，再让 Agent 放开跑各种场景，看调试日志代替逐行调试；日志顺序对、看得见过程、数得出来，就算过了第一关，「日志就是测试」。</p>
+<p>客户端那一侧，要多问一句：用户到底点了哪些元素？前端埋点记下点击元素、版本号和设备码，一键导出操作路径；用户说不清自己点了哪儿时，照着这条路径重放就行。再进一步，可以定时上报到后端，按设备码去重，前提是让客户知情。</p>
+<p>修过的坑顺手记成「现象 → 根因 → 不变量」表，下次按着测。</p>
+<h2 id="七可复现让-agent-真点一遍换谁跑都一样">七、可复现：让 Agent 真点一遍，换谁跑都一样</h2>
+<p>看得见之后，下一步是让同一件事换个人、换台机器也能照着重来一遍。端到端测试（E2E）就是替人真点：不只点主流程，容易坏的交互在桌面和手机上都要真点；页面从宽到窄分几档扫，标准断点之间的中间宽度也量，免得只在常见尺寸刚好正常。整套收成一条命令，本地能跑，代码提交后自动跑检查的流水线（CI）里也跑同一组核心断言，不靠人眼。</p>
+<p>环境上要小心两个坑。一是搜索这类依赖构建产物的功能，必须测构建产物，只在本地开发服务器里点测不到；二是部署后可能短时间旧页面配新资源，跑测前关掉缓存，把这个变量掐掉。</p>
+<p>规则和技能也要能重来：改完换台机器、开个没聊过的新会话，从零跑一遍还能过才算数。</p>
+<p>线上导出的点击路径能照着复现；录屏时带上页面元素轨迹（DOM trace）喂给 AI，能起草 E2E 用例，断言还得人来核对。验货还能再往前一步，交给「客户分身」：一个只读的浏览器 agent 站在客户视角，把要验收的流程自己点一遍、挑毛病；技术不难，难在像不像真客户。</p>
+<h2 id="八可解决从修一处到加一道门禁">八、可解决：从修一处到加一道门禁</h2>
+<p>能复现之后，还得让它下次别再犯。做法是五步，不修单点：症状 → 缺陷类别 → 全站同类扫描 → 不变量 → 自动化。先把一个现象归到类别（视觉一致性、遮挡、响应式、可访问性、状态遗漏），再用脚本在所有页面和多个尺寸上扫同类；同类多处出现就先找共同根因，修完把不变量写进套件。</p>
+<p>规则也能变成门禁：把能机械检查的规则写成脚本，接在构建前，报错像编译报错一样给规则名、位置和原文；报错只能改被检查的内容，不许改检查绕过。</p>
+<p>最后一条：断言要真的在每次改动时跑，才算门禁；躺在本地、没进自动流水线的，只能算心安。</p>
+<h2 id="九100-单测覆盖的翻车测试锁住的是误解">九、100% 单测覆盖的翻车：测试锁住的是误解</h2>
+<p>门禁能把坑锁住，可要是锁的本身是错的，就另当别论。那次改动出在一个支付对账服务上，规格里写清了超窗后到账该怎么算。实现者一边写实现，一边把测试也写了，目标类行覆盖到 100%，全绿，交付时看不出问题。</p>
+<p>后来另起一个 agent 做独立验证：可以读实现，再拿规格逐条对，核出 8 处对不上。其中一处是测试把「超窗后到账照常结算」写成了正确行为，而规格的判据正好相反，测试锁住的不是契约，是误解。</p>
+<p>根因不复杂：实现和测试出自同一个 agent，共享同一份误解。测试复述的是实现者以为的预期，不是外部的契约；它越贴合实现，越不可能把实现和规格的偏差照出来。</p>
+<h2 id="十为什么覆盖率是假安全感">十、为什么覆盖率是假安全感</h2>
+<p>覆盖率量的是「哪几行执行过」，不是「行为对不对」。一行跑过，只说明路径走到、没抛异常；它和外面的约定一致不一致，覆盖率不管。覆盖率能告诉你哪些分支没走到，却回答不了写下的断言本身对不对；断言和实现出自同一份理解，覆盖再高也只是把同一个误解多跑了几遍。所以测试和实现同源时，「全绿加高覆盖」和「行为是错的」能同时成立。</p>
+<p>那次补测前后的数字也说明问题：模块行覆盖只从 76.34% 涨到 76.94%，不到一个点；但改动真正触及的那块，分支覆盖才补到 100%。盯着模块总数容易安心，看改动碰到的部分才有用。</p>
+<p>还有个边界：仓储层里那条原子更新的旧写法没有自动化保护，改回去，测试照样全绿。测试跑过的地方和真正容易坏的地方，常常不是同一块。</p>
+<h2 id="十一怎么改实现不写测试验证另起一摊">十一、怎么改：实现不写测试，验证另起一摊</h2>
+<p>改法三条。第一，实现阶段不写测试：实现的人只写实现，不写测试也不改规格；测试的动机和写实现绑在一起，就会不自觉去证明「我写的是对的」。第二，验证另起一个独立上下文的 agent，可以读实现，照着规格挑不一致。第三，验证者交的是候选清单，列出哪里对不上、依据是什么、怎么复现，成不成立、怎么改由人核对后拍板。</p>
+<p>规格也跟着分三层：判据是人的意图，写清做什么、不做什么、怎么算完成；契约是跨系统要对齐的东西，存量里已有的直接复用；知识缓存是实现细节，实现完再让独立验证者反推，不指望一开始写全。自己补测试看着省事，代价是同一个理解被确认两遍，偏差被盖得更严。</p>
+<p>人工核对那几条候选时我发现，最费劲的不是判断它说得对不对，而是顺着它的依据把「为什么对不上」自己走一遍——走得通才拍板，走不通就退回，退回有时还得回去问清楚再核。这 8 处对齐的过程里还顺带翻出一些过期的旧条目，清理旧账从专门抽时间做的专项，变成了验证时的顺手活。</p>
+<h2 id="十二审核有边界验证者也会错">十二、审核有边界，验证者也会错</h2>
+<p>独立验证不等于可以随便挑刺。我现在的规矩是：只凭三类东西拦截——能拿到的输入、被违反的约束、能复现的实证；三者占一条才拦，只是信息缺口就只提问，不拦；缺上下文又爱挑刺的独立者，产出的是噪音和返工。这条规矩是从前面踩的坑推出来的，还没做过对照实测，先立住。</p>
+<p>边界定完还得承认，验证者也会错：那次对抗验证的 6 条发现里，1 条是假阳性，1 条归因不准；同一轮我手工核对的答案键，也有 1 条真错。所以验证者的结论同样要核，不能它说什么就是什么。边界不是把验证者捆住，而是让每次拦截都说得清依据：依据够就拦，依据不够就明说是缺口，不硬凑结论。</p>
+<p>顺手也给验证做了减法：身份从五个缩到两个，只留主会话干活，加一个专职只读核查的；多数身份只加编排开销，判断质量没跟着涨。</p>
+<p>回到那 8 处不一致：测试全绿、覆盖满格，只是执行过的证据，不是契约成立的证据。要让契约真被锁住，写实现和做验证得分开，验证者只交候选清单，审核只按能验证的依据拦截，连验证者的结论也要核对。</p>
+<h2 id="十三几个例子">十三、几个例子</h2>
+<p><strong>博客这套</strong>（三个毛病前面写过，这里只说怎么落成检查）：</p>
+<ul>
+<li>可观测：脚本量布局（溢出、对齐、贴底、空块、重复入口、点击目标）和对比度；遮挡看那个坐标最上层是谁。</li>
+<li>可复现：本地真点桌面和手机，扫几档宽度；一套命令本地和 CI 跑同一组核心断言，本地全量、CI 只跑核心；搜索依赖构建产物，所以只在构建后测，跑前关缓存。</li>
+<li>规则门禁：文案规则做成构建前的检查，报错指到规则、文件和行号。它也翻过车——早先禁中文标点，逼得正文用空格分句，后来改回了正常标点。</li>
+<li>空白：有些检查只在本地手动跑，没进 CI；搜索框里 <code>/</code> 被吞的 bug 修了还没写断言；短页不会撑出滚动条没断言，页脚贴底只在页面本来就短时才顺带验；没有截图 diff；CI 和部署各跑各的，浏览器测试挂了网站照样会发。</li>
+</ul>
+<p><strong>另外两次教训</strong>（不是博客，来自之前的工作）：</p>
+<ul>
+<li>验证也会错：一次接口核对，独立验证报的 6 条里有误报，自己手工核对的结果也有真错。</li>
+<li>测试会跟着实现腐化：一次下线旧功能，生产代码净删 26 行，测试反倒删了 61 行。</li>
+</ul>
+<h2 id="十四想法池还没做先记下">十四、想法池：还没做、先记下</h2>
+<ul>
+<li>信任倒金字塔（<a href="https://x.com/poteto/status/2111133080526495985">土豆姐</a>）：把 AI 的判断一层层推到确定性更高的手段，越靠机器、越确定的放越前面——代码库和架构 → 静态分析/类型/lint → 测试和运行时验证 → 自然语言规则 → 人工审查。</li>
+<li>每次纠正 Agent，先问一句：能不能变成一条确定性检查？</li>
+<li>测试准入收窄：只放钉外部格式、错误码、表契约的测试进仓库；钉业务分支的测试会跟实现一起腐化。</li>
+<li>每个修过的 bug 配一条属性测试（不写死几个例子，随机灌各种输入看规矩破没破），把边界打穿；历史 bug 单子可以成批喂给 AI，先收成第一版用例，再挑能钉住外部行为的进套件。</li>
+</ul>
+<p>想法先放这儿慢慢试。</p>
+<h2 id="十五收束测试管改完没变坏交互管有没有人用">十五、收束：测试管改完没变坏，交互管有没有人用</h2>
+<p>测试守的是「改完没变坏」：有没有人愿意用归交互，改一轮要多久归开发速度。交互那头，少一步、不用重新学、别被小毛病拦住，人才会点进来并留下来；测试这头，把不变量写成断言接进门禁，换谁跑都一样，改完之后好用的东西才不会被自己改坏。两头合起来才是一件事：先让人愿意用，再别把好用的弄坏。</p> </div>  <nav class="post-nav" aria-label="文章导航"><a href="/blog/posts/data-and-gateway" class="post-nav-card"><span class="label">上一篇</span><span class="title">数据与网关：丢不起的守得住，露在公网的守成第一道门</span></a><a href="/blog/posts/ai-workflow" class="post-nav-card next"><span class="label">下一篇</span><span class="title">AI 工作流：规矩会过期，聊过要分清，先调研再动手，复盘要减重</span></a></nav>  </article> </div> <script>
+  function addCopyCodeButtons() {
+    var copyButtonLabel = "复制";
+
+    document.querySelectorAll("pre").forEach(function (codeBlock) {
+      if (codeBlock.closest(".code-block")) return;
+
+      var wrapper = document.createElement("div");
+      wrapper.className = "code-block";
+      codeBlock.parentNode.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      var copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.className = "copy-code";
+      copyButton.setAttribute("aria-label", "复制代码");
+      copyButton.textContent = copyButtonLabel;
+
+      copyButton.addEventListener("click", async function () {
+        var code = codeBlock.querySelector("code") || codeBlock;
+        try {
+          await navigator.clipboard.writeText(code.innerText);
+          copyButton.textContent = "已复制";
+        } catch (e) {
+          copyButton.textContent = "复制失败";
+        }
+        setTimeout(function () {
+          copyButton.textContent = copyButtonLabel;
+        }, 2000);
+      });
+
+      wrapper.appendChild(copyButton);
+    });
+  }
+
+  function wrapTables() {
+    document.querySelectorAll(".article-body > table").forEach(function (table) {
+      if (table.closest(".table-wrap")) return;
+      var wrapper = document.createElement("div");
+      wrapper.className = "table-wrap";
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    addCopyCodeButtons();
+    wrapTables();
+  });
+</script> <button id="back-top" type="button" aria-label="返回顶部" title="返回顶部">
+↑
+</button> <script>
+    (function () {
+      var backTop = document.getElementById("back-top");
+      var reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      var headings = Array.from(
+        document.querySelectorAll(".article-body h2[id], .article-body h3[id]"),
+      );
+      var tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+
+      function update() {
+        var y = window.scrollY || document.documentElement.scrollTop || 0;
+        if (backTop) backTop.classList.toggle("show", y > 480);
+
+        var currentId = headings.length ? headings[0].id : null;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= 120) {
+            currentId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+        var doc = document.documentElement;
+        if (headings.length && y + window.innerHeight >= doc.scrollHeight - 2) {
+          currentId = headings[headings.length - 1].id;
+        }
+        tocLinks.forEach(function (link) {
+          link.classList.toggle(
+            "active",
+            currentId !== null && link.getAttribute("href") === "#" + currentId,
+          );
+        });
+      }
+
+      var ticking = false;
+      function schedule() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          ticking = false;
+          update();
+        });
+      }
+
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+
+      if (backTop) {
+        backTop.addEventListener("click", function () {
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+        });
+      }
+
+      update();
+    })();
+  </script>  </main> <footer class="colophon"> <div class="wrap colophon-inner"> <ul class="f-links"> <li> <a href="/blog/rss.xml" target="_self"> RSS </a> </li> </ul> <div class="colophon-base"> <span class="meta">© 2027 fly8848 · 基于 <a href="https://github.com/trevortylerlee/astro-micro" target="_blank" rel="noopener">Astro Micro</a></span> </div> </div> </footer> </body></html>

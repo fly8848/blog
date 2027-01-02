@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="zh-CN" id="top"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="/blog/favicon.svg"><meta name="generator" content="Astro v6.1.3"><!-- Canonical URL --><link rel="canonical" href="https://fly8848.github.io/blog/posts/development-speed/"><!-- Primary Meta Tags --><title>开发速度：先量再改，按复用分档，并行干活，只认证据 | fly8848</title><meta name="title" content="开发速度：先量再改，按复用分档，并行干活，只认证据 | fly8848"><meta name="description" content="AI 编码慢就旁路拆时间账、先证伪再改；工程化按复用次数分档，低成本基线永远开；一个人用总控加 Worker 把等待叠起来；验收只认证据，主观题交人拍板"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://fly8848.github.io/blog/posts/development-speed/"><meta property="og:title" content="开发速度：先量再改，按复用分档，并行干活，只认证据 | fly8848"><meta property="og:description" content="AI 编码慢就旁路拆时间账、先证伪再改；工程化按复用次数分档，低成本基线永远开；一个人用总控加 Worker 把等待叠起来；验收只认证据，主观题交人拍板"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://fly8848.github.io/blog/posts/development-speed/"><meta property="twitter:title" content="开发速度：先量再改，按复用分档，并行干活，只认证据 | fly8848"><meta property="twitter:description" content="AI 编码慢就旁路拆时间账、先证伪再改；工程化按复用次数分档，低成本基线永远开；一个人用总控加 Worker 把等待叠起来；验收只认证据，主观题交人拍板"><!-- PageFind assets --><link href="/blog/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/blog/pagefind/pagefind-ui.js"></script><link rel="stylesheet" href="/blog/_astro/Layout.lXwvzO5F.css">
+<style>.disclosure{font-size:13px;line-height:1.7;color:var(--muted);padding:16px 18px;border:1px solid var(--line);border-radius:6px;margin:0 0 24px;background:var(--paper)}
+</style>
+<link rel="stylesheet" href="/blog/_astro/_..CVuE55S9.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="topbar"> <div class="topbar-inner"> <a class="brand" href="https://github.com/fly8848" target="_blank" rel="noopener" aria-label="fly8848 — GitHub"> <span class="brand-name">fly8848</span> </a> <nav class="topbar-nav" aria-label="主导航"> <a href="/blog/">首页</a> <a href="/blog/posts" aria-current="page">文章</a>  </nav> <div class="topbar-actions"> <button id="magnifying-glass" class="btn" type="button" aria-label="搜索" title="搜索"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle> <path d="m20 20-3.5-3.5"></path> </svg> </button> <aside data-pagefind-ignore> <div id="backdrop" class="search-backdrop" hidden> <div id="pagefind-container" class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索"> <div id="search" class="pagefind-ui pagefind-init" data-pagefind-ui data-bundle-path="/blog/pagefind/" data-ui-options="{&#34;showImages&#34;:false,&#34;excerptLength&#34;:15,&#34;resetStyles&#34;:false}"></div> <script type="module" src="/blog/_astro/Search.astro_astro_type_script_index_0_lang.C69OTnAh.js"></script> <div class="search-hint">按 Esc 或点击空白处关闭</div> </div> </div> </aside> <script>
+  var magnifyingGlass = document.getElementById("magnifying-glass");
+  var backdrop = document.getElementById("backdrop");
+
+  function openPagefind() {
+    var searchDiv = document.getElementById("search");
+    if (!searchDiv) return;
+    var search = searchDiv.querySelector("input");
+    setTimeout(function () {
+      search && search.focus();
+    }, 0);
+    backdrop && backdrop.removeAttribute("hidden");
+  }
+
+  function closePagefind() {
+    var searchDiv = document.getElementById("search");
+    var search = searchDiv && searchDiv.querySelector("input");
+    if (search) search.value = "";
+    backdrop && backdrop.setAttribute("hidden", "");
+  }
+
+  magnifyingGlass &&
+    magnifyingGlass.addEventListener("click", function () {
+      openPagefind();
+    });
+
+  function isEditableElement(el) {
+    if (!el) return false;
+    var tag = el.tagName && el.tagName.toUpperCase();
+    return (
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "SELECT" ||
+      el.isContentEditable === true
+    );
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closePagefind();
+      return;
+    }
+
+    if (
+      isEditableElement(e.target) ||
+      isEditableElement(document.activeElement)
+    ) {
+      return;
+    }
+
+    var isSlash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+    var isCommandK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+    if (isSlash || isCommandK) {
+      e.preventDefault();
+      openPagefind();
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (event.target.classList.contains("pagefind-ui__result-link")) {
+      closePagefind();
+    }
+  });
+
+  backdrop &&
+    backdrop.addEventListener("click", function (event) {
+      if (!event.target.closest("#pagefind-container")) {
+        closePagefind();
+      }
+    });
+</script> </div> </div> </header> <main id="main">  <div class="post-shell"> <aside class="rail" aria-label="目录" data-pagefind-ignore><nav class="rail-nav"><p class="rail-title">目录</p><ol><li><a class="toc-link" href="#一先给结论慢要量工程化看复用人盯一个窗口验收只认证据">一、先给结论：慢要量，工程化看复用，人盯一个窗口，验收只认证据</a></li><li><a class="toc-link" href="#二拆时间账先定口径再旁路读日志">二、拆时间账：先定口径，再旁路读日志</a></li><li><a class="toc-link" href="#三量出来的三个转折">三、量出来的三个转折</a></li><li><a class="toc-link" href="#四改了哪几处先证伪再动刀">四、改了哪几处：先证伪，再动刀</a></li><li><a class="toc-link" href="#五这笔账的边界数不可照搬方法可以搬走">五、这笔账的边界：数不可照搬，方法可以搬走</a></li><li><a class="toc-link" href="#六工程化按复用次数分档看复用不看项目大小">六、工程化按复用次数分档：看复用，不看项目大小</a></li><li><a class="toc-link" href="#七三档怎么分分界是第二个依赖者">七、三档怎么分：分界是第二个依赖者</a></li><li><a class="toc-link" href="#八不该省的永远开真正要权衡的只有四样">八、不该省的永远开，真正要权衡的只有四样</a></li><li><a class="toc-link" href="#九两个误判和动手顺序">九、两个误判和动手顺序</a></li><li><a class="toc-link" href="#十拿我手头的两样东西对一下">十、拿我手头的两样东西对一下</a></li><li><a class="toc-link" href="#十一一个人盯多个-agent总控加-worker把等待叠起来">十一、一个人盯多个 Agent：总控加 Worker，把等待叠起来</a></li><li><a class="toc-link" href="#十二为什么用总控加-worker省的是注意力和上下文">十二、为什么用总控加 Worker：省的是注意力和上下文</a></li><li><a class="toc-link" href="#十三什么时候拆什么时候不拆">十三、什么时候拆，什么时候不拆</a></li><li><a class="toc-link" href="#十四任务单与验收总控不能只信汇报">十四、任务单与验收：总控不能只信汇报</a></li><li><a class="toc-link" href="#十五节奏模型分工与代价">十五、节奏、模型分工与代价</a></li><li><a class="toc-link" href="#十六我现在这套怎么跑">十六、我现在这套怎么跑</a></li><li><a class="toc-link" href="#十七并行之后卡在做完了三个字">十七、并行之后，卡在「做完了」三个字</a></li><li><a class="toc-link" href="#十八怎么算完成写清楚一次只问一件">十八、怎么算完成：写清楚，一次只问一件</a></li><li><a class="toc-link" href="#十九主观题不交给它自己评">十九、主观题不交给它自己评</a></li><li><a class="toc-link" href="#二十这么做之后人从盯过程改成盯结果">二十、这么做之后：人从盯过程改成盯结果</a></li></ol></nav></aside><details class="toc-inline" data-pagefind-ignore><summary>目录</summary><ol><li><a class="toc-link" href="#一先给结论慢要量工程化看复用人盯一个窗口验收只认证据">一、先给结论：慢要量，工程化看复用，人盯一个窗口，验收只认证据</a></li><li><a class="toc-link" href="#二拆时间账先定口径再旁路读日志">二、拆时间账：先定口径，再旁路读日志</a></li><li><a class="toc-link" href="#三量出来的三个转折">三、量出来的三个转折</a></li><li><a class="toc-link" href="#四改了哪几处先证伪再动刀">四、改了哪几处：先证伪，再动刀</a></li><li><a class="toc-link" href="#五这笔账的边界数不可照搬方法可以搬走">五、这笔账的边界：数不可照搬，方法可以搬走</a></li><li><a class="toc-link" href="#六工程化按复用次数分档看复用不看项目大小">六、工程化按复用次数分档：看复用，不看项目大小</a></li><li><a class="toc-link" href="#七三档怎么分分界是第二个依赖者">七、三档怎么分：分界是第二个依赖者</a></li><li><a class="toc-link" href="#八不该省的永远开真正要权衡的只有四样">八、不该省的永远开，真正要权衡的只有四样</a></li><li><a class="toc-link" href="#九两个误判和动手顺序">九、两个误判和动手顺序</a></li><li><a class="toc-link" href="#十拿我手头的两样东西对一下">十、拿我手头的两样东西对一下</a></li><li><a class="toc-link" href="#十一一个人盯多个-agent总控加-worker把等待叠起来">十一、一个人盯多个 Agent：总控加 Worker，把等待叠起来</a></li><li><a class="toc-link" href="#十二为什么用总控加-worker省的是注意力和上下文">十二、为什么用总控加 Worker：省的是注意力和上下文</a></li><li><a class="toc-link" href="#十三什么时候拆什么时候不拆">十三、什么时候拆，什么时候不拆</a></li><li><a class="toc-link" href="#十四任务单与验收总控不能只信汇报">十四、任务单与验收：总控不能只信汇报</a></li><li><a class="toc-link" href="#十五节奏模型分工与代价">十五、节奏、模型分工与代价</a></li><li><a class="toc-link" href="#十六我现在这套怎么跑">十六、我现在这套怎么跑</a></li><li><a class="toc-link" href="#十七并行之后卡在做完了三个字">十七、并行之后，卡在「做完了」三个字</a></li><li><a class="toc-link" href="#十八怎么算完成写清楚一次只问一件">十八、怎么算完成：写清楚，一次只问一件</a></li><li><a class="toc-link" href="#十九主观题不交给它自己评">十九、主观题不交给它自己评</a></li><li><a class="toc-link" href="#二十这么做之后人从盯过程改成盯结果">二十、这么做之后：人从盯过程改成盯结果</a></li></ol></details> <article class="essay post-article" id="essay"> <header class="essay-head">  <h1>开发速度：先量再改，按复用分档，并行干活，只认证据</h1> <p class="dek">AI 编码慢就旁路拆时间账、先证伪再改；工程化按复用次数分档，低成本基线永远开；一个人用总控加 Worker 把等待叠起来；验收只认证据，主观题交人拍板</p> <p class="byline meta"> <span class="who"><time datetime="2027-01-01T00:00:00.000Z">2027-01-01</time></span>  <span class="diamond" aria-hidden="true"></span> <span>约 20 分钟读完</span>  </p> <aside class="disclosure" data-pagefind-ignore> 实践说明：本文结论来自我的实际项目与踩坑；成稿使用语音输入 + AI 整理润色，其中的事实、代码与判断均由我复核。欢迎指出问题。 </aside> </header> <aside class="summary-card" aria-label="一图看懂"> <p class="summary-card-title">一图看懂</p> <p class="summary-card-lead">把开发速度拆成四笔账：AI 编码慢先旁路读日志拆五片时间账，等首字占 44.2% 而模型吞吐不慢，单次输出上限和自动压缩线都没触发，先证伪再改，不吹整体提速百分比。工程化不按项目大小、按复用次数分档，分界是有没有第二个依赖者，类型检查、格式化、约束、提交记录和密钥红线永远开，只有测试、CI 门禁、抽象层和文档厚度要权衡。AI 能独立干活之后瓶颈是人的注意力，用总控加 Worker 把等待叠起来，能独立、说得清、错了一眼看得出才拆，任务单写清四样、按单验收。总控不能只信口头汇报，验收先写成命令退出码、文件和提交记录，一次只问一件，主观题出几个方案交人拍板。</p> <ol class="summary-card-list"> <li class="summary-card-item"> <span class="summary-card-label">先量再改</span> <span class="summary-card-text">会话日志旁路只读拆成等首字、思考、正文、发工具、工具执行五片，慢在哪一眼看得见，改前改后用同一把尺子</span> </li><li class="summary-card-item"> <span class="summary-card-label">先证伪假设</span> <span class="summary-card-text">单次输出上限 50,000 从未咬到，自动压缩阈值实算 80 万一次没触发；压到 404,464 才真能拦住长上下文</span> </li><li class="summary-card-item"> <span class="summary-card-label">工程化看复用</span> <span class="summary-card-text">三段投入账，分界是第二个依赖者；类型检查、格式化、结构约束、干净提交、密钥红线永远开，只看测试、CI、抽象、文档要不要权衡</span> </li><li class="summary-card-item"> <span class="summary-card-label">能拆才拆</span> <span class="summary-card-text">任务单写清做什么、照什么模板、去哪找、别碰什么；共享编辑只留一个整合者，总控要真读文件核对</span> </li><li class="summary-card-item"> <span class="summary-card-label">只认证据</span> <span class="summary-card-text">口头说「做完了」不算数；验收写成命令退出码、文件、提交记录，一次只问一件，把关只管证据齐不齐</span> </li><li class="summary-card-item"> <span class="summary-card-label">主观题交人</span> <span class="summary-card-text">没有可判定标准的题先出几个小方案或草图，由人一次拍板，落选的不再往下做</span> </li> </ol> </aside> <div class="article-body"> <h2 id="一先给结论慢要量工程化看复用人盯一个窗口验收只认证据">一、先给结论：慢要量，工程化看复用，人盯一个窗口，验收只认证据</h2>
+<p>用 AI 写代码这件事，我攒下的几条做法是连在一起的。觉得慢，先别怪模型，把会话日志拆成时间账，量出瓶颈在哪，先证伪再改。工具和流程做多重，不看项目大小，看会不会被第二次用到、有没有第二个依赖者。AI 能独立干完一整件事之后，新瓶颈是人的注意力，用总控加多个 Worker（各自独立上下文的执行会话）把等待叠起来，人只盯一个窗口。并行跑起来之后卡在「做完了」这三个字，口头回报不算数，验收只认拿得出的证据。</p>
+<p>下面按这个顺序讲，每一段都有量出来的数、踩过的坑和守住的边界。</p>
+<h2 id="二拆时间账先定口径再旁路读日志">二、拆时间账：先定口径，再旁路读日志</h2>
+<p>用 AI 写代码觉得慢，第一反应往往是怪模型不够快、不够聪明。可慢只是体感，瓶颈得量出来才知道。我把连续三天的会话日志拆成时间账之后，发现等第一个 token 出来的时间占了大头，模型生成吞吐本身不慢；「模型本身慢」这个猜测没站住。真正吃时间的，是越滚越长的上下文、从没触发过的保护线，还有一批写糙了的命令和工具。</p>
+<p>拆账之前先定怎么分，免得把人等和机器干活混成一笔糊涂账。我把一次编码会话的活跃时间切成五片：等首字、思考、发工具、正文、工具执行。发工具和正文占比小，看账时合并成一片；工具执行里夹着我等人回答的时间，看账时单独标出来。</p>
+<p>光看五片时间还不够，还要补三块。第一块是缓存命中，看输入里有多少是复用的，但得标清分母，不同口径不能混比。第二块是上下文构成，看对话里装了什么、哪类最占地方。第三块是工具长尾，单次很快的命令堆多了只是小头，真正拖节奏的往往是少数卡住的长调用。</p>
+<p>做法上有一条规矩：旁路只读日志。统计脚本在会话外面读已经落盘的记录，不往代理和工具链里塞埋点，不污染被测对象。同一批日志随时能复算，改前改后也用同一把尺子。</p>
+<h2 id="三量出来的三个转折">三、量出来的三个转折</h2>
+<p>账本架好之后，三天窗口里跑出来的数有三个地方和直觉不一样。</p>
+<p>这三天一共 74 个主会话、4,874 步、486 次人工输入。按五片时间之和算，时间账的分母约 1,525 分钟（窗口总时长另记 1,545 分钟，两个数口径不同，不混着算）；等首字占 44.2%，思考 22.5%，工具执行 24.3%（其中 164 分钟是在等我回答提问），发工具加正文占 9.1%。各分项按原始未取整数字四舍五入，直接相加会略超 100%。这批输入的缓存命中率是 97.9%；这个数只按这批日志算，不能和别处的缓存命中直接比。</p>
+<p>第一个转折：占最大头的 44.2% 是等第一个 token 出来，不是模型生成慢；这段时间包含模型读上下文、排队和启动，而且和上下文规模直接挂钩。上下文小于 2 万时，等首字只要 3.4 秒；超过 30 万时涨到 13.7 秒；这三天的峰值到了 50.8 万。模型自己每秒能吐 186 个 token，生成吞吐本身不慢。再拆上下文构成，48.8% 是历史思考，46.4% 是工具输出，正文只占 4.5%；历史思考回传是协议强制的，不能硬删，能动的只有思考档位和压缩频率。</p>
+<p>第二个转折：原本怀疑输出上限卡住了生成，实测直接证伪。在 4,696 条消息里，最大输出是 45,790 token，单次输出上限设的 50,000 从来没咬到过。去调它没有意义。</p>
+<p>第三个转折：保护线高到形同虚设。自动压缩阈值实算下来是 80 万，三天峰值只到 50.8 万，一次都没触发。上下文一路涨上去，把等首字的时间越拖越长。</p>
+<h2 id="四改了哪几处先证伪再动刀">四、改了哪几处：先证伪，再动刀</h2>
+<p>看清瓶颈和被证伪的假设之后，改动就不靠猜了。</p>
+<p>第一处是压缩阈值：把远高于峰值的保护线降到真能触发的位置，让上下文长到一定程度就主动瘦身，保住近期关键信息。</p>
+<p>第二处是工具写法里的三个慢性病：找文件别再做无边界递归扫描，改成走索引检索；探端口别用容易卡死的高层封装，换成带短超时的直接建连；等进程别用写死的休眠时间，改成轮询进程状态。</p>
+<p>第三处是兜底超时：以前一批命令没有超时保护，卡住就一直等。加上超时参数后，超时会把命令转到后台，不会无限挂死，但后面仍要收尾处理。</p>
+<p>第四处是上下文和规则侧瘦身：只靠提示词写抽象禁令，拦不住高频坏习惯，改成少样本示范配合现成工具。同时合并重叠技能、卸掉不用的插件，减少每次请求固定带的工具描述体积。</p>
+<p>要留一句实话：这些改动里，能对照的几项做了同条件小对照；压缩阈值是按推导改的。没有做一周后同口径的整体复测，所以不会报「整体提速百分之多少」。</p>
+<p>一个例子最能说明账里的问题在哪：最扎眼的是工具长尾，三天里 <code>pwsh</code> 跑了 2,808 次、共 189 分钟，但 164 次超过 10 秒的调用就吃掉了 54% 的 <code>pwsh</code> 时间；34 次超过 60 秒的，又集中在四种写法上：连不上的端口、无边界递归扫描、反复重启、固定 <code>Start-Sleep</code> 等。我没逐条改命令，而是给其中三类换工具、剩下靠超时兜底：4 万个文件找 <code>*.json</code>，递归扫描要 2,500ms，改成索引检索 281ms；探死端口从两分钟不返回，换成带 1.5 秒上限的直接建连；等进程从固定休眠 90 秒，改成轮询后 8ms 返回（前提是进程已经结束，不算等价对比）。这些改动不保证每次都快几十倍，只是把原来纯等的时间压掉。</p>
+<p>另一头是那条从没触发的压缩阈值：实算 80 万、峰值 50.8 万，一次没触发；按推导降到 404,464 之后，上下文超过线才会真正开始瘦身。反例也有：提示词里写「别全仓扫描」，三天照样发生 907 次递归扫描，抽象禁令管不住手，换工具和少样本示范才管用。</p>
+<h2 id="五这笔账的边界数不可照搬方法可以搬走">五、这笔账的边界：数不可照搬，方法可以搬走</h2>
+<p>这笔账只代表我自己的环境：一个人、Windows、自建网关、单一模型，前后三天。换台机器或换个模型，绝对值不能直接照搬；而且我没做一周后的整体复测，那几组小对照只能说明某一步不用再傻等，不等于整条流水线快了几成。</p>
+<p>能搬走的不是这串数，而是拆账的方法和口径：旁路只读日志、切开等首字和模型吞吐、盯住缓存分母、先证伪再改、改完同条件对照。以后再觉得 AI 慢，先别急着换模型或加配置，把账拆开看一眼，往往比猜靠谱。</p>
+<p>时间账量出来的是哪些命令写得糙、哪些保护线没起作用；这些工具和流程到底该做多重，还有一笔账要算，按复用次数分档。</p>
+<h2 id="六工程化按复用次数分档看复用不看项目大小">六、工程化按复用次数分档：看复用，不看项目大小</h2>
+<p>工程化做到多深，不看项目有多大、代码有多少行，看它会不会被复用。</p>
+<p>很多人把工程化当成一条直线，默认越重越慢、能省就省；反过来也有人觉得只要是正经项目，就该从第一天起把全套流程铺满。这两种想法都把判断标准挂错了地方。工程投入其实分三档：低成本的基础动作永远开着，真正要权衡的投入，只看会不会有第二个人依赖它，或者你自己会不会用第二次。</p>
+<p>把「做多重」按复用次数摊开，投入分三段，每一段要的回本条件不一样。第一段是从零到最小闭环，投入是分钟级，当天就能跑出结果、当天回本；这一段把流程做轻、快速闭环，本身就是加速。第二段是从一次跑通到可复用，投入变成小时级，得等你第二次用到它才回本；能明确看到第二单、第二次调用，这笔时间算下来持平甚至加速。第三段是体系化，投入拉到天到周，通常要第三次以上被使用、而且有别人依赖它才回本；要是只跑一次、只有你自己碰，还硬上这一套，就是纯粹的减速。说到底，这不是反对工程化，而是把力气花在算得过账的地方。</p>
+<h2 id="七三档怎么分分界是第二个依赖者">七、三档怎么分：分界是第二个依赖者</h2>
+<p>顺着这三段账往下落，干活可以分成三档：轻量做法（vibe，先跑通再说）、最小工程、完整工程。分界不是体量，是有没有第二个依赖者。</p>
+<p>vibe 档只服务自己、只跑一次。保留能跑通的主链路和不能碰的安全底线；允许放弃测试覆盖、自动门禁、抽象层和厚文档，结果对了就算过关。</p>
+<p>最小工程档针对的是自己会再用第二次，或者要交给第二个人接手的东西。保留清晰的边界、一条关键路径的集成测试和一页能看懂的说明；允许放弃重型抽象和面面俱到的流水线。</p>
+<p>完整工程档面对的是多个依赖者、长期反复改动和调用的东西。一般要第三次以上反复使用、而且有别人依赖它，才轮到这一档。验收清单、独立复查、测试、门禁、抽象和文档都要配齐，因为改坏一次不只影响你自己。</p>
+<p>按这个标准比一下就很清楚：十万行代码要是只服务自己一个人、也不打算再用第二次，停在 vibe 档也成立；反过来，两千行的小工具要是几个团队长期在用，就该上完整档。</p>
+<p>当然，这套分法也有边界：它适合单点交付、个人项目和团队里的通用工具，不适合真正的高风险或强合规场景。那些地方出一次事的代价，远大于省下来的开发时间。</p>
+<h2 id="八不该省的永远开真正要权衡的只有四样">八、不该省的永远开，真正要权衡的只有四样</h2>
+<p>分档之前，得先把一类低成本开销摘出来。它们本来就很便宜，不用跟复用次数讨价还价，哪一档都该开着：</p>
+<ul>
+<li>类型检查、静态代码检查（lint）和代码格式化，随手就能跑，省下的排错时间远大于配置成本。</li>
+<li>表结构或数据结构约束（schema）和数据库约束，把脏数据挡在门外，别指望业务代码每次都记得防。</li>
+<li>一次干净的提交记录（commit），至少让人知道这次改动做了什么，出事好回退。</li>
+<li>安全红线：密钥、访问令牌、内部地址绝不进提交。</li>
+</ul>
+<p>把这些基线垫牢之后，真正需要按复用次数权衡的，其实只有四样：测试覆盖、持续集成（CI，提交后自动跑检查）门禁、抽象层、文档厚度。这四样越往后做越花时间，也越需要靠「会被重复用到」来摊平成本。这里只管一件事：什么时候值得掏这份力气。</p>
+<h2 id="九两个误判和动手顺序">九、两个误判和动手顺序</h2>
+<p>看清要权衡的那四样之后，动手时最容易栽在两个误判上。</p>
+<p>第一个误判是「项目小，所以不用工程化」。正好反了。一个小工具要是三个客户都要用，它比一个只跑一次的大系统更该工程化；一旦改坏，影响的是三个真在用的人。</p>
+<p>第二个误判是「先写完，测试回头再补」。这话在 vibe 档成立，本来就不打算用第二次，验证完就结束。但在最小工程档不成立：只要预期会用到第二次，事后补测试就得先把当初图省事写下的代码重新读懂，算总账比顺手补更贵。</p>
+<p>把误判避开，动手顺序就很直白：先用 vibe 档跑出能演示、能用的东西，别在零验证时提前搭架子；等真的拿到「会用第二次」的信号，再把能复用的部分抽成模板；从第二单开始，把测试、文档和自动门禁顺势补上。一句话，流程跟着复用走，不跟着项目大小走。</p>
+<h2 id="十拿我手头的两样东西对一下">十、拿我手头的两样东西对一下</h2>
+<p>这套标准放到具体东西上一样成立。博客这套要反复发布，也会一直被人读到，不是跑一次就扔的玩意，所以值得上构建前检查、端到端测试和 CI 门禁：改坏一次，读者先撞上。反过来，我随手写来解决一次问题的小脚本，不配这套东西，跑完这次就结束，补测试、搭流水线纯属给自己找事。</p>
+<p>开发流程本身也是这么分的。我把同一套流程写了两版，一版工程版，一版 vibe 版；每次开工前不看任务大小，只问一句：这东西会不会被第二个人用，或者我自己会不会用第二次。会，走工程版；不会，走 vibe 版。工程化不是越重越好，也不是能省则省，而是把投入放进真正会被反复用到的地方。</p>
+<p>流程分档管的是活该做多重；可一个人手里同时开着好几件活的时候，先卡住的不是流程，是注意力。</p>
+<h2 id="十一一个人盯多个-agent总控加-worker把等待叠起来">十一、一个人盯多个 Agent：总控加 Worker，把等待叠起来</h2>
+<p>AI 越来越能独立干完一整件事之后，新的瓶颈不再是写代码有多快，而是一个人的注意力。以前是我等一个窗口跑完，现在是几个窗口同时在跑、同时在说话，我根本看不过来。</p>
+<p>我的办法是「总控 + Worker（各自独立上下文的执行会话）」：把等待时间叠到一起，自己平时只盯一个窗口。不过并行不是免费的，也不是什么活都该拆。能拆才拆，拆了就要写清任务单、留一个整合者、按单验收；它省的是我的注意力，代价是更高的 token 用量和实打实的协调成本。</p>
+<h2 id="十二为什么用总控加-worker省的是注意力和上下文">十二、为什么用总控加 Worker：省的是注意力和上下文</h2>
+<p>把等待叠起来这件事，如果靠我自己开几个窗口来回切，很快就会撞墙。我自己同时盯 3 到 5 个线程就很吃力，一旦几个会话一起吐消息，我既记不住哪条做到哪一步，也容易把刚出来的结论看漏。</p>
+<p>换成分层之后，分工就简单多了。总控只跟我聊，专心做拆活、派活和收结果；每个 Worker 都是独立会话、独立上下文，各自扛自己的子任务，需要时还能再开自己的子代理或子会话。</p>
+<p>这样我只需要盯总控这一个窗口，不用在几个页面间来回跳；总控的上下文也干净，不会被每个子任务的中间过程塞满。代价同样摆在明面上：每个持久的 Worker 都背着一份完整会话，并行跑起来会更烧 token，总控收完结果还得花功夫核对。</p>
+<h2 id="十三什么时候拆什么时候不拆">十三、什么时候拆，什么时候不拆</h2>
+<p>既然总控加 Worker 有额外成本，那就不能遇到什么活都往外派。我现在的筛选标准只有一条：同时满足独立、说得清、数量多、错了一眼看得出，才拆出去并行。</p>
+<p>反过来，两类活不拆。一类是一张桌子放得下的小活，拆出去光写清楚需求就比自己做完还慢；另一类是一步等一步的串行任务，后一步必须等前一步的结果，强行并行只会多出交接摩擦。</p>
+<p>碰到共享编辑更要收紧。多个 Worker 同时改同一处，结果多半是互相打架，最后还得人肉收拾。并行可以分头查、分头起草，真正落到同一份东西上的改动，只留一个整合者动手。</p>
+<h2 id="十四任务单与验收总控不能只信汇报">十四、任务单与验收：总控不能只信汇报</h2>
+<p>确定要拆之后，下一步是把每一单写明白，不能甩一句「帮我看看」就派出去。一张合格的任务单至少写清四样东西：做什么、照什么模板或样文做、去哪找材料、以及别碰什么。边界写死了，Worker 才不会各按各的理解发挥。</p>
+<p>派出去的活收回来时，验收就照着任务单逐条对，不靠感觉。更关键的一条规矩是，总控必须自己打开文件去核对真实改动和证据，不能只看 Worker 交上来的文字汇报。汇报写得再顺，也不等于文件真改对了、材料真找准了。</p>
+<h2 id="十五节奏模型分工与代价">十五、节奏、模型分工与代价</h2>
+<p>任务单和验收立住了，并行跑起来之后还得管住节奏、分工和失控风险。</p>
+<p>反馈节奏上，干完一个就立刻回一个，别攒齐了再一起报。每次回复压在 1 到 3 句，说清四件事：谁干完的、结论是什么、证据在哪、下一步干什么。攒成一大坨往外倒，要么我走神没看，要么先出来的那条直接被后面的消息刷走。</p>
+<p>数量和模型都要克制。不要图快一次开几十个并发，主动派活比放任系统自动炸开更好控；模型上按活配价，便宜模型干只读调研、重复整理这类大头活，贵模型留在总控拿主意、定取舍。碰到要持续跑直到验收通过的循环任务，先把验收条件写成能机器判的检查项和命令退出码；实在判不了的，拿不准就停下来交人，别让模型自己跟自己辩论「这一条到底算不算完」。</p>
+<p>算总账的话，并行换来的是人少盯着干等、上下文不乱；多付出的则是持续会话的 token 开销，还有拆单、合并和核对的精力。</p>
+<h2 id="十六我现在这套怎么跑">十六、我现在这套怎么跑</h2>
+<p>我现在用的是 OMP 的 vibe 模式：一个总控配几个持久的 Worker，我只盯总控。主动派活一直开着，自动并行也开着；3 条独立的只读调研能被自动拆成 3 个子任务、一次派 3 个 Worker 同时叫醒，链路能跑通。但见过别人一次任务拉起 50 个子代理的例子，怕失控，实际干活还是靠任务单和数量约束看着。</p>
+<p>除了总控，干活的大头交给便宜模型：只读调研、整理这类活先派给它。第一次试跑还翻过车——总控看不到那个模型，悄悄回落到了别的模型；把它补进可见列表后再试，4 次请求每次 1.2 到 3.2 秒，就都落在目标模型上了。我写长文时也是这样开出来的：开几个只读调研员分头查资料，各自把证据压成短摘要，再由总控合起来核对。</p>
+<p>一个人盯多个 Agent，重点从来不是能同时开出多少个窗口，而是让人的注意力跟得上、让每一单的结果验得住、让花费不飘。注意力省下来之后，最后一道关口是验收：Worker 说「做完了」，到底算不算做完。</p>
+<h2 id="十七并行之后卡在做完了三个字">十七、并行之后，卡在「做完了」三个字</h2>
+<p>总控加 Worker 把并行等待叠了起来，人只盯一个窗口。等真跑起来，新的卡点马上冒出来：Worker 说「做完了」，这算不算做完？</p>
+<p>我的答案是：长任务里口头回报不算数，得看拿得出的东西。动手之前先把「什么算完成」写清楚，每一项都要有能查的东西托底；没有证据，就是没做完。我现在盯任务就是这么来的：先写清单，再照着清单一项一项要证据。</p>
+<p>为什么只认证据不认口述？因为「做完了」这三个字太便宜，谁都能说。Worker 嘴上说做了，可能其实没做，也可能只做了一半；说「跑过测试」，不等于测试通过；说「提交了」，也不等于提交的是对的那批改动。工具调用顺下来、任务看起来收尾，都不代表结果站得住。</p>
+<p>我翻到的公开案例里也常见这几类翻车：提测的版本主要流程都跑不通；上线后才发现漏了配置脚本；改完没通知测试，演示时流程直接断了。这些不是不会做，是漏了一步，而漏掉的那一步，恰好在「我做完了」的口头汇报里被抹平。这些是我盯任务时最怕的情况：不是它不会做，是它说做完了，你当场也没法拆穿。</p>
+<p>再加上长任务越跑越久，代码、报错、改动记录会把上下文塞满，早先交代的流程容易落到后面，它也容易忘步骤、提前收工。光靠开头叮嘱一遍，拦不住。口头汇报还有个麻烦：它把「做了什么」和「做完了」混在同一句话里，听的人一时分不出哪句是事实、哪句是判断。</p>
+<h2 id="十八怎么算完成写清楚一次只问一件">十八、怎么算完成：写清楚，一次只问一件</h2>
+<p>既然口头靠不住，验收就不能等它全部说完再一次性对表。我定的规矩是把「什么算完成」提前写成一条条，每条都落到能查的东西上：命令和退出码、文件、提交记录。写不成可查的，就不算验收条件。</p>
+<p>「测试了吗」「提交了吗」这种是非题也不行，得换成能判定的问法：「测试了吗」变成「测试命令退出码为 0」，「提交了吗」变成给出提交版本号，再说清改了哪几个文件。答得出来就是过，答不出来就是没过，没有中间地带。</p>
+<p>问的时候一次只问一件，每轮把整份清单重新摆到它面前，别指望它自己记住还剩哪几步。比如清单有五项，这一轮只问其中一项：本地测试那条，命令退出码是多少，把输出贴出来。问题和要交的东西一次说清楚，它回完这一条，再问下一条。它回的证据我当场记下来，不靠回头翻聊天记录找。清单每轮都是新的输入，没证据就是没过。要是一口气把所有项都问完，它多半回一句「都完成了」，漏掉的那步还是看不见。</p>
+<p>卡住了就停下来交给人定去向，不硬推着往下走。上报前先把两样东西说清：卡在哪一项、缺什么证据，比如「第三项缺测试退出码，已经重问几次，停在这儿等你定」。它也可以直接说没做、卡住了，这是合法的回答，但不能跳过这一项。</p>
+<p>还有一条边界：把关的人只管证据齐不齐，不审东西好不好。代码对不对、页面顺不顺眼，交给测试、评审或人；让把关的顺便评价质量，它会变成另一个自说自话的裁判。</p>
+<h2 id="十九主观题不交给它自己评">十九、主观题不交给它自己评</h2>
+<p>可查的题有证据兜底，那没有可判定标准的题怎么办？页面好不好看、文案顺不顺、方案选哪个，这些写不成一条命令。这时候别让它自己评自己，那等于既当运动员又当裁判；它说好，你信不过，它说不好，也未必是你要的。</p>
+<p>我也是这么定的：先并行出几个小的、能看的方案或草图，每版只做够判断的那一点，不必做得完整，够看出方向就行；收上来的是候选和位置，由人看完一次拍板。选中哪个，哪个再往下做完整的；落选的到这儿就停，不再投入。人只在两个地方介入：主观题挑版本，以及卡住时定去向，中间不掺和。</p>
+<h2 id="二十这么做之后人从盯过程改成盯结果">二十、这么做之后：人从盯过程改成盯结果</h2>
+<p>这么盯了一阵，最大的变化是判断变简单了：以前要听它讲一大段过程，再去猜哪句可信；现在每轮只看一样东西，证据在就是过，不在就是没过，我也不用记它说过什么。口头汇报再顺也绕不过去，漏掉的那一步会早在某一项上卡住，而不是拖到演示的时候才发现。人从盯过程改成盯结果，省下来的注意力还能放回别的事上。测试管改动有没有把好用的弄坏，验收口径管做完没做完看证据。</p>
+<p>回到开头那四件事：慢要拆时间账量出来，工程化按复用次数分档，注意力靠总控加 Worker 省在一个窗口上，验收只认拿得出的证据。四件事合起来是一句：把快的部分交给并行的会话和便宜模型，把判对错的标准攥在能查的东西和人手里。</p> </div>  <nav class="post-nav" aria-label="文章导航"><a href="/blog/posts/ai-workflow" class="post-nav-card"><span class="label">上一篇</span><span class="title">AI 工作流：规矩会过期，聊过要分清，先调研再动手，复盘要减重</span></a></nav>  </article> </div> <script>
+  function addCopyCodeButtons() {
+    var copyButtonLabel = "复制";
+
+    document.querySelectorAll("pre").forEach(function (codeBlock) {
+      if (codeBlock.closest(".code-block")) return;
+
+      var wrapper = document.createElement("div");
+      wrapper.className = "code-block";
+      codeBlock.parentNode.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      var copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.className = "copy-code";
+      copyButton.setAttribute("aria-label", "复制代码");
+      copyButton.textContent = copyButtonLabel;
+
+      copyButton.addEventListener("click", async function () {
+        var code = codeBlock.querySelector("code") || codeBlock;
+        try {
+          await navigator.clipboard.writeText(code.innerText);
+          copyButton.textContent = "已复制";
+        } catch (e) {
+          copyButton.textContent = "复制失败";
+        }
+        setTimeout(function () {
+          copyButton.textContent = copyButtonLabel;
+        }, 2000);
+      });
+
+      wrapper.appendChild(copyButton);
+    });
+  }
+
+  function wrapTables() {
+    document.querySelectorAll(".article-body > table").forEach(function (table) {
+      if (table.closest(".table-wrap")) return;
+      var wrapper = document.createElement("div");
+      wrapper.className = "table-wrap";
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    addCopyCodeButtons();
+    wrapTables();
+  });
+</script> <button id="back-top" type="button" aria-label="返回顶部" title="返回顶部">
+↑
+</button> <script>
+    (function () {
+      var backTop = document.getElementById("back-top");
+      var reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      var headings = Array.from(
+        document.querySelectorAll(".article-body h2[id], .article-body h3[id]"),
+      );
+      var tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+
+      function update() {
+        var y = window.scrollY || document.documentElement.scrollTop || 0;
+        if (backTop) backTop.classList.toggle("show", y > 480);
+
+        var currentId = headings.length ? headings[0].id : null;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= 120) {
+            currentId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+        var doc = document.documentElement;
+        if (headings.length && y + window.innerHeight >= doc.scrollHeight - 2) {
+          currentId = headings[headings.length - 1].id;
+        }
+        tocLinks.forEach(function (link) {
+          link.classList.toggle(
+            "active",
+            currentId !== null && link.getAttribute("href") === "#" + currentId,
+          );
+        });
+      }
+
+      var ticking = false;
+      function schedule() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          ticking = false;
+          update();
+        });
+      }
+
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+
+      if (backTop) {
+        backTop.addEventListener("click", function () {
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+        });
+      }
+
+      update();
+    })();
+  </script>  </main> <footer class="colophon"> <div class="wrap colophon-inner"> <ul class="f-links"> <li> <a href="/blog/rss.xml" target="_self"> RSS </a> </li> </ul> <div class="colophon-base"> <span class="meta">© 2027 fly8848 · 基于 <a href="https://github.com/trevortylerlee/astro-micro" target="_blank" rel="noopener">Astro Micro</a></span> </div> </div> </footer> </body></html>

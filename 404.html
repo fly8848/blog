@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="zh-CN" id="top"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="/blog/favicon.svg"><meta name="generator" content="Astro v6.1.3"><!-- Canonical URL --><link rel="canonical" href="https://fly8848.github.io/blog/404/"><!-- Primary Meta Tags --><title>404 | fly8848</title><meta name="title" content="404 | fly8848"><meta name="description" content="FDE 实践笔记：把工程实践、流程与复盘沉淀成可复用的数据资产。"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://fly8848.github.io/blog/404/"><meta property="og:title" content="404 | fly8848"><meta property="og:description" content="FDE 实践笔记：把工程实践、流程与复盘沉淀成可复用的数据资产。"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://fly8848.github.io/blog/404/"><meta property="twitter:title" content="404 | fly8848"><meta property="twitter:description" content="FDE 实践笔记：把工程实践、流程与复盘沉淀成可复用的数据资产。"><!-- PageFind assets --><link href="/blog/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/blog/pagefind/pagefind-ui.js"></script><link rel="stylesheet" href="/blog/_astro/Layout.lXwvzO5F.css">
+<style>.not-found{text-align:center;padding:120px 32px 140px}.not-found-code{font-size:13px;letter-spacing:.14em;color:var(--accent);margin-bottom:14px}.not-found h1{font-size:32px;font-weight:650;letter-spacing:-.02em;margin:0 0 12px}.not-found p{color:var(--muted);margin:0 0 24px}.not-found-link{display:inline-flex;align-items:center;min-height:24px;color:var(--accent);font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="topbar"> <div class="topbar-inner"> <a class="brand" href="https://github.com/fly8848" target="_blank" rel="noopener" aria-label="fly8848 — GitHub"> <span class="brand-name">fly8848</span> </a> <nav class="topbar-nav" aria-label="主导航"> <a href="/blog/">首页</a> <a href="/blog/posts">文章</a>  </nav> <div class="topbar-actions"> <button id="magnifying-glass" class="btn" type="button" aria-label="搜索" title="搜索"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle> <path d="m20 20-3.5-3.5"></path> </svg> </button> <aside data-pagefind-ignore> <div id="backdrop" class="search-backdrop" hidden> <div id="pagefind-container" class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索"> <div id="search" class="pagefind-ui pagefind-init" data-pagefind-ui data-bundle-path="/blog/pagefind/" data-ui-options="{&#34;showImages&#34;:false,&#34;excerptLength&#34;:15,&#34;resetStyles&#34;:false}"></div> <script type="module" src="/blog/_astro/Search.astro_astro_type_script_index_0_lang.C69OTnAh.js"></script> <div class="search-hint">按 Esc 或点击空白处关闭</div> </div> </div> </aside> <script>
+  var magnifyingGlass = document.getElementById("magnifying-glass");
+  var backdrop = document.getElementById("backdrop");
+
+  function openPagefind() {
+    var searchDiv = document.getElementById("search");
+    if (!searchDiv) return;
+    var search = searchDiv.querySelector("input");
+    setTimeout(function () {
+      search && search.focus();
+    }, 0);
+    backdrop && backdrop.removeAttribute("hidden");
+  }
+
+  function closePagefind() {
+    var searchDiv = document.getElementById("search");
+    var search = searchDiv && searchDiv.querySelector("input");
+    if (search) search.value = "";
+    backdrop && backdrop.setAttribute("hidden", "");
+  }
+
+  magnifyingGlass &&
+    magnifyingGlass.addEventListener("click", function () {
+      openPagefind();
+    });
+
+  function isEditableElement(el) {
+    if (!el) return false;
+    var tag = el.tagName && el.tagName.toUpperCase();
+    return (
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "SELECT" ||
+      el.isContentEditable === true
+    );
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closePagefind();
+      return;
+    }
+
+    if (
+      isEditableElement(e.target) ||
+      isEditableElement(document.activeElement)
+    ) {
+      return;
+    }
+
+    var isSlash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+    var isCommandK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+    if (isSlash || isCommandK) {
+      e.preventDefault();
+      openPagefind();
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (event.target.classList.contains("pagefind-ui__result-link")) {
+      closePagefind();
+    }
+  });
+
+  backdrop &&
+    backdrop.addEventListener("click", function (event) {
+      if (!event.target.closest("#pagefind-container")) {
+        closePagefind();
+      }
+    });
+</script> </div> </div> </header> <main id="main">  <div class="wrap not-found"> <div class="not-found-code" aria-hidden="true">404</div> <h1>页面不存在</h1> <p>这个地址没有对应的内容，可能是链接写错了或文章还没发布。</p> <a href="/blog/" class="not-found-link">返回首页</a> </div>  </main> <footer class="colophon"> <div class="wrap colophon-inner"> <ul class="f-links"> <li> <a href="/blog/rss.xml" target="_self"> RSS </a> </li> </ul> <div class="colophon-base"> <span class="meta">© 2027 fly8848 · 基于 <a href="https://github.com/trevortylerlee/astro-micro" target="_blank" rel="noopener">Astro Micro</a></span> </div> </div> </footer> </body></html>

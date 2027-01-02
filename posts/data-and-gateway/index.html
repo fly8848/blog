@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="zh-CN" id="top"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="/blog/favicon.svg"><meta name="generator" content="Astro v6.1.3"><!-- Canonical URL --><link rel="canonical" href="https://fly8848.github.io/blog/posts/data-and-gateway/"><!-- Primary Meta Tags --><title>数据与网关：丢不起的守得住，露在公网的守成第一道门 | fly8848</title><meta name="title" content="数据与网关：丢不起的守得住，露在公网的守成第一道门 | fly8848"><meta name="description" content="AI 让写代码、起服务都变便宜了，真正要守的变成两件事：丢不起的数据先盘点、能带走、能恢复，露在公网的入口只留一个、只放必要路径、失败就拒发"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://fly8848.github.io/blog/posts/data-and-gateway/"><meta property="og:title" content="数据与网关：丢不起的守得住，露在公网的守成第一道门 | fly8848"><meta property="og:description" content="AI 让写代码、起服务都变便宜了，真正要守的变成两件事：丢不起的数据先盘点、能带走、能恢复，露在公网的入口只留一个、只放必要路径、失败就拒发"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://fly8848.github.io/blog/posts/data-and-gateway/"><meta property="twitter:title" content="数据与网关：丢不起的守得住，露在公网的守成第一道门 | fly8848"><meta property="twitter:description" content="AI 让写代码、起服务都变便宜了，真正要守的变成两件事：丢不起的数据先盘点、能带走、能恢复，露在公网的入口只留一个、只放必要路径、失败就拒发"><!-- PageFind assets --><link href="/blog/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/blog/pagefind/pagefind-ui.js"></script><link rel="stylesheet" href="/blog/_astro/Layout.lXwvzO5F.css">
+<style>.disclosure{font-size:13px;line-height:1.7;color:var(--muted);padding:16px 18px;border:1px solid var(--line);border-radius:6px;margin:0 0 24px;background:var(--paper)}
+</style>
+<link rel="stylesheet" href="/blog/_astro/_..CVuE55S9.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="topbar"> <div class="topbar-inner"> <a class="brand" href="https://github.com/fly8848" target="_blank" rel="noopener" aria-label="fly8848 — GitHub"> <span class="brand-name">fly8848</span> </a> <nav class="topbar-nav" aria-label="主导航"> <a href="/blog/">首页</a> <a href="/blog/posts" aria-current="page">文章</a>  </nav> <div class="topbar-actions"> <button id="magnifying-glass" class="btn" type="button" aria-label="搜索" title="搜索"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle> <path d="m20 20-3.5-3.5"></path> </svg> </button> <aside data-pagefind-ignore> <div id="backdrop" class="search-backdrop" hidden> <div id="pagefind-container" class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索"> <div id="search" class="pagefind-ui pagefind-init" data-pagefind-ui data-bundle-path="/blog/pagefind/" data-ui-options="{&#34;showImages&#34;:false,&#34;excerptLength&#34;:15,&#34;resetStyles&#34;:false}"></div> <script type="module" src="/blog/_astro/Search.astro_astro_type_script_index_0_lang.C69OTnAh.js"></script> <div class="search-hint">按 Esc 或点击空白处关闭</div> </div> </div> </aside> <script>
+  var magnifyingGlass = document.getElementById("magnifying-glass");
+  var backdrop = document.getElementById("backdrop");
+
+  function openPagefind() {
+    var searchDiv = document.getElementById("search");
+    if (!searchDiv) return;
+    var search = searchDiv.querySelector("input");
+    setTimeout(function () {
+      search && search.focus();
+    }, 0);
+    backdrop && backdrop.removeAttribute("hidden");
+  }
+
+  function closePagefind() {
+    var searchDiv = document.getElementById("search");
+    var search = searchDiv && searchDiv.querySelector("input");
+    if (search) search.value = "";
+    backdrop && backdrop.setAttribute("hidden", "");
+  }
+
+  magnifyingGlass &&
+    magnifyingGlass.addEventListener("click", function () {
+      openPagefind();
+    });
+
+  function isEditableElement(el) {
+    if (!el) return false;
+    var tag = el.tagName && el.tagName.toUpperCase();
+    return (
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "SELECT" ||
+      el.isContentEditable === true
+    );
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closePagefind();
+      return;
+    }
+
+    if (
+      isEditableElement(e.target) ||
+      isEditableElement(document.activeElement)
+    ) {
+      return;
+    }
+
+    var isSlash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+    var isCommandK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+    if (isSlash || isCommandK) {
+      e.preventDefault();
+      openPagefind();
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (event.target.classList.contains("pagefind-ui__result-link")) {
+      closePagefind();
+    }
+  });
+
+  backdrop &&
+    backdrop.addEventListener("click", function (event) {
+      if (!event.target.closest("#pagefind-container")) {
+        closePagefind();
+      }
+    });
+</script> </div> </div> </header> <main id="main">  <div class="post-shell"> <aside class="rail" aria-label="目录" data-pagefind-ignore><nav class="rail-nav"><p class="rail-title">目录</p><ol><li><a class="toc-link" href="#一先说结论数据守得住入口守成门">一、先说结论：数据守得住，入口守成门</a></li><li><a class="toc-link" href="#二为什么现在谈数据">二、为什么现在谈数据</a></li><li><a class="toc-link" href="#三先盘点已有保障需要补接受丢失">三、先盘点：已有保障、需要补、接受丢失</a></li><li><a class="toc-link" href="#四能带走别把自己锁死">四、能带走：别把自己锁死</a></li><li><a class="toc-link" href="#五能恢复备份不是拷贝">五、能恢复：备份不是拷贝</a></li><li><a class="toc-link" href="#六加密口令与真恢复演练">六、加密口令与真恢复演练</a></li><li><a class="toc-link" href="#七数据这块的最小动作">七、数据这块的最小动作</a></li><li><a class="toc-link" href="#八为什么防攻击先盯入口">八、为什么防攻击先盯入口</a></li><li><a class="toc-link" href="#九只留一个业务入口对着公网">九、只留一个业务入口对着公网</a></li><li><a class="toc-link" href="#十入口上只放必要的路径">十、入口上只放必要的路径</a></li><li><a class="toc-link" href="#十一失败就拒发别默认放行">十一、失败就拒发，别默认放行</a></li><li><a class="toc-link" href="#十二别把入口堆成全家桶">十二、别把入口堆成全家桶</a></li><li><a class="toc-link" href="#十三网关这块的最小动作">十三、网关这块的最小动作</a></li><li><a class="toc-link" href="#十四守住家底也守住门口">十四、守住家底，也守住门口</a></li></ol></nav></aside><details class="toc-inline" data-pagefind-ignore><summary>目录</summary><ol><li><a class="toc-link" href="#一先说结论数据守得住入口守成门">一、先说结论：数据守得住，入口守成门</a></li><li><a class="toc-link" href="#二为什么现在谈数据">二、为什么现在谈数据</a></li><li><a class="toc-link" href="#三先盘点已有保障需要补接受丢失">三、先盘点：已有保障、需要补、接受丢失</a></li><li><a class="toc-link" href="#四能带走别把自己锁死">四、能带走：别把自己锁死</a></li><li><a class="toc-link" href="#五能恢复备份不是拷贝">五、能恢复：备份不是拷贝</a></li><li><a class="toc-link" href="#六加密口令与真恢复演练">六、加密口令与真恢复演练</a></li><li><a class="toc-link" href="#七数据这块的最小动作">七、数据这块的最小动作</a></li><li><a class="toc-link" href="#八为什么防攻击先盯入口">八、为什么防攻击先盯入口</a></li><li><a class="toc-link" href="#九只留一个业务入口对着公网">九、只留一个业务入口对着公网</a></li><li><a class="toc-link" href="#十入口上只放必要的路径">十、入口上只放必要的路径</a></li><li><a class="toc-link" href="#十一失败就拒发别默认放行">十一、失败就拒发，别默认放行</a></li><li><a class="toc-link" href="#十二别把入口堆成全家桶">十二、别把入口堆成全家桶</a></li><li><a class="toc-link" href="#十三网关这块的最小动作">十三、网关这块的最小动作</a></li><li><a class="toc-link" href="#十四守住家底也守住门口">十四、守住家底，也守住门口</a></li></ol></details> <article class="essay post-article" id="essay"> <header class="essay-head">  <h1>数据与网关：丢不起的守得住，露在公网的守成第一道门</h1> <p class="dek">AI 让写代码、起服务都变便宜了，真正要守的变成两件事：丢不起的数据先盘点、能带走、能恢复，露在公网的入口只留一个、只放必要路径、失败就拒发</p> <p class="byline meta"> <span class="who"><time datetime="2026-12-29T00:00:00.000Z">2026-12-29</time></span>  <span class="diamond" aria-hidden="true"></span> <span>约 11 分钟读完</span>  </p> <aside class="disclosure" data-pagefind-ignore> 实践说明：本文结论来自我的实际项目与踩坑；成稿使用语音输入 + AI 整理润色，其中的事实、代码与判断均由我复核。欢迎指出问题。 </aside> </header> <aside class="summary-card" aria-label="一图看懂"> <p class="summary-card-title">一图看懂</p> <p class="summary-card-lead">AI 让写代码、写文档、起服务都越来越便宜，真值钱、丢了心疼的是数据，一打开门最先被摸到的是入口。数据这边先按丢了能不能重做盘清楚，再确认能带走、能恢复，加密备份的口令和备份分开存；入口这边只留一个统一入口，后端不露公网，只放必要路径，认证或脱敏层出问题就拒发。一个人折腾不用面面俱到，守住丢不起的、守成第一道门，省掉没必要的麻烦。</p> <ol class="summary-card-list"> <li class="summary-card-item"> <span class="summary-card-label">盘点三类</span> <span class="summary-card-text">已有保障 / 需要补 / 接受丢失，拿不准时先问这东西是谁的、丢了能不能重做、漏出去后果有多重</span> </li><li class="summary-card-item"> <span class="summary-card-label">能带走</span> <span class="summary-card-text">导出的格式常见好读，能再导回去，换工具也能搬走；导完要亲手再导一遍试试</span> </li><li class="summary-card-item"> <span class="summary-card-label">能恢复</span> <span class="summary-card-text">备份不是拷一份，真拿已有备份恢复一次、核对关键数据；口令与备份分开放</span> </li><li class="summary-card-item"> <span class="summary-card-label">一个入口</span> <span class="summary-card-text">业务入口只露统一反代；后端只绑本机回环或内网，数据库这类端口不开放</span> </li><li class="summary-card-item"> <span class="summary-card-label">只放必要路径</span> <span class="summary-card-text">白名单之外一律 404；面板和管理接口各自加锁</span> </li><li class="summary-card-item"> <span class="summary-card-label">失败拒发</span> <span class="summary-card-text">认证或脱敏层挂了就 503；默认明文直通的开关要改掉；网关保持薄，一个人守得住</span> </li> </ol> </aside> <div class="article-body"> <h2 id="一先说结论数据守得住入口守成门">一、先说结论：数据守得住，入口守成门</h2>
+<p>现在 AI 让写代码、写文档越来越便宜，再弄一份几乎不费事；起一个服务也很便宜，一个下午就能跑起来几个页面、接口、小工具。以前这些东西都缩在内网里，现在要对外用，就得把门打开。留下来要守的其实就两件事：真正一点点攒下来、丢了会肉疼的数据怎么守住；门一打开、最先被摸到的入口怎么守住。</p>
+<p>我自己的情况很简单：东西大多都在这一台电脑里，换电脑或者电脑一坏就没了。所以数据这边拆成三步：先盘点，搞清楚手里有哪些东西、丢了能不能重做；再让它能带走，别被某一个工具或格式锁死；最后是能恢复，备份光拷过不算，得真能拿回来才算数。</p>
+<p>入口这边同理：只留一个统一入口，鉴权、限流、加密都放在这一层；后面的服务只在本机回环或者内网里待着，不直接露公网；入口上只放必要的路径，其余一律挡掉；往外发东西的环节一旦出问题就拒发，别默认放行。下面先讲数据，再讲入口。</p>
+<h2 id="二为什么现在谈数据">二、为什么现在谈数据</h2>
+<p>重做东西没那么费劲了，很多内容随时都能再来一份，比如页面、脚本、文档、配置。但有些东西重做不出来：账号里的内容、慢慢攒下的笔记、密码和验证器、照片，还有项目里踩过的坑和复盘。这些才是我真正舍不得丢的家底。</p>
+<p>另外，会出事的地方也在变多。硬盘会坏，网盘会审查、会封号，服务商哪天可能就停服或者把数据删了，自动化工具和 AI 也可能手一滑把本地文件删掉。而且自动化用得越多，工具和 AI 能碰的文件、能调的接口就越多，能干的事大了，出一次错惹的祸也跟着变大。</p>
+<h2 id="三先盘点已有保障需要补接受丢失">三、先盘点：已有保障、需要补、接受丢失</h2>
+<p>盘点第一步不是问「这东西重不重要」，而是先问三件事：这东西是谁的、丢了能不能重做、漏出去会不会出事。想明白这三件，再决定怎么备。我自己的清单直接分三类：</p>
+<p>已有保障：已经在云上或者备份里了，而且试过真能找回来，不用再多备一份。</p>
+<p>需要补：只在本地有一份、还没进任何备份的，得补进去。</p>
+<p>接受丢失：明说不备了，想清楚后果也能认。</p>
+<p>拿手边常见的东西过一遍：代码仓和文档属于「已有保障」，本来就在网上仓库里；只存在本地的配置、脚本、照片是「需要补」；聊天记录、缓存、浏览器整份数据算「接受丢失」，真没了也能认，或者重新登录就回来了。刚开始不用求全，先把想得到的列出来一条条标上，漏了的想起来再添上。</p>
+<p>其实第三类最容易被忽略。接受丢失不等于放着不管，只是提前想清楚了后果；写下来是为了心里踏实，别瞎焦虑，也别防过头。</p>
+<p>放到公司里也一样：代码丢了还能重写，但客户名单、历史报价重写不出来，漏出去麻烦也大得多。同样先看这东西是谁的、丢了能不能重做、漏了后果有多重，再决定花多大心思去备、去护。发出去或者交给 AI 之前，敏感数据得先把不该露的内容处理掉，要是没处理好就干脆别发。</p>
+<h2 id="四能带走别把自己锁死">四、能带走：别把自己锁死</h2>
+<p>盘点完，下一步得确认这些东西真能带走。云同步不算能带走：它只是让几台设备看到同一份内容，真想换工具、换平台的时候，要是导不出来，还是得从头再攒。</p>
+<p>我说的能带走，就是能导出成大家都能直接读懂的常见格式，还能再导回去，换个工具也能接着用。比如文档用纯文本或者 Markdown 存，配置得支持导出和导入。工具随时可能停服、涨价或者下架，别把最要紧的资料锁死在一个工具里。能导出，平时换电脑、交接或者给 AI 读也方便。</p>
+<p>我自己在这儿踩过坑：导出成功，不代表真能导进去。碰到的问题出在环境上：换了台机器、版本对不上、路径变了，一导进去就报错。所以导完一定要亲自再导一遍试试，别看到「导出成功」就以为完事了。</p>
+<h2 id="五能恢复备份不是拷贝">五、能恢复：备份不是拷贝</h2>
+<p>东西能搬走了，还得试试原来的东西没了以后，能不能从备份里找回来。不少人把多拷一份当备份：拷到另一块硬盘上，或者开了同步盘，就觉得稳了。可同步会把误删原封不动同步过去；拷在同一台电脑里，电脑一坏就跟着一块没了。有冗余的 RAID 和同机快照也一样：RAID 只防坏盘，不防误删和勒索病毒；快照跟原件待在同一台机器上，出事照样一起没了。</p>
+<p>备份管不管用，标准就一条：能拿回来。所以恢复得提前试，不能真等出事了才第一次动手。怎么试，可以借着公司里的做法来想：把数据库导出来，新建一个干净的空库，把备份导进去，让代码连到这个新库上跑一遍。</p>
+<p>试的时候不光要看能不能连上，还得核对重要数据在不在，走一遍平时真在用的流程，顺手记下恢复到了哪个时间点、花了多长时间。注意别在正在用的环境里试；试挂了就补备份或者改步骤。</p>
+<p>备份本身也得隔阵子看一眼。光看任务在跑不够，要看最近一次成功是什么时候、有没有报错提醒。光留最新一份也不够，得留几个时间点的版本，再留一份平时不联网的离线副本，别让误删或者勒索病毒把最新那份一块带走。要是工具自带检查文件完不完整的功能，就定期跑一下，免得文件悄悄坏了自己都不知道。</p>
+<h2 id="六加密口令与真恢复演练">六、加密口令与真恢复演练</h2>
+<p>还有一个特别容易漏的地方，是加密备份的口令。备份都加了密，口令、恢复码、私钥这些肯定不能一起放在备份里，得单独放在密码管理器或者另一台设备上，主设备丢了也要能独立取回来，不然备份再多也打不开；也别写进跟着备份一起走的脚本或者配置里。</p>
+<p>另外，「平时能同步、能换机」也不算真做过恢复演练：换机的时候旧电脑还在手边呢。真正的恢复演练，假设的是旧电脑和同步全没了，手里只剩下备份。</p>
+<h2 id="七数据这块的最小动作">七、数据这块的最小动作</h2>
+<p>说到底就是个取舍：一个人做，讲个平衡就行，重做不出来的守住，没必要折腾的砍掉。落到日常就这几条：</p>
+<ul>
+<li>先盘点：按丢了能不能重做分三类，已有保障 / 需要补 / 接受丢失。</li>
+<li>接受丢失的也写下来，顺手把理由写清。</li>
+<li>导出来的东西真导进去一次，别光看导出成功。</li>
+<li>最要紧的数据多留一份放在别处的加密备份，口令和备份分开放。</li>
+<li>给自动化工具加上回收站、临时目录和 hook，也就是在工具执行前后自动拦一下的检查，先挡住误删，再谈怎么恢复。</li>
+</ul>
+<p>数据守住之后，还得管好谁能访问，真被攻击了先守哪里。</p>
+<h2 id="八为什么防攻击先盯入口">八、为什么防攻击先盯入口</h2>
+<p>一个明显的变化是，这几年自己折腾的服务越来越多。给每个服务单独开个端口最省事，也最容易出事：每个端口都是一扇门，先被人扫一遍；要加认证、加限流，就得每个服务改一遍，早晚漏掉一个。</p>
+<p>统一入口的好处很直接：公网只有一个地方能进来，暴露面、日志、配置都在一处；加鉴权、加证书、加限流只改这一层；后面的服务就算绑错了，公网也摸不到。</p>
+<p>但入口不是护身符。它自己也会挂、会配错；配错的那一刻，门是开着还是关着，全看默认值。所以入口的第一原则不是功能多，而是「拿不准的时候就拒绝」。</p>
+<p>还有个容易搞混的地方：套了 CDN 或隧道不等于做了认证。隧道只藏源站 IP，不管谁能访问；TLS 在 CDN 边缘就终止，边缘看得到明文。</p>
+<h2 id="九只留一个业务入口对着公网">九、只留一个业务入口对着公网</h2>
+<p>我自己的服务器上，公网只开三个口：SSH、80、443。SSH 只认密钥、不许 root 直接登；80/443 只放 CDN 回源的网段，443 还会校验 CDN 的客户端证书，直接拿 IP 连过去是超时。真正跑业务的服务只绑本机回环或者容器内网，不发布到公网；数据库、缓存这类端口一律不开；没有公网入口的管理工具，只走 SSH 隧道。</p>
+<p>家里的工具也一样。本机那个模型网关只在本机回环和家里内网能连（手机连家里的 Wi-Fi 带着 key 也能通），一出门就不可达。外面要用就走另一套服务（另一套 key），没想过给它开公网口子。</p>
+<p>这一步最常见的坑在端口映射：容器平台默认把 <code>-p 8080:8080</code> 绑到 <code>0.0.0.0</code>，还会自己写防火墙规则，宿主上的防火墙等于白配。写映射时绑到 <code>127.0.0.1:8080:8080</code>，或者干脆只在容器内网暴露；也别用 host 网络（共享宿主机网络）和 privileged 模式（给最高权限）。改完别信配置，拿手机流量从外面扫一遍自己的 IP，看是不是除了你主动公开的口（我这儿只剩 SSH）其余都不通；现在很多宽带都有 IPv6，每个设备一个公网地址，别忘了它。</p>
+<h2 id="十入口上只放必要的路径">十、入口上只放必要的路径</h2>
+<p>进了门，也不是所有路径都该通。我的公网入口只放行五类路径：API 入口、面板页、面板调用的接口、插件页和插件设置，其余全部返回 404。这个白名单是被真实情况逼出来的：早先图省事整站反代，后来发现插件页那条路径在应用侧根本不鉴权，公网谁都能把用量数据读走。从那以后改成白名单，不放行的路径直接 404。</p>
+<p>白名单里面还要各自上锁。面板页和插件页前置了一层 Basic Auth（浏览器弹框输账号密码）；面板页进去还要再输管理 key，两层。但面板调用的管理接口不能再套 Basic Auth：它会占用 <code>Authorization</code> 头，把接口要的 Bearer key 吞掉，实测直接 401。所以管理接口只靠应用自己的 key，加上按 IP 的失败封禁，连续空 key 试错就封一段时间（只封管理接口，不影响正常 API 入口）。配置时留意不同认证方式会不会抢同一个请求头，实测一遍最稳。</p>
+<h2 id="十一失败就拒发别默认放行">十一、失败就拒发，别默认放行</h2>
+<p>入口守的是谁能进来，往外发东西的过程也要一道闸。之前小范围试过脱敏前置层：客户端只能打到脱敏网关，上游服务的端口只对脱敏容器放行，别处连不上。防绕过靠网络，不靠插件和提示词，因为 agent 就算想绕开网关直接调上游，网络不通就是不通。</p>
+<p>然后是失败拒发（fail-closed）。脱敏层挂了、遇到处理不了的附件，就直接 503 拒发，不原样放行。配之前查了下：我试的那个工具，停止模式默认是明文直通（passthrough），代理一停就直接放行，默认值是为「绝不断网」设计的，不是为合规设计的。要改成报错 503，或者干脆不把端口放出去。如果入口后面接了独立的认证服务，也要明确它挂掉时返回 503 拒绝放行，别默认相信网关的兜底行为。</p>
+<p>日志也一样：网关自己的日志和映射表如果落盘记下明文，前面做得再干净也白搭。要看的只有命中量，原文不落。</p>
+<h2 id="十二别把入口堆成全家桶">十二、别把入口堆成全家桶</h2>
+<p>入口和脱敏都收紧了，不过研究这块时还是看到不少很重的做法：服务之间互认证书、服务网格、完整的网关产品。一个人没必要，也维护不动。</p>
+<p>我的看法是，防护不是越多越好：叠了一堆半年后没人维护的控件，本身就是风险。网关保持薄：TLS、路由、统一鉴权、粗限流、安全头，就够了；动态查库、业务编排别往网关里塞。限流也分层：粗的放代理，按用户、按租户的细额度放应用里；限流用的身份别信客户端能伪造的请求头。</p>
+<p>到这里，入口的活就差不多了；进门之后的请求校验、防重、副作用确认，在接口自己那一层做。</p>
+<h2 id="十三网关这块的最小动作">十三、网关这块的最小动作</h2>
+<p>入口这边说到底，就是把上面这些收成能直接照做的几条：</p>
+<ul>
+<li>只留一个统一入口，后端只绑 <code>127.0.0.1</code> 或内网；数据库、缓存端口不开公网。</li>
+<li>端口映射写成 <code>127.0.0.1:端口:端口</code>，别用 host 网络、privileged 模式。</li>
+<li>入口只放必要路径，其余 404；面板、管理接口各自加锁，注意头冲突。</li>
+<li>拿手机流量从外网扫一遍自己的 IP，只该看到你主动公开的端口；IPv6 也要看。</li>
+<li>认证或脱敏层异常时拒发（503）；默认明文直通的开关改掉。</li>
+<li>网关保持薄，一个人守得住就够。</li>
+</ul>
+<h2 id="十四守住家底也守住门口">十四、守住家底，也守住门口</h2>
+<p>数据与入口，一个在里一个在外，判法却是同一个：先分清哪些丢不起、哪些不该放进来，拿不准的时候就选择拒掉或先备着。数据上按丢了能不能重做定力度，看重的能带走、能恢复；入口上只留一个门，门内只放必要路径，往外发东西出问题就拒发。一个人不需要面面俱到的防御，守住丢不起的，守成第一道门，就够了。</p> </div>  <nav class="post-nav" aria-label="文章导航"><a href="/blog/posts/ai-usage-history-2025-2026" class="post-nav-card"><span class="label">上一篇</span><span class="title">2025~2026 我的 AI 使用史（赛博编年史）</span></a><a href="/blog/posts/interaction-and-testing" class="post-nav-card next"><span class="label">下一篇</span><span class="title">交互与测试：先让人愿意用，再别把好用的弄坏</span></a></nav>  </article> </div> <script>
+  function addCopyCodeButtons() {
+    var copyButtonLabel = "复制";
+
+    document.querySelectorAll("pre").forEach(function (codeBlock) {
+      if (codeBlock.closest(".code-block")) return;
+
+      var wrapper = document.createElement("div");
+      wrapper.className = "code-block";
+      codeBlock.parentNode.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      var copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.className = "copy-code";
+      copyButton.setAttribute("aria-label", "复制代码");
+      copyButton.textContent = copyButtonLabel;
+
+      copyButton.addEventListener("click", async function () {
+        var code = codeBlock.querySelector("code") || codeBlock;
+        try {
+          await navigator.clipboard.writeText(code.innerText);
+          copyButton.textContent = "已复制";
+        } catch (e) {
+          copyButton.textContent = "复制失败";
+        }
+        setTimeout(function () {
+          copyButton.textContent = copyButtonLabel;
+        }, 2000);
+      });
+
+      wrapper.appendChild(copyButton);
+    });
+  }
+
+  function wrapTables() {
+    document.querySelectorAll(".article-body > table").forEach(function (table) {
+      if (table.closest(".table-wrap")) return;
+      var wrapper = document.createElement("div");
+      wrapper.className = "table-wrap";
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    addCopyCodeButtons();
+    wrapTables();
+  });
+</script> <button id="back-top" type="button" aria-label="返回顶部" title="返回顶部">
+↑
+</button> <script>
+    (function () {
+      var backTop = document.getElementById("back-top");
+      var reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      var headings = Array.from(
+        document.querySelectorAll(".article-body h2[id], .article-body h3[id]"),
+      );
+      var tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+
+      function update() {
+        var y = window.scrollY || document.documentElement.scrollTop || 0;
+        if (backTop) backTop.classList.toggle("show", y > 480);
+
+        var currentId = headings.length ? headings[0].id : null;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= 120) {
+            currentId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+        var doc = document.documentElement;
+        if (headings.length && y + window.innerHeight >= doc.scrollHeight - 2) {
+          currentId = headings[headings.length - 1].id;
+        }
+        tocLinks.forEach(function (link) {
+          link.classList.toggle(
+            "active",
+            currentId !== null && link.getAttribute("href") === "#" + currentId,
+          );
+        });
+      }
+
+      var ticking = false;
+      function schedule() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          ticking = false;
+          update();
+        });
+      }
+
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+
+      if (backTop) {
+        backTop.addEventListener("click", function () {
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+        });
+      }
+
+      update();
+    })();
+  </script>  </main> <footer class="colophon"> <div class="wrap colophon-inner"> <ul class="f-links"> <li> <a href="/blog/rss.xml" target="_self"> RSS </a> </li> </ul> <div class="colophon-base"> <span class="meta">© 2027 fly8848 · 基于 <a href="https://github.com/trevortylerlee/astro-micro" target="_blank" rel="noopener">Astro Micro</a></span> </div> </div> </footer> </body></html>

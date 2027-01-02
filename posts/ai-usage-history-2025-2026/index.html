@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="zh-CN" id="top"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="/blog/favicon.svg"><meta name="generator" content="Astro v6.1.3"><!-- Canonical URL --><link rel="canonical" href="https://fly8848.github.io/blog/posts/ai-usage-history-2025-2026/"><!-- Primary Meta Tags --><title>2025~2026 我的 AI 使用史（赛博编年史） | fly8848</title><meta name="title" content="2025~2026 我的 AI 使用史（赛博编年史） | fly8848"><meta name="description" content="一个 .NET 后端两年的 AI 使用记录：从 DeepSeek R1 破圈，到 Cursor / Codex / 中转站 / Trellis / Personal Agent，再到为什么往 FDE 走"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://fly8848.github.io/blog/posts/ai-usage-history-2025-2026/"><meta property="og:title" content="2025~2026 我的 AI 使用史（赛博编年史） | fly8848"><meta property="og:description" content="一个 .NET 后端两年的 AI 使用记录：从 DeepSeek R1 破圈，到 Cursor / Codex / 中转站 / Trellis / Personal Agent，再到为什么往 FDE 走"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://fly8848.github.io/blog/posts/ai-usage-history-2025-2026/"><meta property="twitter:title" content="2025~2026 我的 AI 使用史（赛博编年史） | fly8848"><meta property="twitter:description" content="一个 .NET 后端两年的 AI 使用记录：从 DeepSeek R1 破圈，到 Cursor / Codex / 中转站 / Trellis / Personal Agent，再到为什么往 FDE 走"><!-- PageFind assets --><link href="/blog/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/blog/pagefind/pagefind-ui.js"></script><link rel="stylesheet" href="/blog/_astro/Layout.lXwvzO5F.css">
+<style>.disclosure{font-size:13px;line-height:1.7;color:var(--muted);padding:16px 18px;border:1px solid var(--line);border-radius:6px;margin:0 0 24px;background:var(--paper)}
+</style>
+<link rel="stylesheet" href="/blog/_astro/_..CVuE55S9.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="topbar"> <div class="topbar-inner"> <a class="brand" href="https://github.com/fly8848" target="_blank" rel="noopener" aria-label="fly8848 — GitHub"> <span class="brand-name">fly8848</span> </a> <nav class="topbar-nav" aria-label="主导航"> <a href="/blog/">首页</a> <a href="/blog/posts" aria-current="page">文章</a>  </nav> <div class="topbar-actions"> <button id="magnifying-glass" class="btn" type="button" aria-label="搜索" title="搜索"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle> <path d="m20 20-3.5-3.5"></path> </svg> </button> <aside data-pagefind-ignore> <div id="backdrop" class="search-backdrop" hidden> <div id="pagefind-container" class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索"> <div id="search" class="pagefind-ui pagefind-init" data-pagefind-ui data-bundle-path="/blog/pagefind/" data-ui-options="{&#34;showImages&#34;:false,&#34;excerptLength&#34;:15,&#34;resetStyles&#34;:false}"></div> <script type="module" src="/blog/_astro/Search.astro_astro_type_script_index_0_lang.C69OTnAh.js"></script> <div class="search-hint">按 Esc 或点击空白处关闭</div> </div> </div> </aside> <script>
+  var magnifyingGlass = document.getElementById("magnifying-glass");
+  var backdrop = document.getElementById("backdrop");
+
+  function openPagefind() {
+    var searchDiv = document.getElementById("search");
+    if (!searchDiv) return;
+    var search = searchDiv.querySelector("input");
+    setTimeout(function () {
+      search && search.focus();
+    }, 0);
+    backdrop && backdrop.removeAttribute("hidden");
+  }
+
+  function closePagefind() {
+    var searchDiv = document.getElementById("search");
+    var search = searchDiv && searchDiv.querySelector("input");
+    if (search) search.value = "";
+    backdrop && backdrop.setAttribute("hidden", "");
+  }
+
+  magnifyingGlass &&
+    magnifyingGlass.addEventListener("click", function () {
+      openPagefind();
+    });
+
+  function isEditableElement(el) {
+    if (!el) return false;
+    var tag = el.tagName && el.tagName.toUpperCase();
+    return (
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "SELECT" ||
+      el.isContentEditable === true
+    );
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closePagefind();
+      return;
+    }
+
+    if (
+      isEditableElement(e.target) ||
+      isEditableElement(document.activeElement)
+    ) {
+      return;
+    }
+
+    var isSlash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+    var isCommandK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+    if (isSlash || isCommandK) {
+      e.preventDefault();
+      openPagefind();
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (event.target.classList.contains("pagefind-ui__result-link")) {
+      closePagefind();
+    }
+  });
+
+  backdrop &&
+    backdrop.addEventListener("click", function (event) {
+      if (!event.target.closest("#pagefind-container")) {
+        closePagefind();
+      }
+    });
+</script> </div> </div> </header> <main id="main">  <div class="post-shell"> <aside class="rail" aria-label="目录" data-pagefind-ignore><nav class="rail-nav"><p class="rail-title">目录</p><ol><li><a class="toc-link" href="#引子2025-年春节的-r1-和网页对话框">引子：2025 年春节的 R1 和网页对话框</a></li><li><a class="toc-link" href="#一入坑从一张报表到-cursor-里的-gemini">一、入坑：从一张报表到 Cursor 里的 Gemini</a></li><li><a class="toc-link" href="#二换轨从-cursor-到-claude-code-和-codex">二、换轨：从 Cursor 到 Claude Code 和 Codex</a></li><li><a class="toc-link" href="#三2025-下半年熟悉业务与中转站">三、2025 下半年：熟悉业务与中转站</a></li><li><a class="toc-link" href="#四知识库为什么我选-md-不用-rag">四、知识库：为什么我选 MD 不用 RAG</a></li><li><a class="toc-link" href="#五2026-初oh-my-家族--openspec--superpowers">五、2026 初：oh-my 家族 / OpenSpec / Superpowers</a></li><li><a class="toc-link" href="#六2026-中trellis-进来又退役--gsd-与上下文腐化">六、2026 中：Trellis 进来又退役 / GSD 与上下文腐化</a></li><li><a class="toc-link" href="#七personal-agent把注意力收回来">七、Personal Agent：把注意力收回来</a></li><li><a class="toc-link" href="#八尾声为什么我想做-fde">八、尾声：为什么我想做 FDE</a></li></ol></nav></aside><details class="toc-inline" data-pagefind-ignore><summary>目录</summary><ol><li><a class="toc-link" href="#引子2025-年春节的-r1-和网页对话框">引子：2025 年春节的 R1 和网页对话框</a></li><li><a class="toc-link" href="#一入坑从一张报表到-cursor-里的-gemini">一、入坑：从一张报表到 Cursor 里的 Gemini</a></li><li><a class="toc-link" href="#二换轨从-cursor-到-claude-code-和-codex">二、换轨：从 Cursor 到 Claude Code 和 Codex</a></li><li><a class="toc-link" href="#三2025-下半年熟悉业务与中转站">三、2025 下半年：熟悉业务与中转站</a></li><li><a class="toc-link" href="#四知识库为什么我选-md-不用-rag">四、知识库：为什么我选 MD 不用 RAG</a></li><li><a class="toc-link" href="#五2026-初oh-my-家族--openspec--superpowers">五、2026 初：oh-my 家族 / OpenSpec / Superpowers</a></li><li><a class="toc-link" href="#六2026-中trellis-进来又退役--gsd-与上下文腐化">六、2026 中：Trellis 进来又退役 / GSD 与上下文腐化</a></li><li><a class="toc-link" href="#七personal-agent把注意力收回来">七、Personal Agent：把注意力收回来</a></li><li><a class="toc-link" href="#八尾声为什么我想做-fde">八、尾声：为什么我想做 FDE</a></li></ol></details> <article class="essay post-article" id="essay"> <header class="essay-head">  <h1>2025~2026 我的 AI 使用史（赛博编年史）</h1> <p class="dek">一个 .NET 后端两年的 AI 使用记录：从 DeepSeek R1 破圈，到 Cursor / Codex / 中转站 / Trellis / Personal Agent，再到为什么往 FDE 走</p> <p class="byline meta"> <span class="who"><time datetime="2026-12-27T00:00:00.000Z">2026-12-27</time></span>  <span class="diamond" aria-hidden="true"></span> <span>约 12 分钟读完</span>  </p> <aside class="disclosure" data-pagefind-ignore> 实践说明：本文结论来自我的实际项目与踩坑；成稿使用语音输入 + AI 整理润色，其中的事实、代码与判断均由我复核。欢迎指出问题。 </aside> </header> <aside class="summary-card" aria-label="一图看懂"> <p class="summary-card-title">一图看懂</p> <p class="summary-card-lead">两年里从 R1 网页对话框走到 OMP Vibe 模式，我折腾过的工具换了一茬又一茬。真正留下来的不是哪个框架，而是给 AI 定规则、管上下文、清理腐烂、把注意力收回来这些事。2027 年我打算往 FDE 走，换一个更早参与问题、能亲眼看到结果的位置。</p> <ol class="summary-card-list"> <li class="summary-card-item"> <span class="summary-card-label">2025 春节</span> <span class="summary-card-text">DeepSeek R1 破圈，第一次接触 AI 网页对话</span> </li><li class="summary-card-item"> <span class="summary-card-label">2025 03</span> <span class="summary-card-text">辞职旅游回来，在 L 站知道 Vibe Coding，用 Cursor 里的 Gemini 写报表</span> </li><li class="summary-card-item"> <span class="summary-card-label">2025 04</span> <span class="summary-card-text">入职 .NET 后端，开始用 Codex 双持，慢慢换到命令行</span> </li><li class="summary-card-item"> <span class="summary-card-label">2025 下半年</span> <span class="summary-card-text">中转站 toB 给身边朋友搭，项目知识库从项目内部起步</span> </li><li class="summary-card-item"> <span class="summary-card-label">2026 初</span> <span class="summary-card-text">oh-my / OpenSpec / Superpowers 框架热，知识库选 MD 不用 RAG</span> </li><li class="summary-card-item"> <span class="summary-card-label">2026 07→09</span> <span class="summary-card-text">上 Trellis 后试 GSD 和 TDD，9 月 GPT-6 发布后退役，回到轻 SOP</span> </li><li class="summary-card-item"> <span class="summary-card-label">2026 10 后</span> <span class="summary-card-text">用 OMP Vibe 模式，总控加 Worker 解决注意力问题</span> </li><li class="summary-card-item"> <span class="summary-card-label">2027 方向</span> <span class="summary-card-text">FDE，更早参与问题，能亲眼看到结果的位置</span> </li> </ol> </aside> <div class="article-body"> <h2 id="引子2025-年春节的-r1-和网页对话框">引子：2025 年春节的 R1 和网页对话框</h2>
+<p>2025 年春节，DeepSeek R1 破圈，我是在那会儿第一次接触 AI 的。那时候还是最原始的 Chat 网页聊天模式，打开一个对话框，问一句，等半天，资源不够，大家都在用，经常聊不了几句就卡住。现在回头看，很难想象那就是两年后我每天在命令行里调一堆 Agent 的起点。</p>
+<p>真正上手是 2025 年 3 月中旬。过完年我辞了职，出去旅游一圈回来，一边找工作，一边无意间知道了 L 站，从 L 站知道了 Vibe Coding 这个词，然后接触到了 Cursor 和 Gemini。那阵子像发现新大陆一样，疯狂补课，学了一堆 AI 开发流程和所谓的法则。同年 4 月我入职做 .NET 后端。</p>
+<p>写这篇的起因，是看到 L 站 sallyn 的<a href="https://linux.do/t/topic/3229511">《【杂谈水】25年至26年，我的AI使用史，和我的感受——或许正身处死亡搁浅》</a>，于是想着把自己的两年 AI 使用史也写下来。</p>
+<p>这篇不是教程，也不是评测，就是我的两年 AI 使用史：用了什么，换过什么，为什么换，最后留下什么。</p>
+<h2 id="一入坑从一张报表到-cursor-里的-gemini">一、入坑：从一张报表到 Cursor 里的 Gemini</h2>
+<p>第一次觉得 AI 真有用，是之前公司的一个报表需求。前端做得挺漂亮，但花了很长时间，换我做肯定做不出来。后来离职了，也知道了 AI 这玩意，就试着让 AI 把这个报表做了一个，结果出乎意料。虽然只是纯静态页面，数据都是 Mock 的，但半个小时不到就全生成了，后续对接也不麻烦，只要提供 API 一接就完事。那是我第一次对 AI 特别有好感，所以刚开始上手用的就是 Cursor 里的 Gemini。</p>
+<p>我本来是做后端的，前端水平不行，之前做的项目都是公司的一些内部 toB 系统，后台界面本来就不好看。用 Cursor 里的 Gemini 写了这个报表之后，发现它写前端真的特别牛逼，页面又快又好看。而且后端最怕的就是调样式，这也很头痛，所以看到这一刻就特别方便。那之后很长一段时间里，我前端的事都交给它。</p>
+<p>入职之后，我也开始用 AI 了解项目。公司数据敏感，但项目这种性质不敏感，所以可以用 AI 快速了解项目业务流程。公司项目的规范文档要么缺，要么已经腐化，只能通过代码反推一下业务，再在页面上操作一下，反而更好理解业务。这是 Agent 给我带来的一个很实在的解决方案。</p>
+<p>刚开始用 Cursor 的时候，最让我觉得新鲜的不是它补全有多快，而是它居然可以配规则。最早是项目根目录一个 <code>.cursorrules</code>，后来 Cursor 0.45 改成了 <code>.cursor/rules</code> 目录 MDC 文件，可以按路径生效。那会儿我就觉得，给 AI 定规矩这件事挺有意思的，当然那时候我还不懂什么叫规则腐化。</p>
+<p>那几个月我最缺的是“规范化”三个字。后来想想，当时所谓的开发流程就是瞎折腾，没有章法，但也不是坏事，至少人在里面。</p>
+<h2 id="二换轨从-cursor-到-claude-code-和-codex">二、换轨：从 Cursor 到 Claude Code 和 Codex</h2>
+<p>后来 MCP 这个概念出来了，那阵子到处都在说。再往后，我开始用 Claude Code 和 Codex，两个都用。那阵子从 L 站和别人的中转站看了不少前沿资讯，觉得 Codex 的模型确实聪明一点，所以后端慢慢交给它。用 GPT 的模型写后端也很棒，前端还是 Cursor 里的 Gemini，就变成了双持。</p>
+<p>用 Agent 和以前用网页聊天完全是两个感觉。以前网页聊完还要复制粘贴，有问题还要重复聊；用 Agent 不一样，聊完它直接把活干完了，代码都给你写好了，这个爽感差距太大了。加上 Cursor 本身已经能改代码，但 Claude Code / Codex 这种命令行 Agent 确实更强，所以我还是慢慢换到了命令行，原因很简单：有更强的工具了。</p>
+<p>从 Cursor 这种 GUI 变成 Codex / Claude Code 这种命令行，是那半年最大的变化。现在说起来轻描淡写，当时其实是一次不小的迁移。最难受的是很多命令记不住，得先去瞅文档，或者和 AI 聊一下，这是一个学习成本。但爽就爽在拿终端来聊天特别方便，不用装那么多东西，打开就直接用，而且看到那个黑框框就很帅，程序员的通病，它也不怎么占内存。习惯 / 工作流 / 模型选型，全都要重新来一遍。</p>
+<p>2025 年下半年，圈子里流行的词很多：vibe coding / context engineering / MCP / SDD / subagents / hooks / checkpoints / skills / AGENTS.md，我一个个跟着试，也跟着换。</p>
+<h2 id="三2025-下半年熟悉业务与中转站">三、2025 下半年：熟悉业务与中转站</h2>
+<p>入职后那段时间，主要在熟悉业务，整了一些开发流程，但都不太规范。用得比较多的还有智谱的 Coding Plan 以及 Claude Sonnet 4.5，GPT-5.2 出来之后，主力就完全变成 GPT / Codex 这一边了。</p>
+<p>2025 年 7 月我知道了中转站这种东西，按量付费。9 月份开始，中转 / CCR 这一类东西在 L 站越来越火，到了 10 月 CPA 这些慢慢稳定下来，我就开始用了。后来我好奇别人中转站是怎么玩的，就自己搭了一套 toB 中转，部署到我的服务器上，给身边几个朋友用。他们连上服务器就能用 token，我还能统一管理，还挺有成就感。</p>
+<p>自建中转这件事折腾了挺久，请求头 / 缓存这些都要处理，尤其是 Claude 的缓存机制挺玄学的，不处理好的话很容易丢缓存。也试过让几个模型协作，效果确实挺牛，但多 Agent 协作的痛点也出来了：流程麻烦，成本高。</p>
+<h2 id="四知识库为什么我选-md-不用-rag">四、知识库：为什么我选 MD 不用 RAG</h2>
+<p>除了工具，这半年还长出了一件更重要的东西：知识库。知识库是从做公司项目的时候开始的。那时候刚开发完第一个模块，第二个模块接到需求的时候，我就反思了一下，为什么开发第一个模块遇到了这么多问题，于是开始搭建自己的项目知识库。没搭建之前，它很不清楚我的决策，上下文信息都要我补；搭建之后也有问题，遇到上下文腐烂，不及时清理就容易出问题。</p>
+<p>项目知识库一开始是放在项目内部的，后来慢慢抽到项目外面，做成挂在项目旁边的一套约束。这样更灵活，也不会入侵原来的项目。这套东西一直在改，里面很多原则不是一天定下来的，我自己也还在维护。</p>
+<p>另外我自己还有一个个人知识库，和项目那套是分开的，这件事可能比这些工具都早。在 Karpathy 提出 LLM Wiki 这个概念之前，我就在做知识库了。为什么开始做？是因为 AI 需要上下文，我每次把重复的内容给它说一遍，其实就是我的成本。你如果不沉淀下来，它有一些决策，它也不知道你为什么这么决策。所以知识库分项目的，也分公司的。而且我没有选 RAG，选的是 MD，我觉得 Agent 的能力做这个就很方便，给 AI 用也完全够用，根本没必要做那种 RAG 类型的知识库。说白了就是根据需求来确定选型，而不是一味选最先进的。后来 Karpathy 也发推文说很多人都用不上 RAG。</p>
+<h2 id="五2026-初oh-my-家族--openspec--superpowers">五、2026 初：oh-my 家族 / OpenSpec / Superpowers</h2>
+<p>2026 年 1 月，Anthropic 封了第三方 OAuth，opencode 和 oh-my-opencode 一下子爆火，OpenSpec v1.0 出来了，Trellis 也在 L 站开源。那阵子有一大家子“oh-my”，我折腾过不少。</p>
+<p>这些东西本质上都差不多。oh-my 系列是基于 Agent 原本的功能做增强扩展，多了很多命令；OpenSpec 是先聊清楚你想做什么，算是 SDD 的雏形，比较轻量化；Superpowers 是技能包，把你的流程都打通，相当于工作流，你只要用一个 Skill 和它聊完，后续就按这套工作流往下推。包括后来 Trellis 和那些作者的技能包，本质上是同一个问题。好处是省心，没那么累，有复利；坏处是上下文占用特别多，token 开销也很大，上下文会腐烂，你得清理。</p>
+<p>那阵子有一种很强烈的风气，你不用框架，别人就说你落后了，要用框架来做编程。结果到后面模型越来越强，又把框架的编程都去掉了，变成了 SOP 加 AI 自动发挥。不过 2026 上半年我的主任务还是推公司的业务，具体的就不太好说。</p>
+<h2 id="六2026-中trellis-进来又退役--gsd-与上下文腐化">六、2026 中：Trellis 进来又退役 / GSD 与上下文腐化</h2>
+<p>2026 年 7 月我上了 Trellis。为什么上？是因为看到了别人在 L 站发文推广，它主要解决的是别人给我们做了一套很好用的约束，通过 hook 和一些 skills 来做 SDD 开发。在此之前我自己手搓过一套约束，相当于知识库的一些 Spec 再配上一些脚本，那时候也有 Skills / MCP 那些东西。为什么后来不手搓了？因为我想的是我应该只负责业务，不要造这些轮子。当你造了轮子，你就需要维护，每次维护都要耗费时间 / 精力 / 金钱；别人有人来维护你就省心了，不满足你功能的时候扩展一下，我可以专注我的项目和业务，所以就想试试比自己手搓的好使一点的 Trellis，把内容迁移进去用了。</p>
+<p>中间还用过 GSD，全称 Get Shit Done，它也是治上下文腐烂的，每个阶段用新的上下文，状态写进文件，随时可以清掉重开。TDD 那一套我也折腾过，项目本来就是写单元测试的，所以想着用 TDD 先写测试再写代码，可以让 AI 写的业务更精准一点，但实测下来，到现在其实并没有太大用处。</p>
+<p>9 月 GPT-6 Astra 发布之后，模型变强了，这些框架反而起反作用了。当时像 Superpowers 也是一堆人同时间退役掉了，我也在 9 月 22 日把 Trellis 退役了，删了大约 1600 行的链路审计和文档，转成了 50 篇 spec。</p>
+<p>框架退役了，不代表约束这件事没用，50 篇 spec 还在，只是从重框架回到了更轻的 SOP。现在回头看，从最开始给 Cursor 配规则，到后来管上下文 / 写 hook / 搭知识库和 Spec / 清理腐烂，我折腾的这些有相当一部分就是现在说的 Harness Engineering。说白了就是给 AI 搭好约束，不光要求它做什么，更要约束它不要做什么，再配合指标判断这套工具靠不靠谱，比如看缓存命中率和等待时间。这些积累下来能复用，也能反过来帮自己复盘、改进。</p>
+<h2 id="七personal-agent把注意力收回来">七、Personal Agent：把注意力收回来</h2>
+<p>推掉 Trellis 之后，到了 10 月，我自己搭了一些 SOP。SOP 只管大纲，和任务式指挥这种方向很像，然后来做开发。但 AI 越来越能独立干活之后，新的瓶颈变成了我自己的注意力。</p>
+<p>以前用 AI 从最开始是解决一个需求，你会发现它特别厉害；然后慢慢你会发现它解决问题的时候，你需要等待，这时候你就需要开一些新的 AI 来协同。但人的精力有限，能同时盯 3 到 5 个就已经很厉害了，而且这 3 到 5 个同时回你的时候，注意力肯定不够用。所以我觉得 Personal Agent 这个概念特别好，能帮我处理多个不同方向的任务。</p>
+<p>现在我用的是 OMP 的 Vibe 模式，也就是 Vibe Coding 的那个模式。本质上就是有一个总控，你和它聊天，它会分发到对应的 Worker，每个 Worker 是一个持久会话，干完的时候它们会一起回你，也可以想办法让它们一个解决完一个回复。这样你只要盯一个窗口，上下文不会很爆炸，因为具体干活在 Worker 那一块，而 Worker 可以是一个独立会话，你也可以切进去，它也可以有自己的 Sub Agent 和 Thread 那一些玩意。所以它解决的是注意力问题。</p>
+<p>代价是 token 开销会高很多，因为每个 Worker 都是完整的持久会话，有自己的上下文，多开几个就是并行烧 token，总控还要读文件核对结果。这种就是有舍有得。</p>
+<h2 id="八尾声为什么我想做-fde">八、尾声：为什么我想做 FDE</h2>
+<p>注意力省下来之后，我开始琢磨自己到底该站在这件事的哪一步，这也成了后来选 FDE 的起点。</p>
+<p>FDE 全称 Forward Deployed Engineer，不是纯写代码的岗位，而是更靠前、更接近客户和问题本身的位置。2027 年我打算往这个方向走。我选它不是逃离写代码，而是换一个更早参与问题、能亲眼看到结果的位置。</p>
+<p>这个念头不是某一天突然冒出来的。在 AI 出来之前，我写代码的时候就喜欢和产品讨论：为什么会这样？为什么会有这样的需求？不只是产品给一个需求我就照着做，我想聊一下为什么会有这个场景，从而确认这个需求到底对不对，或者说和产品一起讨论，有没有更好的做法。就像第一性原理一样，从事实出发，把背后的原因问清楚。这种喜欢不是从某个岗位名称来的，而是从一件件具体的事里攒出来的，所以往 FDE 走，对我来说是顺理成章的事。</p>
+<p>AI 出来之后，我觉得自己看到了机会。我以前想法特别多，动手能力也强，但精力有限，很多想法实现不了。现在 AI 把实现成本降下来了，我的想法和执行力终于能发挥出来。我一直在做 .NET 开发，算一个蓝海，竞争没那么多，但岗位也相对少。之前一直想转型，现在更清楚自己想做什么了。两年前我以为自己想离开 .NET 应该先去学另一门语言，两年后才发现，我真正想改变的是自己在一件事里扮演的角色。我依然愿意写代码，只是希望自己更早一点参与，早到一个人还没把困难描述成技术需求的时候；也希望自己更晚一点离开，晚到亲眼看见那个问题因为我的参与得到解决。</p>
+<p>定了方向，我也在看这个岗位具体有哪些方向。FDE 不是一个模子刻出来的岗位，看下来大概分三类，我打算走的是产品型和流程优化型。产品型是驻场见客户，做高保真原型或可跑 demo，客户确认后交回本部研发实现，交付后继续跟优化闭环；流程优化型是在客户的业务链路里找可自动化或 AI 化的环节，自己闭环实现小系统。不碰的是现实全包型：需求、售前、架构、产品、项目经理、开发、测试、运维全包，一个人干原来一个团队的活。选客户时也要避开连业务数据都没理顺的，不然一进场先做数据整理和流程梳理，很难出效果。</p>
+<p>分清这三类，我看岗位时心里就有数了：会问清能不能直接和客户确认问题，交付后还能不能看到他们怎么用。</p> </div>  <nav class="post-nav" aria-label="文章导航"><a href="/blog/posts/data-and-gateway" class="post-nav-card next"><span class="label">下一篇</span><span class="title">数据与网关：丢不起的守得住，露在公网的守成第一道门</span></a></nav>  </article> </div> <script>
+  function addCopyCodeButtons() {
+    var copyButtonLabel = "复制";
+
+    document.querySelectorAll("pre").forEach(function (codeBlock) {
+      if (codeBlock.closest(".code-block")) return;
+
+      var wrapper = document.createElement("div");
+      wrapper.className = "code-block";
+      codeBlock.parentNode.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      var copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.className = "copy-code";
+      copyButton.setAttribute("aria-label", "复制代码");
+      copyButton.textContent = copyButtonLabel;
+
+      copyButton.addEventListener("click", async function () {
+        var code = codeBlock.querySelector("code") || codeBlock;
+        try {
+          await navigator.clipboard.writeText(code.innerText);
+          copyButton.textContent = "已复制";
+        } catch (e) {
+          copyButton.textContent = "复制失败";
+        }
+        setTimeout(function () {
+          copyButton.textContent = copyButtonLabel;
+        }, 2000);
+      });
+
+      wrapper.appendChild(copyButton);
+    });
+  }
+
+  function wrapTables() {
+    document.querySelectorAll(".article-body > table").forEach(function (table) {
+      if (table.closest(".table-wrap")) return;
+      var wrapper = document.createElement("div");
+      wrapper.className = "table-wrap";
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    addCopyCodeButtons();
+    wrapTables();
+  });
+</script> <button id="back-top" type="button" aria-label="返回顶部" title="返回顶部">
+↑
+</button> <script>
+    (function () {
+      var backTop = document.getElementById("back-top");
+      var reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      var headings = Array.from(
+        document.querySelectorAll(".article-body h2[id], .article-body h3[id]"),
+      );
+      var tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+
+      function update() {
+        var y = window.scrollY || document.documentElement.scrollTop || 0;
+        if (backTop) backTop.classList.toggle("show", y > 480);
+
+        var currentId = headings.length ? headings[0].id : null;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= 120) {
+            currentId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+        var doc = document.documentElement;
+        if (headings.length && y + window.innerHeight >= doc.scrollHeight - 2) {
+          currentId = headings[headings.length - 1].id;
+        }
+        tocLinks.forEach(function (link) {
+          link.classList.toggle(
+            "active",
+            currentId !== null && link.getAttribute("href") === "#" + currentId,
+          );
+        });
+      }
+
+      var ticking = false;
+      function schedule() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          ticking = false;
+          update();
+        });
+      }
+
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+
+      if (backTop) {
+        backTop.addEventListener("click", function () {
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+        });
+      }
+
+      update();
+    })();
+  </script>  </main> <footer class="colophon"> <div class="wrap colophon-inner"> <ul class="f-links"> <li> <a href="/blog/rss.xml" target="_self"> RSS </a> </li> </ul> <div class="colophon-base"> <span class="meta">© 2027 fly8848 · 基于 <a href="https://github.com/trevortylerlee/astro-micro" target="_blank" rel="noopener">Astro Micro</a></span> </div> </div> </footer> </body></html>

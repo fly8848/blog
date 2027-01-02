@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="zh-CN" id="top"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="/blog/favicon.svg"><meta name="generator" content="Astro v6.1.3"><!-- Canonical URL --><link rel="canonical" href="https://fly8848.github.io/blog/"><!-- Primary Meta Tags --><title>关于 | fly8848</title><meta name="title" content="关于 | fly8848"><meta name="description" content="关于这个博客、作者定位与写作方式。"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://fly8848.github.io/blog/"><meta property="og:title" content="关于 | fly8848"><meta property="og:description" content="关于这个博客、作者定位与写作方式。"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://fly8848.github.io/blog/"><meta property="twitter:title" content="关于 | fly8848"><meta property="twitter:description" content="关于这个博客、作者定位与写作方式。"><!-- PageFind assets --><link href="/blog/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/blog/pagefind/pagefind-ui.js"></script><link rel="stylesheet" href="/blog/_astro/Layout.lXwvzO5F.css">
+<style>.disclosure{font-size:13px;line-height:1.7;color:var(--muted);padding:16px 18px;border:1px solid var(--line);border-radius:6px;margin:0 0 24px;background:var(--paper)}
+.post-row{display:flex;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);transition:color .15s ease}.post-date{flex:none;min-width:92px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.post-title{font-size:18px;font-weight:550;line-height:1.45;color:var(--ink)}.post-row:hover .post-title{color:var(--accent)}.post-status{display:inline-block;margin-right:8px;padding:1px 7px;border:1px solid var(--line-strong);border-radius:999px;color:var(--muted);font-size:11.5px;font-weight:500;line-height:1.5;vertical-align:2px;white-space:nowrap}.post-status-scheduled{border-color:var(--accent);color:var(--accent)}.post-publish-at{margin-left:8px;font-size:12.5px;font-weight:400;color:var(--muted)}.post-pin{display:inline-block;margin-right:8px;padding:1px 7px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-size:11.5px;font-weight:500;line-height:1.5;letter-spacing:.02em;vertical-align:2px;white-space:nowrap}@media(max-width:640px){.post-row{flex-direction:column;gap:4px}.post-date{min-width:0}}
+.about-body{padding-bottom:0}.about-lead p{font-size:18px;line-height:1.75;color:#333;margin:0 0 18px}.about-body .disclosure{border:0;padding:0;margin:40px 0 0;background:transparent;max-width:42em}.home-body{padding-bottom:56px}.home-section{margin:56px 0 0}.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:4px}.section-title h2{font-size:20px;font-weight:650;letter-spacing:-.01em;margin:0}.more{display:inline-flex;align-items:center;min-height:24px;font-size:13px;color:var(--accent)}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="topbar"> <div class="topbar-inner"> <a class="brand" href="https://github.com/fly8848" target="_blank" rel="noopener" aria-label="fly8848 — GitHub"> <span class="brand-name">fly8848</span> </a> <nav class="topbar-nav" aria-label="主导航"> <a href="/blog/" aria-current="page">首页</a> <a href="/blog/posts">文章</a>  </nav> <div class="topbar-actions"> <button id="magnifying-glass" class="btn" type="button" aria-label="搜索" title="搜索"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle> <path d="m20 20-3.5-3.5"></path> </svg> </button> <aside data-pagefind-ignore> <div id="backdrop" class="search-backdrop" hidden> <div id="pagefind-container" class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索"> <div id="search" class="pagefind-ui pagefind-init" data-pagefind-ui data-bundle-path="/blog/pagefind/" data-ui-options="{&#34;showImages&#34;:false,&#34;excerptLength&#34;:15,&#34;resetStyles&#34;:false}"></div> <script type="module" src="/blog/_astro/Search.astro_astro_type_script_index_0_lang.C69OTnAh.js"></script> <div class="search-hint">按 Esc 或点击空白处关闭</div> </div> </div> </aside> <script>
+  var magnifyingGlass = document.getElementById("magnifying-glass");
+  var backdrop = document.getElementById("backdrop");
+
+  function openPagefind() {
+    var searchDiv = document.getElementById("search");
+    if (!searchDiv) return;
+    var search = searchDiv.querySelector("input");
+    setTimeout(function () {
+      search && search.focus();
+    }, 0);
+    backdrop && backdrop.removeAttribute("hidden");
+  }
+
+  function closePagefind() {
+    var searchDiv = document.getElementById("search");
+    var search = searchDiv && searchDiv.querySelector("input");
+    if (search) search.value = "";
+    backdrop && backdrop.setAttribute("hidden", "");
+  }
+
+  magnifyingGlass &&
+    magnifyingGlass.addEventListener("click", function () {
+      openPagefind();
+    });
+
+  function isEditableElement(el) {
+    if (!el) return false;
+    var tag = el.tagName && el.tagName.toUpperCase();
+    return (
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "SELECT" ||
+      el.isContentEditable === true
+    );
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closePagefind();
+      return;
+    }
+
+    if (
+      isEditableElement(e.target) ||
+      isEditableElement(document.activeElement)
+    ) {
+      return;
+    }
+
+    var isSlash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+    var isCommandK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+    if (isSlash || isCommandK) {
+      e.preventDefault();
+      openPagefind();
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (event.target.classList.contains("pagefind-ui__result-link")) {
+      closePagefind();
+    }
+  });
+
+  backdrop &&
+    backdrop.addEventListener("click", function (event) {
+      if (!event.target.closest("#pagefind-container")) {
+        closePagefind();
+      }
+    });
+</script> </div> </div> </header> <main id="main">  <div class="page-head"> <div class="wrap"> <p class="kicker">ABOUT · 关于</p> <h1>关于</h1> <div class="rule-double" role="presentation"></div> </div> </div> <div class="wrap about-body"> <div class="about-lead"> <p>
+干了很久的 .NET 后端，正在转向 FDE。偏好极简和能落地的做法。
+</p> <p>
+这里只写自己做过、踩过、复盘过的东西：怎么把流程变成 skill，怎么划分脚本与 LLM
+        的边界，怎么把记忆和复盘沉淀成资产。没实践过的结论不写。
+</p> <p>
+博客同时是作品集：比起列技能清单，把过程、判断和边界摊开更有说服力，也方便收到纠错。
+</p> </div> <aside class="disclosure" data-pagefind-ignore> 实践说明：这里的笔记来自我的实际项目与踩坑；成稿使用语音输入 + AI 整理润色，事实、代码与判断均由我复核。欢迎指出问题。 </aside> </div> <div class="wrap home-body"> <section class="home-section"> <div class="section-title"> <h2>置顶</h2> <a href="/blog/posts" class="more">
+全部文章 →
+</a> </div> <div class="post-list"> <a href="/blog/posts/ai-usage-history-2025-2026" class="post-row"> <time datetime="2026-12-27T00:00:00.000Z" class="post-date"> 2026-12-27 </time> <span class="post-title">    2025~2026 我的 AI 使用史（赛博编年史）  </span> </a><a href="/blog/posts/development-speed" class="post-row"> <time datetime="2027-01-01T00:00:00.000Z" class="post-date"> 2027-01-01 </time> <span class="post-title">    开发速度：先量再改，按复用分档，并行干活，只认证据  </span> </a> </div> </section><section class="home-section"> <div class="section-title"> <h2>最新</h2>  </div> <div class="post-list"> <a href="/blog/posts/ai-workflow" class="post-row"> <time datetime="2026-12-31T00:00:00.000Z" class="post-date"> 2026-12-31 </time> <span class="post-title">    AI 工作流：规矩会过期，聊过要分清，先调研再动手，复盘要减重  </span> </a><a href="/blog/posts/interaction-and-testing" class="post-row"> <time datetime="2026-12-30T00:00:00.000Z" class="post-date"> 2026-12-30 </time> <span class="post-title">    交互与测试：先让人愿意用，再别把好用的弄坏  </span> </a><a href="/blog/posts/data-and-gateway" class="post-row"> <time datetime="2026-12-29T00:00:00.000Z" class="post-date"> 2026-12-29 </time> <span class="post-title">    数据与网关：丢不起的守得住，露在公网的守成第一道门  </span> </a> </div> </section> </div>  </main> <footer class="colophon"> <div class="wrap colophon-inner"> <ul class="f-links"> <li> <a href="/blog/rss.xml" target="_self"> RSS </a> </li> </ul> <div class="colophon-base"> <span class="meta">© 2027 fly8848 · 基于 <a href="https://github.com/trevortylerlee/astro-micro" target="_blank" rel="noopener">Astro Micro</a></span> </div> </div> </footer> </body></html>

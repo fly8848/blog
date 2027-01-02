@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="zh-CN" id="top"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" type="image/svg+xml" href="/blog/favicon.svg"><meta name="generator" content="Astro v6.1.3"><!-- Canonical URL --><link rel="canonical" href="https://fly8848.github.io/blog/posts/ai-workflow/"><!-- Primary Meta Tags --><title>AI 工作流：规矩会过期，聊过要分清，先调研再动手，复盘要减重 | fly8848</title><meta name="title" content="AI 工作流：规矩会过期，聊过要分清，先调研再动手，复盘要减重 | fly8848"><meta name="description" content="规矩会过期、互相打架，聊过也不等于该记；先量再删，能把关的交给脚本；动手前先调研真实成品，别让模型抽卡；复盘做久了要减重，能机械查的交给检查，拿不准的留给人"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://fly8848.github.io/blog/posts/ai-workflow/"><meta property="og:title" content="AI 工作流：规矩会过期，聊过要分清，先调研再动手，复盘要减重 | fly8848"><meta property="og:description" content="规矩会过期、互相打架，聊过也不等于该记；先量再删，能把关的交给脚本；动手前先调研真实成品，别让模型抽卡；复盘做久了要减重，能机械查的交给检查，拿不准的留给人"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://fly8848.github.io/blog/posts/ai-workflow/"><meta property="twitter:title" content="AI 工作流：规矩会过期，聊过要分清，先调研再动手，复盘要减重 | fly8848"><meta property="twitter:description" content="规矩会过期、互相打架，聊过也不等于该记；先量再删，能把关的交给脚本；动手前先调研真实成品，别让模型抽卡；复盘做久了要减重，能机械查的交给检查，拿不准的留给人"><!-- PageFind assets --><link href="/blog/pagefind/pagefind-ui.css" rel="stylesheet"><script src="/blog/pagefind/pagefind-ui.js"></script><link rel="stylesheet" href="/blog/_astro/Layout.lXwvzO5F.css">
+<style>.disclosure{font-size:13px;line-height:1.7;color:var(--muted);padding:16px 18px;border:1px solid var(--line);border-radius:6px;margin:0 0 24px;background:var(--paper)}
+</style>
+<link rel="stylesheet" href="/blog/_astro/_..CVuE55S9.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="topbar"> <div class="topbar-inner"> <a class="brand" href="https://github.com/fly8848" target="_blank" rel="noopener" aria-label="fly8848 — GitHub"> <span class="brand-name">fly8848</span> </a> <nav class="topbar-nav" aria-label="主导航"> <a href="/blog/">首页</a> <a href="/blog/posts" aria-current="page">文章</a>  </nav> <div class="topbar-actions"> <button id="magnifying-glass" class="btn" type="button" aria-label="搜索" title="搜索"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle> <path d="m20 20-3.5-3.5"></path> </svg> </button> <aside data-pagefind-ignore> <div id="backdrop" class="search-backdrop" hidden> <div id="pagefind-container" class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索"> <div id="search" class="pagefind-ui pagefind-init" data-pagefind-ui data-bundle-path="/blog/pagefind/" data-ui-options="{&#34;showImages&#34;:false,&#34;excerptLength&#34;:15,&#34;resetStyles&#34;:false}"></div> <script type="module" src="/blog/_astro/Search.astro_astro_type_script_index_0_lang.C69OTnAh.js"></script> <div class="search-hint">按 Esc 或点击空白处关闭</div> </div> </div> </aside> <script>
+  var magnifyingGlass = document.getElementById("magnifying-glass");
+  var backdrop = document.getElementById("backdrop");
+
+  function openPagefind() {
+    var searchDiv = document.getElementById("search");
+    if (!searchDiv) return;
+    var search = searchDiv.querySelector("input");
+    setTimeout(function () {
+      search && search.focus();
+    }, 0);
+    backdrop && backdrop.removeAttribute("hidden");
+  }
+
+  function closePagefind() {
+    var searchDiv = document.getElementById("search");
+    var search = searchDiv && searchDiv.querySelector("input");
+    if (search) search.value = "";
+    backdrop && backdrop.setAttribute("hidden", "");
+  }
+
+  magnifyingGlass &&
+    magnifyingGlass.addEventListener("click", function () {
+      openPagefind();
+    });
+
+  function isEditableElement(el) {
+    if (!el) return false;
+    var tag = el.tagName && el.tagName.toUpperCase();
+    return (
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "SELECT" ||
+      el.isContentEditable === true
+    );
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closePagefind();
+      return;
+    }
+
+    if (
+      isEditableElement(e.target) ||
+      isEditableElement(document.activeElement)
+    ) {
+      return;
+    }
+
+    var isSlash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+    var isCommandK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+    if (isSlash || isCommandK) {
+      e.preventDefault();
+      openPagefind();
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (event.target.classList.contains("pagefind-ui__result-link")) {
+      closePagefind();
+    }
+  });
+
+  backdrop &&
+    backdrop.addEventListener("click", function (event) {
+      if (!event.target.closest("#pagefind-container")) {
+        closePagefind();
+      }
+    });
+</script> </div> </div> </header> <main id="main">  <div class="post-shell"> <aside class="rail" aria-label="目录" data-pagefind-ignore><nav class="rail-nav"><p class="rail-title">目录</p><ol><li><a class="toc-link" href="#一结论先行四件事一个方向">一、结论先行：四件事，一个方向</a></li><li><a class="toc-link" href="#二规矩为什么会腐化">二、规矩为什么会腐化</a></li><li><a class="toc-link" href="#三先量再删给留下的规矩一次考试">三、先量再删：给留下的规矩一次考试</a></li><li><a class="toc-link" href="#四删哪些留哪些判断留来路能查的交给脚本">四、删哪些、留哪些：判断留来路，能查的交给脚本</a></li><li><a class="toc-link" href="#五给每条规则写一句什么时候该删">五、给每条规则写一句「什么时候该删」</a></li><li><a class="toc-link" href="#六验收完手上的活再看聊过的话算不算留下">六、验收完手上的活，再看聊过的话算不算留下</a></li><li><a class="toc-link" href="#七第一版跑出-29-条大半站不住">七、第一版跑出 29 条，大半站不住</a></li><li><a class="toc-link" href="#八把几种情况分开">八、把几种情况分开</a></li><li><a class="toc-link" href="#九一条判据原话重跑">九、一条判据，原话，重跑</a></li><li><a class="toc-link" href="#十29-条重过一遍真漏只剩-2-条">十、29 条重过一遍，真漏只剩 2 条</a></li><li><a class="toc-link" href="#十一别一上来就让-ai-盲出几版">十一、别一上来就让 AI 盲出几版</a></li><li><a class="toc-link" href="#十二调研怎么做先定部位再排成一面墙">十二、调研怎么做：先定部位，再排成一面墙</a></li><li><a class="toc-link" href="#十三怎么挑怎么抄抄骨架不抄皮">十三、怎么挑、怎么抄：抄骨架不抄皮</a></li><li><a class="toc-link" href="#十四不是所有事都值得调研">十四、不是所有事都值得调研</a></li><li><a class="toc-link" href="#十五复盘也会自己长胖">十五、复盘也会自己长胖</a></li><li><a class="toc-link" href="#十六怎么长胖的">十六、怎么长胖的</a></li><li><a class="toc-link" href="#十七先砍旧的剩下的要有处置">十七、先砍旧的，剩下的要有处置</a></li><li><a class="toc-link" href="#十八自动化别把判断交给模型">十八、自动化别把判断交给模型</a></li><li><a class="toc-link" href="#十九复盘该算删掉了什么">十九、复盘该算删掉了什么</a></li></ol></nav></aside><details class="toc-inline" data-pagefind-ignore><summary>目录</summary><ol><li><a class="toc-link" href="#一结论先行四件事一个方向">一、结论先行：四件事，一个方向</a></li><li><a class="toc-link" href="#二规矩为什么会腐化">二、规矩为什么会腐化</a></li><li><a class="toc-link" href="#三先量再删给留下的规矩一次考试">三、先量再删：给留下的规矩一次考试</a></li><li><a class="toc-link" href="#四删哪些留哪些判断留来路能查的交给脚本">四、删哪些、留哪些：判断留来路，能查的交给脚本</a></li><li><a class="toc-link" href="#五给每条规则写一句什么时候该删">五、给每条规则写一句「什么时候该删」</a></li><li><a class="toc-link" href="#六验收完手上的活再看聊过的话算不算留下">六、验收完手上的活，再看聊过的话算不算留下</a></li><li><a class="toc-link" href="#七第一版跑出-29-条大半站不住">七、第一版跑出 29 条，大半站不住</a></li><li><a class="toc-link" href="#八把几种情况分开">八、把几种情况分开</a></li><li><a class="toc-link" href="#九一条判据原话重跑">九、一条判据，原话，重跑</a></li><li><a class="toc-link" href="#十29-条重过一遍真漏只剩-2-条">十、29 条重过一遍，真漏只剩 2 条</a></li><li><a class="toc-link" href="#十一别一上来就让-ai-盲出几版">十一、别一上来就让 AI 盲出几版</a></li><li><a class="toc-link" href="#十二调研怎么做先定部位再排成一面墙">十二、调研怎么做：先定部位，再排成一面墙</a></li><li><a class="toc-link" href="#十三怎么挑怎么抄抄骨架不抄皮">十三、怎么挑、怎么抄：抄骨架不抄皮</a></li><li><a class="toc-link" href="#十四不是所有事都值得调研">十四、不是所有事都值得调研</a></li><li><a class="toc-link" href="#十五复盘也会自己长胖">十五、复盘也会自己长胖</a></li><li><a class="toc-link" href="#十六怎么长胖的">十六、怎么长胖的</a></li><li><a class="toc-link" href="#十七先砍旧的剩下的要有处置">十七、先砍旧的，剩下的要有处置</a></li><li><a class="toc-link" href="#十八自动化别把判断交给模型">十八、自动化别把判断交给模型</a></li><li><a class="toc-link" href="#十九复盘该算删掉了什么">十九、复盘该算删掉了什么</a></li></ol></details> <article class="essay post-article" id="essay"> <header class="essay-head">  <h1>AI 工作流：规矩会过期，聊过要分清，先调研再动手，复盘要减重</h1> <p class="dek">规矩会过期、互相打架，聊过也不等于该记；先量再删，能把关的交给脚本；动手前先调研真实成品，别让模型抽卡；复盘做久了要减重，能机械查的交给检查，拿不准的留给人</p> <p class="byline meta"> <span class="who"><time datetime="2026-12-31T00:00:00.000Z">2026-12-31</time></span>  <span class="diamond" aria-hidden="true"></span> <span>约 16 分钟读完</span>  </p> <aside class="disclosure" data-pagefind-ignore> 实践说明：本文结论来自我的实际项目与踩坑；成稿使用语音输入 + AI 整理润色，其中的事实、代码与判断均由我复核。欢迎指出问题。 </aside> </header> <aside class="summary-card" aria-label="一图看懂"> <p class="summary-card-title">一图看懂</p> <p class="summary-card-lead">我用在 AI 工作流上的四件事其实是同一个方向：写给 AI 的规矩会过期、互相打架、没人读，两轮小样本盲测后压掉九成根指令、删旧留判断、把机械项交给带测试的检查；会话蒸馏第一版跑出 29 条漏记，按「下次会不会改变做法」重判、把情况分开后真漏只剩 2 条；做界面和功能前先捞真实成品排成选品墙，抄骨架不抄皮，只有不确定和投入大的事才值得先调研；复盘做久了会自己长胖，357 小时里近一半原话在聊治理，解法是删掉替 git 干活的记录、每件事有着落、规则写死不把判断交给模型。四件事的共同点是：能查的交给检查，拿不准的留给人，留下的东西要有到期和删除的规矩。</p> <ol class="summary-card-list"> <li class="summary-card-item"> <span class="summary-card-label">规矩会腐化</span> <span class="summary-card-text">模型在变、旧补丁互相打架，规则太长没人读，光写提醒也拦不住动作；两轮小样本盲测里压短后分数没有明显下降，过时就删，判断类写清来路，机械类交给带测试的检查</span> </li><li class="summary-card-item"> <span class="summary-card-label">搜不到不等于漏记</span> <span class="summary-card-text">会话蒸馏先分清查不到、早做了、一次性消息、别项目、时间外、记录打架几种情况，再按「下次遇到同类情境会不会改变做法或口径」判；29 条重过一遍真漏只剩 2 条</span> </li><li class="summary-card-item"> <span class="summary-card-label">重跑不能记两遍</span> <span class="summary-card-text">原话别精简，核对要拉回原话对一遍；同一段会话重跑不能同一条记两遍，写入前先查有没有，写完回读，断了只补缺的那一笔</span> </li><li class="summary-card-item"> <span class="summary-card-label">别让 LLM 抽卡</span> <span class="summary-card-text">单抽小于多抽，先抄骨架再造内容；先定部位再多路并行捞真实成品，排成选品墙写清用在哪、能不能抄、授权边界，AI 味重的直接淘汰</span> </li><li class="summary-card-item"> <span class="summary-card-label">不是都值得调研</span> <span class="summary-card-text">熟悉的小改直接做，调研留给不确定和投入大的决定；授权不清的不搬，纯参考类只借骨架和节奏不搬图</span> </li><li class="summary-card-item"> <span class="summary-card-label">复盘要减重</span> <span class="summary-card-text">删掉替 git 干活的日志和只剩链接的待办文件，草稿 14 天不动就删；每件事有着落，数字只当线索，规则写死、拿不准默认不动，复盘只扫真人会话</span> </li> </ol> </aside> <div class="article-body"> <h2 id="一结论先行四件事一个方向">一、结论先行：四件事，一个方向</h2>
+<p>写给 AI 的规矩会过期，聊过的话不等于该记，动手前别让模型抽卡，复盘做久了也得减重。这几件看着不挨着，其实是同一个方向：靠听说明白的事别硬写，能查的交给检查和脚本，拿不准的留给人，留下来的东西也要有到期和删除的规矩。</p>
+<p>刚定规矩的时候多半有用，踩一个坑写一条，下一次少犯一次。但规矩、记录和治理都不是一劳永逸的，会过期、互相打架、长到没人读。下面按这个顺序说：规矩怎么腐化、怎么量完再删；会话里怎么分清查不到和真漏；做东西前怎么先调研；复盘和治理怎么减重。</p>
+<h2 id="二规矩为什么会腐化">二、规矩为什么会腐化</h2>
+<p>规矩刚写下时都是为了堵具体的窟窿，后来变得碍事，原因很日常。</p>
+<p>一是模型在变。昨天为补模型短板写的补丁，到了更强的模型上可能成了束缚，它本来能做好的事被旧规矩限住。二是太长没人读。规则越攒越厚，人懒得逐条看，全塞进上下文里，真正要紧的那几条反而被淹过去。</p>
+<p>三是条目之间会打架。每次出问题加一条，很少有人回头改旧条目，新规矩和旧补丁方向相反，模型得先花力气猜这次听谁的。四是提醒不管用。提醒只是多一句话，不改环境也不拦动作，同一件事反复叮嘱，看多了就成了背景。</p>
+<h2 id="三先量再删给留下的规矩一次考试">三、先量再删：给留下的规矩一次考试</h2>
+<p>道理上说该删，真动手时不能靠手感砍。这个办法来自<a href="https://x.com/poteto/status/2128595523787431957">土豆姐</a>的一条提示词：先把规则盘点一遍，能写成代码、类型和检查的先搬走，剩下的做盲测对比。开跑前写死淘汰门槛：大的那档文本要是没比小的明显高分，就删大留小。</p>
+<p>我照着做了两轮。第一轮拿根指令（每次对话固定塞给 AI 的底层规则）做盲测，文本压掉约九成，得分中位没降。第二轮把文本量分成几档再测，大档没比小档高出事先写死的门槛，于是选了最短那档。</p>
+<p>边界也得说清楚：两轮样本都小，第二轮只有 2 个任务、18 次、单个执行模型，自动检查还全是满分，测不出差别。这些结果只在试过的任务里成立，不能当普适真理。</p>
+<h2 id="四删哪些留哪些判断留来路能查的交给脚本">四、删哪些、留哪些：判断留来路，能查的交给脚本</h2>
+<p>量完知道，至少在这两轮小样本里，堆厚没换来明显更高的分数；接下来就是分清删哪块、留哪块。</p>
+<p>过时的直接删：模型早就不用教的、和别的条目互相拉扯的、写完再没被翻开过的，不留着充数。能从代码和检查里读出来的约定，不再抄一份写成长文档，抄出来的副本只会慢慢和代码走岔。</p>
+<p>真正要留的是判断类，而且得留痕。只写「必须这么做」不够，要写清为什么这么做、放弃了什么替代做法、依据的是哪条证据，这三样从代码里还原不出来。留下它们，等环境变了，才看得出来这条判断还成不成立；不留来路，过一阵子连自己都分不清它是原则还是临时凑合。</p>
+<p>留下的规矩里，凡是要靠「提醒 AI 别忘了」落地的，都得再往前推一步。提醒发出去，听不听、听进去多少都不确定；检查跑完就有明确的对错，不合格当场拦下，这才算闭环。所以能机械判的规则写成检查脚本，再给脚本配测试，免得把关的自己先坏掉。报错之后，只许改被检查的内容，不许改检查来绕过，否则一报错就松规则，检查早晚形同虚设。</p>
+<p>还有些判断没法写死成脚本。能收紧的收成明确判定，剩下真需要判断的留给模型或人；但别让模型在模糊标准上自己反复商量，拿不准就停下来问，提醒的话越短越好。</p>
+<h2 id="五给每条规则写一句什么时候该删">五、给每条规则写一句「什么时候该删」</h2>
+<p><a href="https://www.reddit.com/r/ClaudeAI/comments/1xkrln3/comment/19ryjh66iknsx/">我在 Reddit 上刷到过一个很典型的例子</a>：多 Agent 跑了一天，共用规则文件从 400 多行涨到 1,554 行、约 80 条顶层规则，每个 Agent 每次进来都得从头读一遍。</p>
+<p>他们第一轮没急着删，先把当天真救过场、挡下大多数问题的 9 条挪到最前面当索引。后来发现不少规则的前提早过期了：有条规则只是因为当时那个命令行工具没有 <code>--json</code> 选项才存在，后来工具有了，这条规则就只剩占地方。于是他们给每条规则补了一句「什么时候该删」，再配一个能检查它的命令，隔阵子重跑；前提一过期，规则就退场。</p>
+<p>我看这条的价值不在「删了多少」，而在把失效条件写在了规则旁边。这跟前面那两轮盲测也接得上：规则留不留看证据，什么时候退场也提前写清楚。规矩是给当下写的，不是给永远写的；能写成命令查的就用命令查，查不了的就留一句短判断，过时了再删。</p>
+<h2 id="六验收完手上的活再看聊过的话算不算留下">六、验收完手上的活，再看聊过的话算不算留下</h2>
+<p>规矩有寿命，删和留都得讲依据。手上的活怎么验收，靠的是拿得出能查的证据，不是口头说做完了；同样的道理换个方向：活验收完了，聊天里说过的那些话，怎么才算真的留下来。</p>
+<p>我拿 2026 年 12 月 27 日到 28 日两天的会话试了一回：先捞出其中的决定、待办、纠错、偏好四类候选，再逐条到该去的地方查有没有。翻下来还真找到一条该记没记的：示意图里要写模型名和数字，别用 AI 生图，容易把字画错，改用 HTML 排版再导出。这是个能反复用的办法，可之前的记录里只留了「发型图只画正面和背面」半句，把最要紧的做法漏掉了。</p>
+<p>这两天里聊过的事不少，大部分说完就过去了；我要找的不是把每句都抄下来，而是看有没有哪条本该留下、却哪儿都没留下。</p>
+<p>但更多时候是反过来的：聊过不等于该记，所有地方都搜不到，也不等于漏记。</p>
+<h2 id="七第一版跑出-29-条大半站不住">七、第一版跑出 29 条，大半站不住</h2>
+<p>第一版的判据简单得很：该去的地方都搜不到，就写成遗漏。两天下来列出 29 条，分三类：该记没记 17 条，该记忆没记忆 9 条，该做没做 3 条。清单看着挺唬人。核对的办法不复杂：把候选带回原会话，找到那句话的前后文，再看该记的地方有没有对应的一条。逐条过下来，大半站不住。</p>
+<p>有一条说某位顾问登录失效、审稿只剩两方，该补一条纠错；回去看，其实当天就重新登录了，审稿也跑完了，这是早就做了的。有一条是某产品新功能的科普，还有一条是一次排障的细节，都是一次性消息，看完就完，不是要记下来的规矩。有一项是别的项目里报表怎么分 sheet，那属于那个项目，不该记到这边来。有的会话跨天续写，尾巴已经是第二天的事了，掉在两天范围之外。另外还有两条待办，我这边读不到那个入口的状态，第一版干脆把它们也算成了漏记。</p>
+<h2 id="八把几种情况分开">八、把几种情况分开</h2>
+<p>清单里混进这么多不该算的，是因为一个「遗漏」盖住了好几种性质不同的事。后来我把它们拆开记。真漏了的，是确实该记、哪儿都没有。记过但只记了半截的，不报漏，回去补齐就行。过时了、或者被新说法取代的，让旧的退场，别再翻出来。查不到的，只写「查不到」，不报成漏记，顾不上不等于没做。剩下一种要单独放：新旧记录打架的，哪条算数、旧的怎么处理，我不自己定，标出来交给人看，不替对方拍板。拆开之后，每类的处理也不一样：能补的只补缺的那一笔，过时的标成退场，查不到的留着这句实话就好。</p>
+<h2 id="九一条判据原话重跑">九、一条判据，原话，重跑</h2>
+<p>情况拆清楚了，更卡人的是每条候选凭什么留下来。我最后只留一句话来问：下次遇到同类情境，这条会不会改变做法或者口径？会，才值得记；不会，比如一条外部资讯的观感，看过就算了，放过；拿不准的放草稿里，不写成遗漏让人确认。判据听着简单，用起来主要是在挡：一句话说得再重，只要下次用不上，也不该占一条记录。</p>
+<p>核对的时候，原话别精简。压短会丢掉语气和前提，而这两样恰恰决定它算不算数，所以要把原话拉回来对一遍。重跑也有讲究：同一段会话跑两遍，不能同一条记两遍。写入前先查有没有，写完回读，中途断了重跑也只补缺的那一笔。不查重的话，同一句决定过两天就成了两条，回头对起来反而更乱。</p>
+<h2 id="十29-条重过一遍真漏只剩-2-条">十、29 条重过一遍，真漏只剩 2 条</h2>
+<p>真正该补的比想象中少得多，手里这份清单是越改越短。按新做法把 29 条重新过了一遍：早就做了或当场处理的 8 条，一次性消息 12 条，属于别的项目的 5 条，掉在时间范围外的 2 条，真漏的只剩 2 条。</p>
+<p>一条就是开头那条：示意图改用 HTML 排版再导出，别用 AI 生图，之前只记了半句。另一条是口径：会话抽取只能算高召回草稿，必须人工复核；实测精确率也就六七成，会议行动项大约六成，而且样本只有一次，上线前得拿 20–30 段真实对话测一遍。</p>
+<p>真正该补的比想象中少得多。这个东西的价值不是多列待办，是先把不该报的挡在外面，再把真漏的钉回原文和该记的地方；说穿了，也只是对账，不是多记几笔。</p>
+<h2 id="十一别一上来就让-ai-盲出几版">十一、别一上来就让 AI 盲出几版</h2>
+<p>记下来的是判断，动手做东西靠的也是判断：做界面、做功能、定方案之前，我现在把顺序倒过来——不让大语言模型（LLM）关起门来自己脑补几版，而是先去捞别人已经做好的主流做法，排成一面能逐张挑的墙，挑中再动手。一句话：单抽小于多抽，先抄，再造。</p>
+<p>抽卡的问题不只在每次结果不一样，还在抽出来的东西不一定主流，也不一定有人用。给一句提示就出一版，看着快，抽个几版常常没有一版能直接用；多抽几版也像碰运气，这次凑合能用，下次换个说法又从头来。界面顺不顺手、要不要重新学也是同一个道理；关起门做出来的东西也一样不主流、没人用。反过来，先去翻成熟项目：哪条路走得通、大家默认怎么做，已经明明白白摆在现成的界面和代码里。先复用原有骨架，再按自己的经验改，比自己闭门生成几版靠谱。这条不只对界面成立，功能也一样：找几个做得好的项目拆开看，从 A 抄一点、从 B 抄一点，拼成自己要的。</p>
+<h2 id="十二调研怎么做先定部位再排成一面墙">十二、调研怎么做：先定部位，再排成一面墙</h2>
+<p>真去捞之前，第一步不是定风格，而是先定「哪块要动」，再查对应的类目。不要从第一类翻到最后一类，那样看一天也收不了口。做个人站也是，先想清楚这次动的是首页、文章页还是搜索，再只看对应类目的参考。</p>
+<p>定好部位，就多路并行去捞：派几路只查资料、不改代码的调研分头去找，每路盯一块，拿回来的必须是真实可点的成品，不是二手转述。优先看人工策展、精选和热门榜，避开按最新排序的列表；找不到再换关键词。</p>
+<p>捞回来排成一面选品墙或清单。选品墙像电商挑货，把整站、组件、动效、配色一张张摆出来，每张卡写清三件事：能用在项目哪一块、能不能直接抄代码、授权边界在哪。最像自己要的那几张挂在最上面标成首推，其余按整站、组件、动效、配色分组；挑的时候先扫一眼首推，不合适再进对应的组里翻，组里先看缩略图，顺眼的再点开，看图就行，不用先读一堆说明。</p>
+<h2 id="十三怎么挑怎么抄抄骨架不抄皮">十三、怎么挑、怎么抄：抄骨架不抄皮</h2>
+<p>墙排好之后，挑和抄要分开看。挑的时候先看真实成品，不靠卡片描述脑补：「动效克制」「排版舒服」这类话太虚，点进去看真站、看手机上的样子、看动起来顺不顺，再决定喜不喜欢。有明显 AI 味的东西直接淘汰：紫蓝渐变首屏、拿 emoji 当图标、换个 logo 就能套在别处的套话、框架默认字体、通用图库照片。这些信号多半说明它本身就是抽卡抽出来的，不值得抄。墙上就有个站，卡片看着清爽，点进去手机版导航挤成两行，直接划掉。</p>
+<p>挑中之后，先抄骨架，再造内容。骨架指结构和节奏：页面分几段、信息怎么排、动效在什么时机出现，先照搬成熟的那套，再把自己的内容换进去。骨架稳了再调细节，比一边想结构一边填内容快得多。抄皮是另一回事，把别人的视觉和文案原样搬过来，既不好看也用不久。授权边界也要看清：MIT 这类许可保留版权声明就行，只标「仅看」的不搬图，授权不清的直接不搬。</p>
+<h2 id="十四不是所有事都值得调研">十四、不是所有事都值得调研</h2>
+<p>调研有用，但不是所有事都先调研。熟悉的小改、一步就能做完的活直接做，别磨蹭：心里大概有数、做错了也好改的，边做边调比先排一面墙快。调研留给「不确定」和「投入大」的决定：不知道主流长什么样、不知道有哪几种路、做错了返工代价大，这时候花时间捞一圈才划算；反过来，拿不准还闭门生成，返工一遍比调研一圈更费时间。调研完也不是照抄了事，墙和清单只是给判断提供材料，最后拍板的还是自己。</p>
+<p>这套做法先拿我的博客试了一次。那次要改界面和交互，以前是让 AI 直接生成几版粗略稿来挑，这次改成先调研，把整站、现成组件、动效、配色收进来，排成一面选品墙，每张卡写清能用在博客哪块、能不能抄、授权边界。挑的时候按上面几条切：能直接抄代码的组件类，挑许可清楚的；纯参考类只借骨架和节奏，不搬图；有明显 AI 味、换个 logo 就能用的直接淘汰。我挑中一个骨架，再把内容换成自己的。</p>
+<p>关起门抽卡是一版一版试，调研是一次把一批成品摞在眼前比；前者靠运气，后者靠眼力。先调研再动手，省下来的是抽卡的次数和返工。</p>
+<h2 id="十五复盘也会自己长胖">十五、复盘也会自己长胖</h2>
+<p>调研省的是返工，复盘要省的是治理本身的厚度。复盘本来是为了防复发，做久了它自己越叠越厚：规则、日志、报告、自动化越攒越多，最后治理长得比内容还大。</p>
+<p>越叠越厚不是勤快，是失控。每次出问题补一条、记一笔，补完没人回头删，攒到后来，光维护这些记录就够忙的。我的解法不是再写一条「少复盘」的规矩，而是给复盘减重：删掉没人看的旧记录，把判断交回人。</p>
+<h2 id="十六怎么长胖的">十六、怎么长胖的</h2>
+<p>治理变胖不是一夜之间的事。有一次我把最近一个月的账翻出来：357 小时里，526 条原话有近一半在聊技能、Agent（能独立读文件、改文件的 AI 执行体）和治理，比例约 44%。</p>
+<p>这不是内容需要这么多治理，是治理动作本身多到要复盘了。一份操作日志攒到 1,765 行、169 条，干的活 git 早就干过：改了什么翻提交记录就有，日志只是让人再抄一份。待办文件也是，条目早迁进了待办工具，文件只剩一个链接，每次开工还得先跳一层。这些没人看的旧记录占着地方，还逼着每次开工先读一遍。</p>
+<h2 id="十七先砍旧的剩下的要有处置">十七、先砍旧的，剩下的要有处置</h2>
+<p>看清了就先砍没人看的旧记录：操作日志直接删，原来「只追加不重写」的规矩也跟着废掉，「为什么改」和「没处理什么」写进提交说明；只剩一个链接的待办文件也删，免得每次开工多一层跳转；草稿不进正式目录，14 天不动就删，反正 git 能恢复。删之前我先清点一遍：5 条还活着的迁出去，9 条过时的直接废弃；清点本身也像一次体检，好几条我早忘了当初为什么记它。还有两条小规矩省了很多追问：正文不写计数，可变数字一定过时；迁走的东西不留注，页面只写现在是什么。判断依据就一条：页面只描述现在是什么，不描述曾经怎么变过。</p>
+<p>剩下的每条候选都要有着落：收下、重复、不做、驳回，不留待定池，做完就删行。动作也是这个分法：只读、可逆的自己做完记一笔，不可逆的、对外的、花钱的留给人拍板。数字只当线索，用来决定力气往哪使，不当达标线，不设阈值和绩效指标，验收看回读的证据，不看数字漂不漂亮。写经验、记进知识库只算提示层，能机械化、能回退的落到检查或脚本上才算解决；落不了地的，明写还没闭环和原因，不能把「写下来了」当成「不会再犯」。</p>
+<h2 id="十八自动化别把判断交给模型">十八、自动化别把判断交给模型</h2>
+<p>管法立住后，我想把每天凌晨的清理也自动化，第一版把范围写成一段话交给定时任务。试跑前我以为把范围说清楚就够了，两轮之后发现不是：同一件事换个模型会给出不同取舍；有一轮 94k 上下文大半花在「这条算不算机械项」的自我辩论上，花了 4 美元。症结是判断留在了模型手里。</p>
+<p>第二版把规则写进仓库，定时任务的提示只留一句指针，拿不准的默认不动，临场取舍这条不可复现的路就堵上了。平时我自己拿不准也是这么办：降一级，问人，不赌。要人拍板的事写进人本来就会看到的地方，不写没人看的报告，没人翻的报告写了也等于没写。复盘本身也会被污染，夜间任务每天自己起会话、写记录，如果按「最近一天」去扫，会把机器昨晚的话当成用户决定，越滚越歪。所以复盘只扫真人会话，只看人打过的话和仓库里的摩擦信号，默认看最近 3 天，记下上次扫到哪、下次只看新增的，而且只提议，不改规则。</p>
+<h2 id="十九复盘该算删掉了什么">十九、复盘该算删掉了什么</h2>
+<p>回头算账，复盘先算删掉了什么，不是记了多少条。减重之后最直接的感受是开工轻了：以前得先翻日志和待办文件才知道从哪下手，现在看仓库就知道，要读的东西少了一大截。删掉的东西 git 里都还留着底，删起来也不心疼。治理长胖是因为只加不删；能机械查的交给检查，拿不准的留给人。</p>
+<p>四件事收在一起也就一条：规矩有寿命，记录要能退场，动手前先看真实的，治理要定期减重。能查的交给检查，拿不准的留给人，留下来的东西写清来路和什么时候该删。</p> </div>  <nav class="post-nav" aria-label="文章导航"><a href="/blog/posts/interaction-and-testing" class="post-nav-card"><span class="label">上一篇</span><span class="title">交互与测试：先让人愿意用，再别把好用的弄坏</span></a><a href="/blog/posts/development-speed" class="post-nav-card next"><span class="label">下一篇</span><span class="title">开发速度：先量再改，按复用分档，并行干活，只认证据</span></a></nav>  </article> </div> <script>
+  function addCopyCodeButtons() {
+    var copyButtonLabel = "复制";
+
+    document.querySelectorAll("pre").forEach(function (codeBlock) {
+      if (codeBlock.closest(".code-block")) return;
+
+      var wrapper = document.createElement("div");
+      wrapper.className = "code-block";
+      codeBlock.parentNode.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      var copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.className = "copy-code";
+      copyButton.setAttribute("aria-label", "复制代码");
+      copyButton.textContent = copyButtonLabel;
+
+      copyButton.addEventListener("click", async function () {
+        var code = codeBlock.querySelector("code") || codeBlock;
+        try {
+          await navigator.clipboard.writeText(code.innerText);
+          copyButton.textContent = "已复制";
+        } catch (e) {
+          copyButton.textContent = "复制失败";
+        }
+        setTimeout(function () {
+          copyButton.textContent = copyButtonLabel;
+        }, 2000);
+      });
+
+      wrapper.appendChild(copyButton);
+    });
+  }
+
+  function wrapTables() {
+    document.querySelectorAll(".article-body > table").forEach(function (table) {
+      if (table.closest(".table-wrap")) return;
+      var wrapper = document.createElement("div");
+      wrapper.className = "table-wrap";
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    addCopyCodeButtons();
+    wrapTables();
+  });
+</script> <button id="back-top" type="button" aria-label="返回顶部" title="返回顶部">
+↑
+</button> <script>
+    (function () {
+      var backTop = document.getElementById("back-top");
+      var reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      var headings = Array.from(
+        document.querySelectorAll(".article-body h2[id], .article-body h3[id]"),
+      );
+      var tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+
+      function update() {
+        var y = window.scrollY || document.documentElement.scrollTop || 0;
+        if (backTop) backTop.classList.toggle("show", y > 480);
+
+        var currentId = headings.length ? headings[0].id : null;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= 120) {
+            currentId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+        var doc = document.documentElement;
+        if (headings.length && y + window.innerHeight >= doc.scrollHeight - 2) {
+          currentId = headings[headings.length - 1].id;
+        }
+        tocLinks.forEach(function (link) {
+          link.classList.toggle(
+            "active",
+            currentId !== null && link.getAttribute("href") === "#" + currentId,
+          );
+        });
+      }
+
+      var ticking = false;
+      function schedule() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          ticking = false;
+          update();
+        });
+      }
+
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+
+      if (backTop) {
+        backTop.addEventListener("click", function () {
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+        });
+      }
+
+      update();
+    })();
+  </script>  </main> <footer class="colophon"> <div class="wrap colophon-inner"> <ul class="f-links"> <li> <a href="/blog/rss.xml" target="_self"> RSS </a> </li> </ul> <div class="colophon-base"> <span class="meta">© 2027 fly8848 · 基于 <a href="https://github.com/trevortylerlee/astro-micro" target="_blank" rel="noopener">Astro Micro</a></span> </div> </div> </footer> </body></html>
